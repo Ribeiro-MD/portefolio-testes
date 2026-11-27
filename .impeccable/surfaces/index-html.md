@@ -7,18 +7,18 @@ related_targets: []
 
 # Superfície: index.html (portefólio)
 
-Modo: Experience. Públicos: recrutadores/empresas e jogadores de Minecraft, por igual. Ação: abrir um projeto (site ao vivo, CurseForge, código) ou contactar. Prova: downloads reais, sites publicados, capas em img/capas. Restrições: estático, dados de projetos.js, PT/EN.
+Modo: Experience. Públicos: recrutadores/empresas e jogadores de Minecraft, por igual. Ação: abrir um projeto (site ao vivo, CurseForge, código) ou contactar. Prova: downloads reais, sites publicados, capas em img/capas, ícones reais dos mods em img/mods. Restrições: estático, dados de projetos.js, PT/EN. O mapa de metro (commit 6b053eb..) foi recusado pelo utilizador depois de construído.
 
 ## Direction contract
 
-THESIS: O portefólio é a rede de metro do RibeiroMD: seis linhas (Android, Desktop, Web, Automações, Mods, Plugins) que partem todas da estação central RibeiroMD; cada projeto é uma estação e as correspondências mostram onde os projetos se cruzam (DeskStats liga Android e PC, DMR Chat liga Automações e Mods). Recusa o hero + grelha de cartões.
+THESIS: O portefólio é uma caderneta de cromos: cada projeto é um cromo numerado (#01–#34), cada categoria é uma dupla página com a página da equipa à esquerda e os cromos colados à direita. Recusa o hero + grelha de cartões escuros.
 
-OWN-WORLD: Fundo branco de mapa impresso, tinta quase preta, seis cores de linha saturadas e planas (vermelho, azul, laranja, amarelo, verde, roxo) com traço grosso e curvas a 45°; estações como traços curtos, correspondências como anéis brancos com contorno preto; sinalética em Overpass com números tabulares; painel de informação da estação em azul-noite escuro com texto branco, como os painéis das plataformas; distintivos de linha redondos com letra.
+OWN-WORLD: Álbum pousado numa mesa escura; capa e contracapa vermelho vivo com amarelo; cada coleção imprime a sua dupla página numa cor saturada (azul Apps, verde-azulado Web, laranja Automações, verde Mods, roxo Plugins) com trama de meio-tom e ranhuras impressas onde os cromos colam; cromos com moldura branca, cantos arredondados e sombra macia de autocolante; Big Shoulders Display condensada e pesada para nomes e números, Archivo para texto; brilhantes com reflexo holográfico; projetos em desenvolvimento como ranhura tracejada "por colar".
 
-STORY: O visitante vê de relance o tamanho e a variedade da rede, percebe que tudo parte de uma pessoa, clica numa estação e lê a ficha do projeto com o link para o testar; quem vem dos mods vai direto à linha verde; no fim, a estação terminal é o contacto.
+STORY: O visitante abre a caderneta, percebe pela quantidade e pelos números reais que há muito trabalho publicado, vira um cromo para ler o verso e abrir o projeto, e na contracapa encontra o cupão de contacto.
 
-FIRST VIEWPORT: Barra de sinalética fina (roundel R + "Rede RibeiroMD", Mapa · Linhas · Contacto, PT/EN). O mapa ocupa ~70% da largura e toda a altura; título e legenda das linhas (com contagem e downloads reais como passageiros) no canto superior esquerdo do mapa. À direita, o painel da estação mostra a central RibeiroMD: "Olá, sou o Ribeiro", resumo, botões Ver a linha Mods / Falar comigo. A ação primária é clicar numa estação; o botão de contacto está no painel.
+FIRST VIEWPORT: Capa vermelha ocupa o ecrã (com margem da mesa): à esquerda "CADERNETA" a amarelo e "RibeiroMD 2026" a branco, frase curta, números reais e o botão amarelo "Abrir a caderneta"; à direita, um leque de cromos acabados de sair da saqueta: o cromo #00 com o avatar à frente e três brilhantes reais atrás. Separadores coloridos das coleções no topo.
 
-FORM: Mapa de metro, candidato 1 da minha lista ordenada (IMPECCABLE'S PICK escolhido pelo utilizador). seed:fa5ed8b818895f62. Interação assinatura: escolher uma estação manda um comboio pela linha desde a central até lá, e o painel muda de estação. Movimento: as linhas desenham-se da central para fora uma vez ao carregar.
+FORM: Caderneta de cromos, candidato 3 da minha lista ordenada, escolhido pelo utilizador por texto depois de recusar o mapa. seed: none (pinned) — "Caderneta de cromos" escolhida na pergunta, com o plano descrito e aprovado ("sim, avança"). Interação assinatura: clicar num cromo vira-o (3D) e mostra o verso com resumo e links; os brilhantes reagem ao rato. Movimento: os cromos da capa saem da saqueta em leque, uma vez.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

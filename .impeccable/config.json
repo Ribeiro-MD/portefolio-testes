@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T23:43:59.588Z",
+        "reason": "agent: cromo dentro da ranhura impressa da página é o próprio mundo da caderneta escolhido pelo utilizador"
+      }
+    ]
+  }
+}

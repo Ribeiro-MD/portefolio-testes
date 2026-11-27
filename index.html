@@ -3,324 +3,317 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RibeiroMD · Rede de projetos</title>
-<meta name="description" content="Portefólio do RibeiroMD como uma rede de metro: apps Android e de PC, webapps, automações e mods e plugins de Minecraft.">
-<meta property="og:title" content="RibeiroMD · Rede de projetos">
-<meta property="og:description" content="Seis linhas, mais de trinta estações: apps, automações e mods de Minecraft.">
+<title>Caderneta RibeiroMD 2026</title>
+<meta name="description" content="Portefólio do RibeiroMD como uma caderneta de cromos: apps Android e de PC, webapps, automações e mods e plugins de Minecraft.">
+<meta property="og:title" content="Caderneta RibeiroMD 2026">
+<meta property="og:description" content="34 cromos de apps, automações e mods de Minecraft.">
 <meta property="og:image" content="https://ribeiro-md.github.io/img/avatar.png">
-<meta name="theme-color" content="#0f1b33">
+<meta name="theme-color" content="#1d1e22">
 <link rel="icon" type="image/png" href="img/foto.png">
-<link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face {
-  font-family: "Overpass";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("assets/fonts/overpass-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Overpass";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("assets/fonts/overpass-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@font-face { font-family: "Big Shoulders Display"; font-weight: 100 900; font-display: swap;
+  src: url("assets/fonts/big-shoulders-display-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 100 900; font-display: swap;
+  src: url("assets/fonts/big-shoulders-display-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-display: swap;
+  src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-display: swap;
+  src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --paper: #ffffff;
-  --paper-2: #f3f4f6;
-  --ink: #17181b;
-  --ink-2: #4e535b;
-  --rule: #d8dbe0;
-  --board: #0f1b33;
-  --board-2: #1a2a4a;
-  --board-ink: #ffffff;
-  --board-muted: #b9c4d8;
-  --signal: #ffd23f;
-
-  --l1: #12924a; /* Mods */
-  --l2: #7a3b97; /* Plugins */
-  --l3: #d4202a; /* Android */
-  --l4: #0a5cad; /* Desktop */
-  --l5: #e57a00; /* Web */
-  --l6: #f2c200; /* Automações */
-
-  --ease-out: cubic-bezier(.16, 1, .3, 1);
-  --u: calc(100cqw / 1700); /* uma unidade do mapa */
+  --mesa: #1d1e22;
+  --mesa-2: #2a2c31;
+  --capa: #c01f25;
+  --sol: #ffcc1a;
+  --papel: #ffffff;
+  --tinta: #16171a;
+  --tinta-2: #55585f;
+  --apps: #2148c0;
+  --web: #0d7c73;
+  --auto: #c4410f;
+  --mods: #17803f;
+  --plugins: #6b2fc4;
+  --raio: 12px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --display: "Big Shoulders Display", "Archivo", sans-serif;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; scrollbar-color: #5a5d65 var(--mesa); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  font-family: "Overpass", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.5;
+  font-family: "Archivo", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  background: var(--mesa); color: var(--papel); line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--signal); color: var(--ink); }
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+::selection { background: var(--sol); color: var(--tinta); }
+a { color: inherit; text-underline-offset: .2em; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--l4); outline-offset: 3px; border-radius: 4px; }
-html { scrollbar-color: #9aa1ab var(--paper-2); }
-
-/* ---------- barra de sinalética ---------- */
-.topo {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 24px;
-  height: 56px; padding: 0 clamp(16px, 3vw, 40px);
-  background: var(--board); color: var(--board-ink);
-}
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
-.roundel {
-  width: 30px; height: 30px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--signal); color: var(--board);
-  font-weight: 900; font-size: 17px; line-height: 1; padding-top: 2px;
-}
-.topo nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
-.topo nav a {
-  text-decoration: none; font-weight: 600; font-size: 15px;
-  padding: 8px 12px; border-radius: 6px; color: var(--board-muted);
-  transition: color .2s, background-color .2s;
-}
-.topo nav a:hover { color: var(--board-ink); background: var(--board-2); }
-.lang {
-  margin-left: 8px; font-weight: 800; font-size: 13px; letter-spacing: .04em;
-  padding: 6px 10px 4px; border-radius: 6px;
-  border: 1.5px solid var(--board-muted); color: var(--board-ink);
-  transition: background-color .2s, color .2s;
-}
-.lang:hover { background: var(--board-ink); color: var(--board); }
-
-/* ---------- mapa ---------- */
-.mapa-wrap { container-type: inline-size; position: relative; }
-.mapa { position: relative; aspect-ratio: 1700 / 1000; width: 100%; }
-.mapa > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-
-.titulo-mapa { font-weight: 900; letter-spacing: -.03em; fill: var(--ink); }
-.sub-mapa { fill: var(--ink-2); font-weight: 500; }
-
-.linha { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; transition: opacity .35s var(--ease-out); }
-.tick { stroke-width: 5; stroke-linecap: butt; }
-.troca { fill: #fff; stroke: var(--ink); stroke-width: 3.5; }
-.st { cursor: pointer; outline: none; }
-.st .alvo { fill: transparent; }
-.st text { font-size: 15.5px; font-weight: 600; fill: var(--ink); transition: fill .2s; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-.st .obra { fill: #fff; stroke-width: 3; }
-.st.dev text { font-style: italic; }
-.st:hover text, .st:focus-visible text { fill: var(--l4); }
-.st .anel { fill: none; stroke: var(--board); stroke-width: 3; opacity: 0; transition: opacity .2s; }
-.st:focus-visible .anel { opacity: 1; stroke: var(--l4); stroke-dasharray: 4 3; }
-.st.ativa .anel { opacity: 1; }
-.st.ativa text { font-weight: 800; }
-.mapa.foco .linha:not(.on), .mapa.foco .st:not(.on) { opacity: .16; }
-.mapa.foco .st { transition: opacity .35s var(--ease-out); }
-
-.central-nome { font-weight: 900; font-size: 30px; letter-spacing: -.02em; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 6px; }
-.central { cursor: pointer; }
-.central .aro { fill: #fff; stroke: var(--ink); stroke-width: 5; }
-
-.legenda .cab { font-weight: 800; font-size: 17px; fill: var(--ink); }
-.leg { cursor: pointer; }
-.leg text { font-size: 16px; font-weight: 600; fill: var(--ink); }
-.leg .n { fill: var(--ink-2); font-weight: 500; }
-.leg:hover .nome, .leg:focus-visible .nome { text-decoration: underline; }
-.badge-n { font-weight: 900; font-size: 14px; fill: #fff; }
-.pass { font-size: 15px; fill: var(--ink-2); font-weight: 500; }
-.pass-n { font-size: 30px; font-weight: 900; fill: var(--l1); letter-spacing: -.02em; }
-
-.comboio { pointer-events: none; }
-
-/* desenhar as linhas ao carregar */
-.anima .linha { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traca 1.1s var(--ease-out) forwards; }
-.anima .st, .anima .legenda, .anima .central-nome { opacity: 0; animation: aparece .6s var(--ease-out) forwards; }
-@keyframes traca { to { stroke-dashoffset: 0; } }
-@keyframes aparece { to { opacity: 1; } }
-
-/* ---------- painel da estação ---------- */
-.painel {
-  position: absolute; left: calc(var(--u) * 28); bottom: calc(var(--u) * 22);
-  width: calc(var(--u) * 500); max-height: calc(var(--u) * 384);
-  display: flex; flex-direction: column;
-  background: var(--board); color: var(--board-ink);
-  border-radius: 14px; overflow: hidden;
-  box-shadow: 0 18px 40px -12px rgba(15, 27, 51, .45), 0 2px 6px rgba(15, 27, 51, .2);
-  font-size: 15px;
-}
-@media (min-width: 1600px) { .painel { font-size: 16px; } }
-@media (max-width: 1300px) { .painel { font-size: 14px; } }
-.painel-cab { display: flex; align-items: center; gap: 12px; padding: 14px 18px 12px; background: var(--board-2); }
-.painel-cab .badges { display: flex; gap: 5px; flex-shrink: 0; }
-.painel-cab h2 { font-size: 1.55em; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; padding-top: 3px; }
-.painel-cab .tag { margin-left: auto; font-size: .82em; color: var(--board-muted); text-align: right; line-height: 1.25; }
-.painel-corpo { padding: 14px 18px 12px; overflow: auto; flex: 1 1 auto; min-height: 0; scrollbar-color: var(--board-muted) var(--board); }
-.painel-corpo .resumo { font-size: 1.08em; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
-.painel-corpo .det { color: var(--board-muted); margin-top: 8px; text-wrap: pretty; }
-.painel-corpo .capa { float: right; width: 36%; margin: 4px 0 8px 14px; border-radius: 6px; aspect-ratio: 16/9; object-fit: cover; background: var(--board-2); }
-.painel-corpo ul { list-style: none; margin-top: 10px; clear: both; }
-.painel-corpo li { position: relative; padding-left: 18px; color: var(--board-muted); margin-top: 3px; }
-.painel-corpo li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 3px; border-radius: 2px; background: var(--cor, var(--signal)); }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: .88em; color: var(--board-muted); }
-.meta b { color: var(--board-ink); font-weight: 800; }
-.painel-pe { flex-shrink: 0; padding: 0 18px 12px; }
-.painel-pe .acoes { padding-top: 12px; border-top: 1px solid var(--board-2); margin-top: 0; }
-.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 16px 8px; border-radius: 8px;
-  background: var(--signal); color: var(--board);
-  font-weight: 800; text-decoration: none; line-height: 1.2;
-  transition: transform .2s var(--ease-out), background-color .2s;
-}
-.btn:hover { transform: translateY(-1px); background: #ffe27a; }
-.btn:active { transform: translateY(0); }
-.lnk { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--board-ink); text-decoration: underline; text-decoration-color: var(--board-muted); }
-.lnk:hover { text-decoration-color: var(--signal); }
-.nota { font-size: .88em; color: var(--board-muted); }
-.nav-est { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: .85em; }
-.nav-est button { display: inline-flex; align-items: center; gap: 6px; color: var(--board-muted); font-weight: 700; padding: 4px 2px; }
-.nav-est button:hover { color: var(--board-ink); }
-.nav-est button[disabled] { visibility: hidden; }
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; border-radius: 6px; }
+img { display: block; max-width: 100%; }
 .ico { width: 1em; height: 1em; flex-shrink: 0; }
 
-.bdg {
-  width: 1.6em; height: 1.6em; border-radius: 50%;
-  display: inline-grid; place-items: center;
-  font-weight: 900; font-size: .9em; line-height: 1; padding-top: .12em;
-  color: #fff; background: var(--c);
+/* trama de meio-tom impressa */
+.trama { background-image: radial-gradient(rgba(255,255,255,.11) 1.1px, transparent 1.7px); background-size: 8px 8px; }
+
+/* ---------- separadores ---------- */
+.separadores {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: flex-end; gap: 6px;
+  padding: 10px clamp(12px, 3vw, 32px) 0;
+  background: var(--mesa);
+  border-bottom: 1px solid var(--mesa-2);
 }
-.bdg.claro { color: var(--ink); }
-
-/* ---------- linhas (diagramas de linha) ---------- */
-.sec { padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 56px); max-width: 1440px; margin: 0 auto; }
-.sec-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 40px; }
-.sec-cab h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 900; letter-spacing: -.035em; line-height: 1; }
-.sec-cab p { color: var(--ink-2); max-width: 56ch; font-size: 18px; }
-
-.linha-bloco { padding: 28px 0 36px; border-top: 2px solid var(--ink); }
-.linha-bloco + .linha-bloco { border-top-color: var(--rule); border-top-width: 1px; }
-.lb-cab { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.lb-cab .bdg { font-size: 20px; }
-.lb-cab h3 { font-size: 28px; font-weight: 900; letter-spacing: -.02em; padding-top: 4px; }
-.lb-cab .desc { color: var(--ink-2); font-size: 16px; padding-top: 3px; }
-.lb-cab .cont { margin-left: auto; font-weight: 700; font-size: 15px; color: var(--ink-2); padding-top: 3px; }
-
-.faixa { list-style: none; display: flex; margin-top: 26px; position: relative; }
-.faixa::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 8px; border-radius: 4px; background: var(--c);
+.marca { display: flex; align-items: center; gap: 10px; margin-right: 18px; padding-bottom: 10px; text-decoration: none; font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: .01em; text-transform: uppercase; line-height: 1; }
+.marca img { width: 30px; height: 30px; border-radius: 6px; border: 2px solid #fff; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; align-items: flex-end; }
+.tabs a {
+  flex-shrink: 0; text-decoration: none;
+  font-family: var(--display); font-weight: 800; font-size: 17px; text-transform: uppercase; letter-spacing: .03em; line-height: 1;
+  padding: 10px 14px 9px; border-radius: 9px 9px 0 0;
+  background: var(--c); color: #fff;
+  transform: translateY(4px); transition: transform .25s var(--ease);
 }
-.faixa li { flex: 1 1 0; min-width: 0; position: relative; }
-.faixa button {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  width: 100%; text-align: left; padding: 0 8px 4px 0;
+.tabs a:hover, .tabs a.ativo { transform: translateY(0); }
+.tabs a .n { opacity: .75; font-weight: 600; margin-left: 4px; }
+.lang {
+  flex-shrink: 0; margin: 0 0 8px 8px; font-weight: 800; font-size: 13px; letter-spacing: .05em;
+  padding: 6px 10px; border-radius: 7px; border: 1.5px solid #6b6e76;
+  transition: background-color .2s, color .2s, border-color .2s;
 }
-.faixa .pt { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--c); transition: transform .25s var(--ease-out), background-color .2s; }
-.faixa .pt.troca-pt { border-color: var(--ink); }
-.faixa .tx { display: flex; flex-direction: column; gap: 2px; }
-.faixa .nm { font-weight: 700; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
-.faixa .sb { font-size: 13.5px; color: var(--ink-2); line-height: 1.3; }
-.faixa button:hover .pt, .faixa button:focus-visible .pt { transform: scale(1.25); background: var(--c); }
-.faixa button:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
-.faixa li.ativa .pt { background: var(--board); border-color: var(--board); transform: scale(1.25); }
+.lang:hover { background: #fff; color: var(--tinta); border-color: #fff; }
 
-/* ---------- contacto (fim da linha) ---------- */
-.fim { background: var(--board); color: var(--board-ink); }
-.fim .sec-cab h2 { color: var(--board-ink); }
-.fim .sec-cab p { color: var(--board-muted); }
-.placa { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--signal); font-weight: 800; font-size: 17px; }
-.partidas { list-style: none; border-top: 1px solid var(--board-2); }
-.partidas li { border-bottom: 1px solid var(--board-2); }
-.partidas a {
-  display: grid; grid-template-columns: minmax(110px, 200px) 1fr auto; align-items: center; gap: 16px;
-  padding: 22px 12px; text-decoration: none;
-  transition: background-color .25s var(--ease-out), color .25s;
+.mesa { padding: clamp(10px, 2vw, 24px); display: grid; gap: clamp(18px, 3vw, 36px); max-width: 1480px; margin: 0 auto; }
+
+/* ---------- capa ---------- */
+.capa {
+  position: relative; overflow: hidden;
+  min-height: calc(100svh - 56px - 2 * clamp(10px, 2vw, 24px));
+  border-radius: 18px; background-color: var(--capa);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center;
+  padding: clamp(28px, 5vw, 72px);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
 }
-.partidas .k { color: var(--board-muted); font-weight: 700; font-size: 16px; }
-.partidas .v { font-size: clamp(20px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; line-height: 1.15; padding-top: 4px; }
-.partidas .ico { width: 28px; height: 28px; color: var(--board-muted); transition: transform .3s var(--ease-out), color .2s; }
-.partidas a:hover { background: var(--signal); color: var(--board); }
-.partidas a:hover .k, .partidas a:hover .ico { color: var(--board); }
-.partidas a:hover .ico { transform: translateX(4px); }
-
-footer { background: var(--board); color: var(--board-muted); font-size: 14px; padding: 24px clamp(16px, 4vw, 56px) 32px; border-top: 1px solid var(--board-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-
-/* ---------- ecrãs estreitos ---------- */
-@media (max-width: 1080px) {
-  .mapa-wrap { overflow-x: auto; overscroll-behavior-x: contain; container-type: normal; }
-  .mapa { width: 1000px; --u: calc(1000px / 1700); }
-  .painel-fora .painel { position: static; width: auto; max-height: none; margin: 0; border-radius: 0; box-shadow: none; font-size: 16px; }
+.capa::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--sol); }
+.capa h1 { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .86; letter-spacing: -.01em; }
+.capa h1 .a { display: block; color: var(--sol); font-size: clamp(64px, 9vw, 6rem); }
+.capa h1 .b { display: block; font-size: clamp(44px, 6.4vw, 6rem); margin-top: 6px; }
+.capa .lead { font-size: clamp(17px, 1.5vw, 20px); max-width: 34ch; margin-top: 26px; color: #fff; text-wrap: pretty; }
+.capa .numeros { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 26px; }
+.capa .numeros div { display: flex; flex-direction: column; }
+.capa .numeros b { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1; }
+.capa .numeros span { font-size: 14px; color: #ffe0de; font-weight: 600; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 32px; padding: 15px 24px 14px; border-radius: 10px;
+  background: var(--sol); color: var(--tinta);
+  font-family: var(--display); font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: .03em; line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -8px rgba(0,0,0,.45);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.dica { display: none; }
-.painel-fora { display: none; }
-@media (max-width: 1080px) {
-  .painel-fora { display: block; }
-  .dica { display: flex; }
-  .mapa .painel { display: none; }
-}
-.dica { position: relative; margin-top: -40px; height: 40px; z-index: 1; align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; color: var(--ink-2); background: var(--paper-2); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 24px -8px rgba(0,0,0,.5); }
+.btn:active { transform: translateY(0); }
 
-@media (max-width: 720px) {
-  .faixa { flex-direction: column; margin-top: 18px; }
-  .faixa::before { left: 9px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; }
-  .faixa li { flex: none; }
-  .faixa button { flex-direction: row; align-items: center; gap: 14px; padding: 9px 0; }
-  .faixa .tx { display: flex; flex-direction: column; }
-  .lb-cab .cont { margin-left: 0; width: 100%; }
-  .partidas a { grid-template-columns: 1fr auto; gap: 4px 12px; }
-  .partidas .k { grid-column: 1 / -1; }
-  .topo nav a.opc { display: none; }
+.leque { position: relative; height: min(560px, 62vh); min-height: 420px; }
+.leque .cromo { position: absolute; left: 50%; top: 50%; width: clamp(180px, 17vw, 236px); margin: calc(clamp(180px, 17vw, 236px) * -0.7) 0 0 calc(clamp(180px, 17vw, 236px) * -0.5); }
+.leque .cromo:nth-child(1) { transform: translate(-100%, 6%) rotate(-15deg); }
+.leque .cromo:nth-child(2) { transform: translate(-46%, -16%) rotate(-6deg); }
+.leque .cromo:nth-child(3) { transform: translate(52%, -4%) rotate(9deg); }
+.leque .cromo:nth-child(4) { transform: translate(-2%, 14%) rotate(-2deg) scale(1.1); z-index: 2; }
+.anima .leque .cromo { animation: sai .9s var(--ease) both; }
+.anima .leque .cromo:nth-child(1) { animation-delay: .15s; }
+.anima .leque .cromo:nth-child(2) { animation-delay: .25s; }
+.anima .leque .cromo:nth-child(3) { animation-delay: .35s; }
+.anima .leque .cromo:nth-child(4) { animation-delay: .05s; }
+@keyframes sai { from { translate: 0 60%; opacity: 0; rotate: 6deg; } to { translate: 0 0; opacity: 1; rotate: 0deg; } }
+
+/* ---------- cromo ---------- */
+.cromo { --c: var(--apps); position: relative; aspect-ratio: 5 / 7; perspective: 1100px; font-size: clamp(12px, 1vw, 14px); }
+.vira { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s var(--ease); }
+.cromo.virado .vira { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--raio); background: var(--papel); color: var(--tinta);
+  padding: 7px; display: flex; flex-direction: column;
+  box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 8px 18px -6px rgba(0,0,0,.42);
+}
+.frente .arte {
+  position: relative; flex: 1; min-height: 0; border-radius: 6px; overflow: hidden;
+  background-color: var(--c); display: grid; place-items: center;
+}
+.frente .arte img.capa-img { width: 92%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 5px; box-shadow: 0 6px 14px -4px rgba(0,0,0,.45); }
+.frente .arte img.icone { width: 74%; aspect-ratio: 1; image-rendering: pixelated; border-radius: 8px; box-shadow: 0 6px 14px -4px rgba(0,0,0,.45); }
+.frente .arte img.avatar { width: 100%; height: 100%; object-fit: cover; }
+.mono { font-family: var(--display); font-weight: 900; color: #fff; font-size: 5.2em; line-height: .8; letter-spacing: -.02em; text-transform: uppercase; opacity: .95; padding-top: .08em; }
+.num {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-family: var(--display); font-weight: 900; font-size: 15px; line-height: 1;
+  background: var(--papel); color: var(--tinta); padding: 4px 6px 3px; border-radius: 5px;
+}
+.frente .rodape { padding: 7px 3px 1px; display: flex; flex-direction: column; gap: 1px; }
+.frente .nome { font-family: var(--display); font-weight: 900; font-size: 1.32em; line-height: 1; text-transform: uppercase; letter-spacing: .01em; overflow-wrap: anywhere; }
+.frente .tipo { font-size: .74em; color: var(--tinta-2); font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat { position: absolute; right: 12px; bottom: calc(7px + 3.4em); z-index: 2; font-family: var(--display); font-weight: 900; font-size: .95em; line-height: 1; background: var(--sol); color: var(--tinta); padding: 5px 7px 4px; border-radius: 5px; text-transform: uppercase; letter-spacing: .02em; box-shadow: 0 3px 8px -2px rgba(0,0,0,.35); }
+.virar { position: absolute; inset: 0; z-index: 3; border-radius: var(--raio); }
+.virar:focus-visible { outline-offset: 4px; }
+.ranhuras .cromo:hover:not(.virado), .especial .cromo:hover:not(.virado) { transform: translateY(-3px) rotate(-.6deg); }
+
+/* brilhantes */
+.brilhante .frente::after {
+  content: ""; position: absolute; inset: 0; border-radius: var(--raio); pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(115deg, transparent calc(var(--mx, 40%) - 22%), rgba(255,255,255,.55) var(--mx, 40%), transparent calc(var(--mx, 40%) + 22%)),
+    conic-gradient(from calc(var(--my, 30%) * 3.6deg) at 50% 50%, #ff5f6d, #ffc371, #5ef7a1, #47b8ff, #b06bff, #ff5f6d);
+  mix-blend-mode: soft-light; opacity: .75;
+}
+.brilhante .frente { background: linear-gradient(135deg, #fff 0%, #eef2ff 50%, #fff6e0 100%); }
+
+/* verso */
+.verso { transform: rotateY(180deg); background: var(--papel); color: var(--tinta); padding: 14px 14px 12px; gap: 6px; border-top: 10px solid var(--c); }
+.verso .topo b { color: var(--c); }
+.verso .topo b { font-family: var(--display); font-weight: 900; font-size: 1.9em; line-height: .9; }
+.verso h3 { font-family: var(--display); font-weight: 900; font-size: 1.35em; line-height: 1; text-transform: uppercase; }
+.verso p { font-size: .86em; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; }
+.verso .tech { font-size: .72em; font-weight: 700; color: var(--tinta-2); }
+.verso .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 4; }
+.verso .links a { display: inline-flex; align-items: center; gap: 5px; font-size: .8em; font-weight: 800; text-decoration: none; padding: 6px 8px 5px; border-radius: 6px; background: var(--c); color: #fff; transition: background-color .2s, color .2s; }
+.verso .links a:hover { background: var(--sol); color: var(--tinta); }
+.verso .links .sem { font-size: .78em; color: var(--tinta-2); }
+.verso .voltar { position: absolute; top: 10px; right: 10px; z-index: 4; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #eceef2; color: var(--tinta); }
+.verso .voltar:hover { background: var(--sol); }
+.cromo:not(.virado) .verso a, .cromo:not(.virado) .verso button { visibility: hidden; }
+.cromo.virado .virar { display: none; }
+
+/* por colar (em desenvolvimento) */
+.por-colar .frente { background: transparent; box-shadow: none; border: 2.5px dashed rgba(255,255,255,.6); color: #fff; justify-content: center; align-items: center; text-align: center; gap: 6px; }
+.por-colar .frente .grande { font-family: var(--display); font-weight: 900; font-size: 3.4em; line-height: .9; opacity: .9; }
+.por-colar .frente .nome { font-size: 1.2em; padding: 0 8px; }
+.por-colar .frente .tipo { color: #fff; opacity: .85; white-space: normal; font-size: .78em; }
+
+/* ---------- dupla página ---------- */
+.dupla {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  border-radius: 16px; overflow: hidden; background-color: var(--c);
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,.65);
+}
+.dupla::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 80px; margin-left: -40px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.18) 42%, rgba(0,0,0,.32) 50%, rgba(0,0,0,.18) 58%, transparent);
+}
+.pagina { position: relative; padding: clamp(28px, 4vw, 56px); padding-bottom: 64px; min-width: 0; }
+.pagina .folha { position: absolute; bottom: 20px; font-family: var(--display); font-weight: 800; font-size: 16px; opacity: .85; }
+.esq .folha { left: clamp(28px, 4vw, 56px); }
+.dir .folha { right: clamp(28px, 4vw, 56px); }
+.equipa h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 6.5vw, 6rem); line-height: .86; letter-spacing: -.01em; }
+.equipa .desc { font-size: 18px; max-width: 38ch; margin-top: 14px; text-wrap: pretty; color: rgba(255,255,255,.94); }
+.equipa .stats { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 22px; padding-top: 16px; border-top: 2px solid rgba(255,255,255,.35); }
+.equipa .stats div { display: flex; flex-direction: column; }
+.equipa .stats b { font-family: var(--display); font-weight: 900; font-size: 40px; line-height: 1; }
+.equipa .stats span { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.9); }
+.especial { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 26px; align-items: end; }
+.especial .cromo { font-size: 17px; }
+.especial .legenda { font-size: 15px; color: rgba(255,255,255,.92); padding-bottom: 8px; }
+.especial .legenda b { display: block; font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; line-height: 1; color: #fff; margin-bottom: 6px; }
+
+.ranhuras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.ranhura { position: relative; border-radius: var(--raio); background: rgba(0,0,0,.12); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+
+/* ---------- contracapa ---------- */
+.contracapa {
+  position: relative; overflow: hidden; border-radius: 18px; background-color: var(--capa);
+  padding: clamp(28px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+}
+.contracapa::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--sol); }
+.contracapa h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 7vw, 6rem); line-height: .86; }
+.contracapa h2 span { display: block; }
+.contracapa h2 span:first-child { color: var(--sol); }
+.contracapa .lead { font-size: 19px; margin-top: 18px; max-width: 34ch; color: #fff; }
+.cupao {
+  background: var(--papel); color: var(--tinta); border-radius: 14px; padding: 26px clamp(18px, 3vw, 32px) 18px;
+  outline: 2.5px dashed rgba(255,255,255,.75); outline-offset: 10px;
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,.5);
+}
+.cupao .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--tinta); padding-bottom: 10px; }
+.cupao .cab b { font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; line-height: 1; }
+.cupao .cab span { font-size: 13px; color: var(--tinta-2); font-weight: 600; }
+.cupao ul { list-style: none; }
+.cupao li + li { border-top: 1px dashed #c9ccd2; }
+.cupao a { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 12px; padding: 16px 4px; text-decoration: none; transition: background-color .2s; border-radius: 6px; }
+.cupao a:hover { background: #fff3c4; }
+.cupao .k { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
+.cupao .v { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.05; overflow-wrap: anywhere; }
+.cupao .ico { width: 22px; height: 22px; color: var(--tinta-2); transition: transform .25s var(--ease); }
+.cupao a:hover .ico { transform: translateX(3px); color: var(--tinta); }
+
+footer { max-width: 1480px; margin: 0 auto; padding: 8px clamp(10px, 2vw, 24px) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; color: #a3a6ad; }
+
+.desliza { display: none; align-items: center; gap: 6px; margin-top: 18px; font-weight: 700; font-size: 14px; color: #fff; }
+
+/* ---------- ecrãs médios e estreitos ---------- */
+@media (max-width: 1100px) {
+  .ranhuras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .especial { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .capa { grid-template-columns: 1fr; min-height: 0; padding-top: 44px; }
+  .leque { height: 400px; min-height: 0; margin-top: 8px; }
+  .leque .cromo { width: 150px; margin: -105px 0 0 -75px; }
+  .leque .cromo:nth-child(1) { transform: translate(-72%, 4%) rotate(-12deg); }
+  .leque .cromo:nth-child(3) { transform: translate(72%, 0) rotate(9deg); }
+  .contracapa { grid-template-columns: 1fr; padding-bottom: 48px; }
+  /* no telemóvel cada dupla é um álbum que se folheia com o dedo */
+  .dupla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .dupla::after { display: none; }
+  .pagina { flex: 0 0 100%; scroll-snap-align: start; padding: 28px 18px 64px; }
+  .dir { box-shadow: inset 14px 0 18px -14px rgba(0,0,0,.45); }
+  .especial { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .especial .cromo { font-size: 13px; }
+  .desliza { display: inline-flex; }
+  .marca span { display: none; }
+  .cupao a { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .cupao .k { grid-column: 1 / -1; }
 }
 </style>
 </head>
 <body>
 
-<header class="topo">
-  <a class="marca" href="#mapa"><span class="roundel" aria-hidden="true">R</span>RibeiroMD</a>
-  <nav aria-label="Principal">
-    <a href="#mapa" class="opc" data-t="navMapa">Mapa</a>
-    <a href="#linhas" data-t="navLinhas">Linhas</a>
-    <a href="#contacto" data-t="navContacto">Contacto</a>
-    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
-  </nav>
+<header class="separadores">
+  <a class="marca" href="#capa"><img src="img/avatar.png" alt=""><span>RibeiroMD</span></a>
+  <nav class="tabs" id="tabs" aria-label="Coleções"></nav>
+  <button class="lang" id="lang" type="button">EN</button>
 </header>
 
-<main>
-  <section id="mapa" aria-labelledby="titulo-mapa">
-    <div class="mapa-wrap">
-      <div class="mapa" id="mapa-el">
-        <svg id="svg" viewBox="0 0 1700 1000" role="group" aria-labelledby="titulo-mapa"></svg>
-        <aside class="painel" id="painel" aria-live="polite"></aside>
-      </div>
+<main class="mesa" id="mesa">
+  <section class="capa trama" id="capa" aria-labelledby="t-capa">
+    <div>
+      <h1 id="t-capa"><span class="a" data-t="capaA">Caderneta</span><span class="b">RibeiroMD 2026</span></h1>
+      <p class="lead" data-t="capaLead">Apps Android e de PC, automações para Linux e mods e plugins de Minecraft. Cada projeto é um cromo: vira-o para veres o verso.</p>
+      <div class="numeros" id="numeros"></div>
+      <a class="btn" href="#apps"><span data-t="abrir">Abrir a caderneta</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="dica" data-t="dica">Arrasta o mapa para o lado e toca numa estação.</p>
-    <div class="painel-fora"><aside class="painel" id="painel-m" aria-live="polite"></aside></div>
+    <div class="leque" id="leque"></div>
   </section>
 
-  <section id="linhas" class="sec" aria-labelledby="t-linhas">
-    <div class="sec-cab">
-      <h2 id="t-linhas" data-t="linhasT">Linhas</h2>
-      <p data-t="linhasP">Todas as estações, linha a linha. Toca numa para ver o projeto no mapa.</p>
-    </div>
-    <div id="lista-linhas"></div>
-  </section>
+  <div id="colecoes" style="display:grid;gap:inherit"></div>
 
-  <section id="contacto" class="fim" aria-labelledby="t-contacto">
-    <div class="sec">
-      <p class="placa"><span class="roundel" aria-hidden="true">R</span><span data-t="fimPlaca">Fim da linha</span></p>
-      <div class="sec-cab">
-        <h2 id="t-contacto" data-t="fimT">Fala comigo</h2>
-        <p data-t="fimP">Tens um projeto em mente ou queres simplesmente trocar ideias? Responde-se rápido.</p>
-      </div>
-      <ul class="partidas">
-        <li><a href="mailto:devribeiromd@gmail.com"><span class="k">Email</span><span class="v">devribeiromd@gmail.com</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Daniel Ribeiro</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-        <li><a href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">Ribeiro-MD<span id="gh-repos"></span></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+  <section class="contracapa trama" id="contacto" aria-labelledby="t-contacto">
+    <div>
+      <h2 id="t-contacto"><span data-t="ccA">Falta-te</span><span data-t="ccB">um cromo?</span></h2>
+      <p class="lead" data-t="ccLead">Tens um projeto em mente ou queres simplesmente trocar ideias? Preenche o cupão: escreve-me.</p>
+    </div>
+    <div class="cupao">
+      <div class="cab"><b data-t="cupao">Cupão de pedido</b><span id="faltam"></span></div>
+      <ul>
+        <li><a href="mailto:devribeiromd@gmail.com"><span class="k">Email</span><span class="v">devribeiromd@gmail.com</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Daniel Ribeiro</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">Ribeiro-MD<span id="gh-repos"></span></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
       </ul>
     </div>
   </section>
@@ -328,448 +321,258 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
 
 <footer>
   <span>© 2026 RibeiroMD</span>
-  <span data-t="rodape">Mapa esquemático: distâncias fora de escala.</span>
+  <span data-t="rodape">Cromos não autocolantes. Os downloads vêm do CurseForge.</span>
 </footer>
 
 <script src="projetos.js"></script>
 <script>
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
   var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]estatico/.test(location.search);
   var lang = (localStorage.getItem("lang") || (navigator.language || "pt").slice(0, 2)) === "en" ? "en" : "pt";
 
   var T = {
     pt: {
-      navMapa: "Mapa", navLinhas: "Linhas", navContacto: "Contacto",
-      dica: "Arrasta o mapa para o lado e toca numa estação.",
-      linhasT: "Linhas", linhasP: "Todas as estações, linha a linha. Toca numa para ver o projeto no mapa.",
-      fimPlaca: "Fim da linha", fimT: "Fala comigo",
-      fimP: "Tens um projeto em mente ou queres simplesmente trocar ideias? Responde-se rápido.",
-      rodape: "Mapa esquemático: distâncias fora de escala.",
-      titulo: "Rede RibeiroMD", sub: "Mapa de projetos, novembro de 2026",
-      linhasCab: "Linhas", estacoes: function (n) { return n + (n === 1 ? " estação" : " estações"); },
-      passageiros: "downloads no CurseForge",
-      obras: "em obras", privado: "Código privado",
-      ola: "Olá, sou o Ribeiro!",
-      olaP: "Faço apps Android e de PC, automações para Linux e mods e plugins de Minecraft. Cada estação deste mapa é um projeto: escolhe uma.",
-      verMods: "Começar pela linha Mods", falar: "Falar comigo",
-      downloads: "downloads", estado: { publicado: "Publicado", dev: "Em desenvolvimento" },
-      ant: "Anterior", seg: "Seguinte", central: "Estação central",
+      capaA: "Caderneta",
+      capaLead: "Apps Android e de PC, automações para Linux e mods e plugins de Minecraft. Cada projeto é um cromo: vira-o para veres o verso.",
+      abrir: "Abrir a caderneta",
+      ccA: "Falta-te", ccB: "um cromo?",
+      ccLead: "Tens um projeto em mente ou queres simplesmente trocar ideias? Preenche o cupão: escreve-me.",
+      cupao: "Cupão de pedido",
+      rodape: "Cromos não autocolantes. Os downloads vêm do CurseForge.",
+      cromos: "cromos", brilhantes: "brilhantes", downloads: "downloads no CurseForge", dl: "downloads",
+      porColar: "por colar", emDev: "em desenvolvimento", aoVivo: "Ao vivo", publicado: "Publicado",
+      faltam: function (n) { return "Faltam " + n + " por colar"; },
+      especial: "Cromo especial", desliza: "Desliza para os cromos", testar: "para testar ao vivo",
+      pag: "pág.", virar: "Virar o cromo", voltar: "Voltar à frente",
+      privado: "Código privado", semLink: "Ainda sem link público",
       repos: function (n) { return " · " + n + " repositórios"; },
-      linhaDe: "Linha", corresp: "Correspondência com"
+      testa: "Testa aqui", site: "Ver site", codigo: "Código", zero: "Programador · Portugal",
+      cols: {
+        apps: ["Apps", "Aplicações Android e de PC, várias a falar umas com as outras."],
+        web: ["Web", "Ferramentas que correm no browser, e uma extensão."],
+        automacoes: ["Automações", "Ferramentas que fazem o trabalho repetitivo por ti."],
+        mods: ["Mods", "Mods de Minecraft para Fabric e NeoForge, publicados no CurseForge."],
+        plugins: ["Plugins", "Plugins Paper/Bukkit para servidores, com comandos e configuração própria."]
+      }
     },
     en: {
-      navMapa: "Map", navLinhas: "Lines", navContacto: "Contact",
-      dica: "Drag the map sideways and tap a station.",
-      linhasT: "Lines", linhasP: "Every station, line by line. Tap one to see the project on the map.",
-      fimPlaca: "End of the line", fimT: "Talk to me",
-      fimP: "Got a project in mind or just want to bounce some ideas around? I answer fast.",
-      rodape: "Schematic map: distances not to scale.",
-      titulo: "RibeiroMD Network", sub: "Project map, November 2026",
-      linhasCab: "Lines", estacoes: function (n) { return n + (n === 1 ? " station" : " stations"); },
-      passageiros: "CurseForge downloads",
-      obras: "under works", privado: "Private code",
-      ola: "Hi, I'm Ribeiro!",
-      olaP: "I build Android and desktop apps, Linux automations, and Minecraft mods and plugins. Every station on this map is a project: pick one.",
-      verMods: "Start with the Mods line", falar: "Talk to me",
-      downloads: "downloads", estado: { publicado: "Published", dev: "In development" },
-      ant: "Previous", seg: "Next", central: "Central station",
+      capaA: "Sticker album",
+      capaLead: "Android and desktop apps, Linux automations, and Minecraft mods and plugins. Every project is a sticker: flip it to read the back.",
+      abrir: "Open the album",
+      ccA: "Missing", ccB: "a sticker?",
+      ccLead: "Got a project in mind or just want to bounce some ideas around? Fill in the coupon: write to me.",
+      cupao: "Order coupon",
+      rodape: "Stickers not self-adhesive. Downloads come from CurseForge.",
+      cromos: "stickers", brilhantes: "shiny", downloads: "CurseForge downloads", dl: "downloads",
+      porColar: "not stuck yet", emDev: "in development", aoVivo: "Live", publicado: "Published",
+      faltam: function (n) { return n + " still to stick"; },
+      especial: "Special sticker", desliza: "Swipe for the stickers", testar: "live to try",
+      pag: "p.", virar: "Flip the sticker", voltar: "Back to the front",
+      privado: "Private code", semLink: "No public link yet",
       repos: function (n) { return " · " + n + " repositories"; },
-      linhaDe: "Line", corresp: "Interchange with"
+      testa: "Try it", site: "Visit site", codigo: "Code", zero: "Developer · Portugal",
+      cols: {
+        apps: ["Apps", "Android and desktop apps, several of them talking to each other."],
+        web: ["Web", "Tools that run in the browser, plus an extension."],
+        automacoes: ["Automations", "Tools that do the repetitive work for you."],
+        mods: ["Mods", "Minecraft mods for Fabric and NeoForge, published on CurseForge."],
+        plugins: ["Plugins", "Paper/Bukkit server plugins, with their own commands and config."]
+      }
     }
   };
   function t(k) { return T[lang][k]; }
 
-  /* ---------- dados ---------- */
-  var ITENS = {}, CAT = {};
-  window.PROJETOS.forEach(function (c) {
-    (c.subs || [{ id: c.id, itens: c.itens }]).forEach(function (s) {
-      s.itens.forEach(function (it) { ITENS[it.nome] = it; });
-      CAT[s.id] = s;
-    });
-  });
-  function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  function tr(it, k) { return lang === "en" && it.en && it.en[k] != null ? it.en[k] : it[k]; }
-
-  /* Geometria do mapa, em unidades do viewBox (1700 x 980). A central fica em 760,480.
-     lab: dr/dl = rodado 45° para baixo à direita/esquerda; ur = rodado para cima;
-     l/r = horizontal à esquerda/direita; up = por cima. */
-  var C = [760, 480];
-  var LINHAS = [
-    { id: "mods", n: 1, cor: "var(--l1)", hex: "#12924a", cat: "mods", nome: { pt: "Mods", en: "Mods" },
-      pts: [C, [1560, 480]],
-      est: ["Fish Notifier", "Immersive Ride", "FavServer", "Item Seeker", "Kick Notifier", "DMRecording", "AFK Optimizer", "DMR Chat", "Chat Tracker", "Random Chest", "DMR Valley", "RibeiroBot", "DMR AutoLogin"]
-        .map(function (nm, i) { return { nome: nm, x: 840 + 60 * i, y: 480, lab: "dr" }; }) },
-    { id: "plugins", n: 2, cor: "var(--l2)", hex: "#7a3b97", cat: "plugins", nome: { pt: "Plugins", en: "Plugins" },
-      pts: [C, [1000, 720], [1530, 720]],
-      est: ["DMRpunishTime", "DMRxpBottle", "ZonaAfk", "DMRUtilitys", "PombaRankup", "DMR Enchanted Books"]
-        .map(function (nm, i) { return { nome: nm, x: 1080 + 90 * i, y: 720, lab: "dr" }; }) },
-    { id: "android", n: 3, cor: "var(--l3)", hex: "#d4202a", cat: "android", nome: { pt: "Android", en: "Android" },
-      pts: [C, [220, 480]],
-      est: [{ nome: "DeskStats", x: 640, y: 473, lab: "up" }, { nome: "DMR Remote", x: 500, y: 480, lab: "dl" },
-            { nome: "StreamDeck Mobile", x: 360, y: 480, lab: "dl" }, { nome: "PocketMic", x: 220, y: 480, lab: "dl" }] },
-    { id: "desktop", n: 4, cor: "var(--l4)", hex: "#0a5cad", cat: "desktop", nome: { pt: "Desktop", en: "Desktop" },
-      pts: [[760, 466], [640, 466], [500, 326], [240, 326]],
-      est: [{ nome: "DeskStats", x: 640, y: 473, lab: "up" }, { nome: "MAIA", x: 570, y: 396, lab: "l" },
-            { nome: "Ribeiro Launcher", x: 400, y: 326, lab: "ur" }, { nome: "Dimensionamento Fotovoltaico", x: 240, y: 326, lab: "ur" }] },
-    { id: "web", n: 5, cor: "var(--l5)", hex: "#e57a00", cat: "web", nome: { pt: "Web", en: "Web" },
-      pts: [C, [760, 870]],
-      est: ["ASCII Art by RibeiroMD", "DMRCFStats", "Cidade de Commits", "Anti IA-Slop"]
-        .map(function (nm, i) { return { nome: nm, x: 760, y: 600 + 90 * i, lab: "l" }; }) },
-    { id: "auto", n: 6, cor: "var(--l6)", hex: "#f2c200", claro: true, cat: "automacoes", nome: { pt: "Automações", en: "Automations" },
-      pts: [C, [760, 260], [1040, 260], [1260, 480]],
-      est: [{ nome: "TwitterTweaks", x: 760, y: 390, lab: "l" }, { nome: "WA Scripts", x: 760, y: 310, lab: "l" },
-            { nome: "DMR | KBMacro", x: 900, y: 260, lab: "ur" }, { nome: "DMR Porter", x: 1150, y: 370, lab: "r" },
-            { nome: "DMR Chat", x: 1260, y: 480, lab: "dr" }] }
+  /* ---------- coleções a partir do projetos.js ---------- */
+  var SUB = {};
+  window.PROJETOS.forEach(function (c) { (c.subs || [{ id: c.id, itens: c.itens }]).forEach(function (s) { SUB[s.id] = s.itens; }); });
+  var COLS = [
+    { id: "apps", hex: "#2148c0", itens: (SUB.android || []).concat(SUB.desktop || []) },
+    { id: "web", hex: "#0d7c73", itens: (SUB.web || []).concat(SUB.extensoes || []) },
+    { id: "automacoes", hex: "#c4410f", itens: SUB.automacoes || [] },
+    { id: "mods", hex: "#17803f", itens: SUB.mods || [] },
+    { id: "plugins", hex: "#6b2fc4", itens: SUB.plugins || [] }
   ];
-  CAT.extensoes && (LINHAS[4].extra = "extensoes");
+  // ícones reais dos mods, tirados do CurseForge
+  var ICONES = { "Fish Notifier": "fish-notifier", "Immersive Ride": "immersive-ride", "FavServer": "favserver", "Item Seeker": "item-seeker", "Kick Notifier": "kick-notifier" };
+  var n = 0, TODOS = [];
+  COLS.forEach(function (c) { c.itens.forEach(function (it) { n++; it._num = n; it._col = c; TODOS.push(it); }); });
 
-  // estações por nome, com as linhas a que pertencem
-  var EST = {}, ORDEM = [];
-  LINHAS.forEach(function (L) {
-    L.est.forEach(function (e, i) {
-      var it = ITENS[e.nome];
-      if (!it) { console.warn("Sem dados:", e.nome); return; }
-      if (!EST[e.nome]) { EST[e.nome] = { nome: e.nome, it: it, id: slug(e.nome), linhas: [], pos: e }; ORDEM.push(e.nome); }
-      EST[e.nome].linhas.push(L);
-    });
-  });
-  var POR_ID = {};
-  ORDEM.forEach(function (nm) { POR_ID[EST[nm].id] = EST[nm]; });
-
-  /* ---------- desenhar o mapa ---------- */
-  var svg = document.getElementById("svg");
-  function el(tag, at, pai) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in at) e.setAttribute(k, at[k]);
-    if (pai) pai.appendChild(e);
-    return e;
+  function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, ""); }
+  function tr(it, k) { return lang === "en" && it.en && it.en[k] != null ? it.en[k] : it[k]; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(v) { return Number(v).toLocaleString(lang === "en" ? "en-GB" : "pt-PT"); }
+  function num(i) { return "#" + (i < 10 ? "0" : "") + i; }
+  function mono(nome) {
+    var s = nome.replace(/by RibeiroMD/i, "").replace(/\bDMR\b\s*\|?/g, "").replace(/^DMR(?=[a-z])/, "").replace(/[^A-Za-zÀ-ÿ0-9 ]/g, " ").trim();
+    var w = s.split(/\s+/).filter(Boolean);
+    if (w.length >= 2) return (w[0][0] + w[1][0]).toUpperCase();
+    var caps = (w[0] || nome).match(/[A-Z]/g) || [];
+    if (caps.length >= 2) return caps[0] + caps[1];
+    return (w[0] || nome).slice(0, 2).toUpperCase();
   }
-  function d(pts) { return "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join("L"); }
-
-  function badgeSvg(L, x, y, r, pai) {
-    var g = el("g", {}, pai);
-    el("circle", { cx: x, cy: y, r: r, fill: L.hex }, g);
-    var tx = el("text", { x: x, y: y + r * 0.38, "text-anchor": "middle", class: "badge-n" }, g);
-    tx.style.fontSize = (r * 1.15) + "px";
-    if (L.claro) tx.style.fill = "#17181b";
-    tx.textContent = L.n;
-    return g;
+  function totalDl(lista) { return lista.reduce(function (s, it) { return s + (it.downloads || 0); }, 0); }
+  function especialDe(c) {
+    var comDl = c.itens.filter(function (it) { return it.downloads; }).sort(function (a, b) { return b.downloads - a.downloads; });
+    if (comDl.length) return comDl[0];
+    return c.itens.filter(function (it) { return it.destaque && it.estado !== "dev"; })[0] || c.itens[0];
   }
+  function linkPrincipal(it) { return (it.links || []).filter(function (l) { return /testa|ver site/i.test(l.t); })[0]; }
 
-  var gLinhas, gEst, comboio, legTotal;
-  function desenharMapa() {
-    svg.textContent = "";
-    var tit = el("text", { x: 40, y: 92, class: "titulo-mapa", id: "titulo-mapa", "font-size": 50 }, svg);
-    tit.textContent = t("titulo");
-    el("text", { x: 42, y: 126, class: "sub-mapa", "font-size": 18 }, svg).textContent = t("sub");
-
-    gLinhas = el("g", {}, svg);
-    // linhas desenhadas por baixo; Automações (amarela) leva um filete escuro fino para não desaparecer no branco
-    LINHAS.slice().reverse().forEach(function (L, i) {
-      var p = el("path", { d: d(L.pts), class: "linha", stroke: L.hex, pathLength: 1, "data-l": L.id }, gLinhas);
-      p.style.animationDelay = (120 * (LINHAS.length - 1 - i)) + "ms";
-    });
-
-    // central
-    var cg = el("g", { class: "central", tabindex: 0, role: "button", "aria-label": t("central") + " RibeiroMD" }, svg);
-    el("circle", { cx: C[0], cy: C[1] - 7, r: 34, class: "aro" }, cg);
-    var clip = el("clipPath", { id: "clip-av" }, cg);
-    el("circle", { cx: C[0], cy: C[1] - 7, r: 28 }, clip);
-    el("image", { href: "img/avatar.png", x: C[0] - 28, y: C[1] - 35, width: 56, height: 56, "clip-path": "url(#clip-av)" }, cg);
-    var cn = el("text", { x: 802, y: 432, class: "central-nome" }, svg);
-    cn.textContent = "RibeiroMD";
-    cn.style.animationDelay = "500ms";
-    cg.addEventListener("click", function () { selecionar(null); });
-    cg.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(null); } });
-
-    gEst = el("g", {}, svg);
-    ORDEM.forEach(function (nm, i) {
-      var E = EST[nm], p = E.pos, L = E.linhas[0];
-      var troca = E.linhas.length > 1;
-      var g = el("g", { class: "st", tabindex: 0, role: "button", "data-id": E.id,
-        "aria-label": nm + ", " + E.linhas.map(function (l) { return t("linhaDe") + " " + l.n + " " + l.nome[lang]; }).join(", ") }, gEst);
-      g.style.animationDelay = (700 + i * 18) + "ms";
-      el("circle", { cx: p.x, cy: p.y, r: 22, class: "alvo" }, g);
-      el("circle", { cx: p.x, cy: p.y, r: troca ? 21 : 16, class: "anel" }, g);
-      if (troca) {
-        if (nm === "DeskStats") el("rect", { x: p.x - 11, y: p.y - 19, width: 22, height: 38, rx: 11, class: "troca" }, g);
-        else el("circle", { cx: p.x, cy: p.y, r: 11, class: "troca" }, g);
-      } else {
-        var v = { dr: [0, 1], dl: [0, 1], ur: [0, -1], l: [-1, 0], r: [0.7071, -0.7071], up: [0, -1] }[p.lab];
-        if (nm === "MAIA") v = [-0.7071, 0.7071];
-        el("line", { x1: p.x, y1: p.y, x2: p.x + v[0] * 13, y2: p.y + v[1] * 13, class: "tick", stroke: L.hex }, g);
-        if (E.it.estado === "dev") el("circle", { cx: p.x + v[0] * 14, cy: p.y + v[1] * 14, r: 4, class: "obra", stroke: L.hex }, g);
-      }
-      var o = 4, tx;
-      var pos = {
-        dr: { tr: "translate(" + (p.x + 4) + "," + (p.y + 20) + ") rotate(45)", a: "start" },
-        dl: { tr: "translate(" + (p.x - 4) + "," + (p.y + 20) + ") rotate(-45)", a: "end" },
-        ur: { tr: "translate(" + (p.x + 4) + "," + (p.y - 20) + ") rotate(-45)", a: "start" },
-        l: { tr: "translate(" + (p.x - 20) + "," + (p.y + 5) + ")", a: "end" },
-        r: { tr: "translate(" + (p.x + 18) + "," + (p.y + 5) + ")", a: "start" },
-        up: { tr: "translate(" + (p.x + 14) + "," + (p.y - 26) + ")", a: "start" }
-      }[p.lab];
-      tx = el("text", { transform: pos.tr, "text-anchor": pos.a }, g);
-      tx.textContent = nm;
-      if (E.it.estado === "dev") g.classList.add("dev");
-      g.addEventListener("click", function () { selecionar(E.id, true); });
-      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(E.id, true); } });
-      g.addEventListener("mouseenter", function () { focarLinhas(E.linhas); });
-      g.addEventListener("mouseleave", function () { focarLinhas(null); });
-    });
-
-    // legenda
-    var lg = el("g", { class: "legenda" }, svg);
-    lg.style.animationDelay = "600ms";
-    el("text", { x: 1300, y: 70, class: "cab" }, lg).textContent = t("linhasCab");
-    el("line", { x1: 1300, y1: 82, x2: 1660, y2: 82, stroke: "#17181b", "stroke-width": 2 }, lg);
-    LINHAS.forEach(function (L, i) {
-      var y = 116 + i * 36;
-      var r = el("g", { class: "leg", tabindex: 0, role: "button", "aria-label": t("linhaDe") + " " + L.n + " " + L.nome[lang] }, lg);
-      el("rect", { x: 1296, y: y - 18, width: 368, height: 34, fill: "transparent" }, r);
-      badgeSvg(L, 1314, y - 2, 13, r);
-      el("rect", { x: 1336, y: y - 6, width: 36, height: 9, rx: 4.5, fill: L.hex }, r);
-      var nmT = el("text", { x: 1384, y: y + 4, class: "nome" }, r);
-      nmT.textContent = L.nome[lang];
-      var nT = el("text", { x: 1660, y: y + 4, class: "n", "text-anchor": "end" }, r);
-      nT.textContent = t("estacoes")(L.est.length);
-      r.addEventListener("mouseenter", function () { focarLinhas([L]); });
-      r.addEventListener("mouseleave", function () { focarLinhas(null); });
-      r.addEventListener("focus", function () { focarLinhas([L]); });
-      r.addEventListener("blur", function () { focarLinhas(null); });
-      r.addEventListener("click", function () { selecionar(EST[L.est[0].nome].id, true, L); });
-      r.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(EST[L.est[0].nome].id, true, L); } });
-    });
-    var ob = el("g", {}, lg);
-    el("line", { x1: 1314, y1: 330, x2: 1314, y2: 343, class: "tick", stroke: "#17181b" }, ob);
-    el("circle", { cx: 1314, cy: 348, r: 5, class: "obra", stroke: "#17181b", fill: "#fff", "stroke-width": 3 }, ob);
-    el("text", { x: 1336, y: 344, class: "n", "font-size": 15, "font-style": "italic" }, ob).textContent = t("obras");
-    el("line", { x1: 1300, y1: 372, x2: 1660, y2: 372, stroke: "#d8dbe0", "stroke-width": 1.5 }, lg);
-    legTotal = el("text", { x: 1300, y: 410, class: "pass-n" }, lg);
-    legTotal.textContent = fmt(totalDownloads());
-    el("text", { x: 1300, y: 434, class: "pass" }, lg).textContent = t("passageiros");
-
-    comboio = el("g", { class: "comboio", opacity: 0 }, svg);
-    el("rect", { x: -17, y: -8, width: 34, height: 16, rx: 8, fill: "#0f1b33", stroke: "#fff", "stroke-width": 3 }, comboio);
-    el("rect", { x: 5, y: -3, width: 7, height: 6, rx: 2, fill: "#ffd23f" }, comboio);
-
-    if (!reduz && !desenhado) document.getElementById("mapa-el").classList.add("anima");
-    desenhado = true;
-  }
-  var desenhado = false;
-
-  function focarLinhas(ls) {
-    var m = document.getElementById("mapa-el");
-    m.classList.toggle("foco", !!ls);
-    var ids = ls ? ls.map(function (l) { return l.id; }) : [];
-    svg.querySelectorAll(".linha").forEach(function (p) { p.classList.toggle("on", ids.indexOf(p.getAttribute("data-l")) >= 0); });
-    svg.querySelectorAll(".st").forEach(function (g) {
-      var E = POR_ID[g.getAttribute("data-id")];
-      g.classList.toggle("on", !!E && E.linhas.some(function (l) { return ids.indexOf(l.id) >= 0; }));
-    });
-  }
-
-  /* ---------- comboio ---------- */
-  function percurso(L, alvo) {
-    // pontos da linha desde a central até à estação (projeção no segmento mais perto)
-    var pts = L.pts, melhor = null;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1];
-      var l2 = dx * dx + dy * dy, u = Math.max(0, Math.min(1, ((alvo.x - a[0]) * dx + (alvo.y - a[1]) * dy) / l2));
-      var px = a[0] + u * dx, py = a[1] + u * dy, dist = Math.hypot(px - alvo.x, py - alvo.y);
-      if (!melhor || dist < melhor.dist) melhor = { i: i, p: [px, py], dist: dist };
-    }
-    return pts.slice(0, melhor.i + 1).concat([melhor.p]);
-  }
-  var animC = 0, ondeComboio = null;
-  function andar(L, E) {
-    var caminho = percurso(L, E.pos);
-    var seg = [], tot = 0;
-    for (var i = 0; i < caminho.length - 1; i++) {
-      var s = Math.hypot(caminho[i + 1][0] - caminho[i][0], caminho[i + 1][1] - caminho[i][1]);
-      seg.push(s); tot += s;
-    }
-    function em(dd) {
-      for (var i = 0; i < seg.length; i++) {
-        if (dd <= seg[i] || i === seg.length - 1) {
-          var a = caminho[i], b = caminho[i + 1], u = seg[i] ? Math.min(1, dd / seg[i]) : 1;
-          return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, ang: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
-        }
-        dd -= seg[i];
-      }
-    }
-    var pos = function (q) { comboio.setAttribute("transform", "translate(" + q.x + "," + q.y + ") rotate(" + q.ang + ")"); };
-    comboio.setAttribute("opacity", 1);
-    cancelAnimationFrame(animC);
-    if (reduz || tot < 1) { pos(em(tot)); return; }
-    var dur = Math.min(1400, 450 + tot * 0.9), t0 = performance.now();
-    (function passo(agora) {
-      var k = Math.min(1, (agora - t0) / dur);
-      var e = 1 - Math.pow(1 - k, 4);
-      pos(em(e * tot));
-      if (k < 1) animC = requestAnimationFrame(passo);
-    })(t0);
-  }
-
-  /* ---------- painel ---------- */
   var ICO = {
-    seta: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-    ext: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-    esq: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+    virar: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>',
+    ext: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    seta: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fmt(n) { return Number(n).toLocaleString(lang === "en" ? "en-GB" : "pt-PT"); }
-  function badge(L) { return '<span class="bdg' + (L.claro ? " claro" : "") + '" style="--c:' + L.hex + '" title="' + t("linhaDe") + " " + L.n + " " + esc(L.nome[lang]) + '">' + L.n + "</span>"; }
 
-  var atual = null, linhaAtual = null;
-  function htmlCentral() {
-    return '<div class="painel-cab"><div class="badges">' + LINHAS.map(badge).join("") + "</div>" +
-      '<span class="tag">' + t("central") + "</span></div>" +
-      '<div class="painel-corpo"><h2 style="font-size:1.7em;font-weight:900;letter-spacing:-.02em;line-height:1.1">' + t("ola") + "</h2>" +
-      '<p class="det" style="font-size:1.05em;color:var(--board-ink)">' + t("olaP") + "</p>" +
-      '<p class="meta"><span><b>' + ORDEM.length + "</b> " + (lang === "en" ? "stations" : "estações") + "</span><span><b>" + LINHAS.length + "</b> " + (lang === "en" ? "lines" : "linhas") +
-      '</span><span><b class="dl-total">' + fmt(totalDownloads()) + "</b> " + t("passageiros") + "</span></p>" +
-      '<div class="acoes"><button class="btn" type="button" data-ir="fish-notifier">' + t("verMods") + " " + ICO.seta + '</button><a class="lnk" href="#contacto">' + t("falar") + "</a></div></div>";
-  }
-  function htmlEstacao(E, L) {
-    var it = E.it, i = L.est.findIndex(function (e) { return e.nome === E.nome; });
-    var ant = L.est[i - 1], seg = L.est[i + 1];
-    var links = it.links || [];
-    var prim = links.filter(function (l) { return /testa|ver site/i.test(l.t); })[0];
-    var outros = links.filter(function (l) { return l !== prim; });
-    var tag = tr(it, "tag") || "";
-    var dl = it.downloads ? '<span><b>' + fmt(it.downloads) + "</b> " + t("downloads") + "</span>" : "";
-    var est = it.estado ? "<span>" + t("estado")[it.estado] + "</span>" : "";
-    var tech = (it.tech || []).length ? "<span>" + it.tech.map(esc).join(" · ") + "</span>" : "";
-    var corr = E.linhas.length > 1 ? "<span>" + t("corresp") + " " + E.linhas.filter(function (l) { return l !== L; }).map(function (l) { return l.nome[lang]; }).join(", ") + "</span>" : "";
-    var fun = (tr(it, "funcionalidades") || []).slice(0, 3);
-    var acoes = "";
-    if (prim) acoes += '<a class="btn" href="' + esc(prim.u) + '" target="_blank" rel="noopener">' + esc(lang === "en" ? (/testa/i.test(prim.t) ? "Try it" : "Visit site") : prim.t) + " " + ICO.ext + "</a>";
-    outros.forEach(function (l) { acoes += '<a class="lnk" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t === "Código" && lang === "en" ? "Code" : l.t) + " " + ICO.ext + "</a>"; });
-    if (!links.length) acoes += '<span class="nota">' + (it.privado ? t("privado") : (lang === "en" ? "No public link yet" : "Ainda sem link público")) + "</span>";
-    return '<div class="painel-cab" style="--cor:' + L.hex + '"><div class="badges">' + E.linhas.map(badge).join("") + "</div>" +
-      "<h2>" + esc(tr(it, "nome") || it.nome) + '</h2><span class="tag">' + esc(tag) + "</span></div>" +
-      '<div class="painel-corpo" style="--cor:' + L.hex + '">' +
-      (it.imagem ? '<img class="capa" src="' + esc(it.imagem) + '" alt="" loading="lazy">' : "") +
-      '<p class="resumo">' + esc(tr(it, "resumo") || "") + "</p>" +
-      (fun.length ? "<ul>" + fun.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
-      '<p class="meta">' + dl + est + tech + corr + "</p></div>" +
-      '<div class="painel-pe"><div class="acoes">' + acoes + "</div>" +
-      '<div class="nav-est"><button type="button" data-ir="' + (ant ? slug(ant.nome) : "") + '" data-l="' + L.id + '"' + (ant ? "" : " disabled") + ">" + ICO.esq + (ant ? esc(ant.nome) : "") + "</button>" +
-      '<button type="button" data-ir="' + (seg ? slug(seg.nome) : "") + '" data-l="' + L.id + '"' + (seg ? "" : " disabled") + ">" + (seg ? esc(seg.nome) : "") + ICO.seta + "</button></div>" +
-      "</div>";
-  }
-
-  function selecionar(id, mover, linhaPedida) {
-    var E = id ? POR_ID[id] : null;
-    atual = E;
-    var L = E ? (linhaPedida && E.linhas.indexOf(linhaPedida) >= 0 ? linhaPedida : (linhaAtual && E.linhas.indexOf(linhaAtual) >= 0 ? linhaAtual : E.linhas[0])) : null;
-    linhaAtual = L;
-    var html = E ? htmlEstacao(E, L) : htmlCentral();
-    ["painel", "painel-m"].forEach(function (pid) { document.getElementById(pid).innerHTML = html; });
-    svg.querySelectorAll(".st").forEach(function (g) { g.classList.toggle("ativa", !!E && g.getAttribute("data-id") === E.id); });
-    document.querySelectorAll(".faixa li").forEach(function (li) { li.classList.toggle("ativa", !!E && li.getAttribute("data-id") === E.id); });
-    if (E) { andar(L, E); history.replaceState(null, "", "#e/" + E.id); }
-    else { comboio && comboio.setAttribute("opacity", 0); if (/^#e\//.test(location.hash)) history.replaceState(null, "", location.pathname); }
-    if (mover && E && innerWidth <= 1080) {
-      var wrap = document.querySelector(".mapa-wrap"), m = document.getElementById("mapa-el");
-      var x = E.pos.x / 1700 * m.offsetWidth - wrap.clientWidth / 2;
-      wrap.scrollTo({ left: x, behavior: reduz ? "auto" : "smooth" });
+  /* ---------- um cromo ---------- */
+  function cromo(it) {
+    var c = it._col, dev = it.estado === "dev", nome = tr(it, "nome") || it.nome;
+    var cls = "cromo" + (it.destaque && !dev ? " brilhante" : "") + (dev ? " por-colar" : "");
+    var frente;
+    if (dev) {
+      frente = '<div class="face frente"><span class="grande">' + num(it._num) + '</span><span class="nome">' + esc(nome) + '</span><span class="tipo">' + t("porColar") + " · " + t("emDev") + "</span></div>";
+    } else {
+      var arte;
+      if (it.imagem) arte = '<img class="capa-img" src="' + esc(it.imagem) + '" alt="" loading="lazy">';
+      else if (ICONES[it.nome]) arte = '<img class="icone" src="img/mods/' + ICONES[it.nome] + '.png" alt="" loading="lazy">';
+      else arte = '<span class="mono" aria-hidden="true">' + esc(mono(it.nome)) + "</span>";
+      var prim = linkPrincipal(it);
+      var st = it.downloads ? fmt(it.downloads) + " dl" : (prim ? t("aoVivo") : (it.estado === "publicado" ? t("publicado") : ""));
+      frente = '<div class="face frente"><span class="num">' + num(it._num) + '</span><div class="arte trama">' + arte + "</div>" +
+        (st ? '<span class="stat">' + esc(st) + "</span>" : "") +
+        '<div class="rodape"><span class="nome">' + esc(nome) + '</span><span class="tipo">' + esc(tr(it, "tag") || "") + "</span></div></div>";
     }
-  }
-
-  document.addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-ir]");
-    if (!b || !b.getAttribute("data-ir")) return;
-    var L = LINHAS.filter(function (l) { return l.id === b.getAttribute("data-l"); })[0];
-    selecionar(b.getAttribute("data-ir"), true, L);
-  });
-
-  /* ---------- lista de linhas ---------- */
-  function desenharLinhas() {
-    var box = document.getElementById("lista-linhas");
-    box.innerHTML = LINHAS.map(function (L) {
-      var c = CAT[L.cat] || {};
-      var desc = lang === "en" && c.en ? c.en.desc : c.desc;
-      return '<article class="linha-bloco" style="--c:' + L.hex + '"><div class="lb-cab">' + badge(L) + "<h3>" + esc(L.nome[lang]) + "</h3>" +
-        (desc ? '<span class="desc">' + esc(desc) + "</span>" : "") + '<span class="cont">' + t("estacoes")(L.est.length) + "</span></div>" +
-        '<ol class="faixa">' + L.est.map(function (e) {
-          var E = EST[e.nome]; if (!E) return "";
-          var sb = E.it.estado === "dev" ? t("obras") : (E.it.downloads ? fmt(E.it.downloads) + " " + t("downloads") : (tr(E.it, "tag") || ""));
-          return '<li data-id="' + E.id + '"><button type="button" data-ir="' + E.id + '" data-l="' + L.id + '"><span class="pt' + (E.linhas.length > 1 ? " troca-pt" : "") + '"></span><span class="tx"><span class="nm">' + esc(e.nome) + '</span><span class="sb">' + esc(sb) + "</span></span></button></li>";
-        }).join("") + "</ol></article>";
+    var links = (it.links || []).map(function (l) {
+      var txt = /testa/i.test(l.t) ? t("testa") : /ver site/i.test(l.t) ? t("site") : /c[oó]digo/i.test(l.t) ? t("codigo") : l.t;
+      return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(txt) + " " + ICO.ext + "</a>";
     }).join("");
-    box.querySelectorAll(".faixa button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.getElementById("mapa").scrollIntoView({ behavior: reduz ? "auto" : "smooth" });
-      });
-    });
+    if (!links) links = '<span class="sem">' + (it.privado ? t("privado") : t("semLink")) + "</span>";
+    var verso = '<div class="face verso"><div class="topo"><b>' + num(it._num) + "</b></div>" +
+      "<h3>" + esc(nome) + "</h3><p>" + esc(tr(it, "resumo") || "") + "</p>" +
+      ((it.tech || []).length ? '<span class="tech">' + it.tech.map(esc).join(" · ") + "</span>" : "") +
+      (it.downloads ? '<span class="tech">' + fmt(it.downloads) + " " + t("dl") + "</span>" : "") +
+      '<div class="links">' + links + "</div>" +
+      '<button class="voltar" type="button" aria-label="' + t("voltar") + '">' + ICO.virar + "</button></div>";
+    return '<div class="' + cls + '" style="--c:' + c.hex + '" data-n="' + it._num + '"><div class="vira">' + frente + verso + "</div>" +
+      '<button class="virar" type="button" aria-label="' + esc(t("virar") + ": " + nome) + '" aria-expanded="false"></button></div>';
   }
 
-  /* ---------- downloads ---------- */
-  var vivos = {};
-  function totalDownloads() {
-    var s = 0;
-    ORDEM.forEach(function (nm) { s += Math.max(EST[nm].it.downloads || 0, vivos[slug(nm).replace(/-/g, "")] || 0); });
-    return s;
-  }
-  function atualizarTotais() {
-    var v = fmt(totalDownloads());
-    if (legTotal) legTotal.textContent = v;
-    document.querySelectorAll(".dl-total").forEach(function (e) { e.textContent = v; });
-  }
-  fetch("https://ribeiro-md.github.io/DMRCFStatus/historico.js")
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (txt) {
-      var reg = JSON.parse(txt.slice(txt.indexOf("=") + 1).trim().replace(/;$/, ""));
-      reg.forEach(function (r) { Object.keys(r.p).forEach(function (id) { var k = slug(r.p[id].n).replace(/-/g, ""); vivos[k] = Math.max(vivos[k] || 0, r.p[id].d || 0); }); });
-      ORDEM.forEach(function (nm) { var k = slug(nm).replace(/-/g, ""); if (vivos[k] > (EST[nm].it.downloads || 0)) EST[nm].it.downloads = vivos[k]; });
-      atualizarTotais();
-    })
-    .catch(function () {});
-  fetch("https://api.github.com/users/Ribeiro-MD")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (u) { if (u && u.public_repos) document.getElementById("gh-repos").textContent = t("repos")(u.public_repos); })
-    .catch(function () {});
-
-  /* ---------- idioma ---------- */
-  function aplicarIdioma() {
+  /* ---------- desenhar ---------- */
+  function desenhar() {
     document.documentElement.lang = lang === "en" ? "en" : "pt-PT";
     document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
     var b = document.getElementById("lang");
     b.textContent = lang === "en" ? "PT" : "EN";
     b.setAttribute("aria-label", lang === "en" ? "Mudar para português" : "Switch to English");
-    desenharMapa();
-    desenharLinhas();
-    var gh = document.getElementById("gh-repos");
-    gh.textContent = "";
-    selecionar(atual ? atual.id : null, false, linhaAtual);
+
+    var brilh = TODOS.filter(function (it) { return it.destaque && it.estado !== "dev"; }).length;
+    var dev = TODOS.filter(function (it) { return it.estado === "dev"; }).length;
+    document.getElementById("numeros").innerHTML =
+      "<div><b>" + TODOS.length + "</b><span>" + t("cromos") + "</span></div>" +
+      "<div><b>" + brilh + "</b><span>" + t("brilhantes") + "</span></div>" +
+      "<div><b>" + fmt(totalDl(TODOS)) + "</b><span>" + t("downloads") + "</span></div>";
+    document.getElementById("faltam").textContent = t("faltam")(dev);
+
+    // leque da capa: o cromo #00 à frente, três reais atrás
+    var porNome = {}; TODOS.forEach(function (it) { porNome[it.nome] = it; });
+    var leque = ["Immersive Ride", "Cidade de Commits", "DeskStats"].map(function (nm) { return porNome[nm]; }).filter(Boolean);
+    var zero = '<div class="cromo brilhante" style="--c:#c01f25"><div class="vira"><div class="face frente"><span class="num">#00</span><div class="arte"><img class="avatar" src="img/avatar.png" alt="Avatar do RibeiroMD"></div>' +
+      '<div class="rodape"><span class="nome">RibeiroMD</span><span class="tipo">' + t("zero") + "</span></div></div></div></div>";
+    document.getElementById("leque").innerHTML = leque.map(cromo).join("") + zero;
+
+    document.getElementById("tabs").innerHTML = COLS.map(function (c) {
+      return '<a href="#' + c.id + '" style="--c:' + c.hex + '" data-col="' + c.id + '">' + esc(t("cols")[c.id][0]) + '<span class="n">' + c.itens.length + "</span></a>";
+    }).join("");
+
+    var pag = 1;
+    document.getElementById("colecoes").innerHTML = COLS.map(function (c) {
+      var esp = especialDe(c), resto = c.itens.filter(function (it) { return it !== esp; });
+      var dl = totalDl(c.itens), vivos = c.itens.filter(function (it) { return linkPrincipal(it); }).length;
+      var stats = "<div><b>" + c.itens.length + "</b><span>" + t("cromos") + "</span></div>" +
+        (dl ? "<div><b>" + fmt(dl) + "</b><span>" + t("downloads") + "</span></div>" : "") +
+        (vivos && !dl ? "<div><b>" + vivos + "</b><span>" + t("testar") + "</span></div>" : "");
+      return '<section class="dupla trama" id="' + c.id + '" style="--c:' + c.hex + '" aria-labelledby="t-' + c.id + '">' +
+        '<div class="pagina esq equipa"><h2 id="t-' + c.id + '">' + esc(t("cols")[c.id][0]) + '</h2><p class="desc">' + esc(t("cols")[c.id][1]) + "</p>" +
+        '<div class="stats">' + stats + "</div>" +
+        '<div class="especial"><div class="ranhura">' + cromo(esp) + '</div><p class="legenda"><b>' + t("especial") + "</b>" + esc(tr(esp, "resumo") || "") + "</p></div>" +
+        '<span class="desliza">' + t("desliza") + " " + ICO.seta + "</span>" +
+        '<span class="folha">' + t("pag") + " " + (pag++) + "</span></div>" +
+        '<div class="pagina dir"><div class="ranhuras">' + resto.map(function (it) { return '<div class="ranhura">' + cromo(it) + "</div>"; }).join("") + "</div>" +
+        '<span class="folha">' + t("pag") + " " + (pag++) + "</span></div></section>";
+    }).join("");
+    mostrarRepos();
+    // volta a virar os cromos que já estavam virados (o desenho é refeito quando chegam os downloads)
+    VIRADOS.forEach(function (k) {
+      var cr = document.querySelector('.dupla .cromo[data-n="' + k + '"]');
+      if (cr) { cr.classList.add("virado"); cr.querySelector(".virar").setAttribute("aria-expanded", "true"); }
+    });
   }
+  var VIRADOS = new Set();
+
+  /* ---------- virar e brilhar ---------- */
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target.closest(".virar, .voltar");
+    var cr = alvo && alvo.closest(".cromo");
+    if (!cr) return;
+    var virado = cr.classList.toggle("virado");
+    if (cr.dataset.n) VIRADOS[virado ? "add" : "delete"](cr.dataset.n);
+    var bt = cr.querySelector(".virar");
+    bt.setAttribute("aria-expanded", virado ? "true" : "false");
+    if (virado) { var l = cr.querySelector(".verso a, .verso .voltar"); l && setTimeout(function () { l.focus({ preventScroll: true }); }, reduz ? 0 : 350); }
+    else bt.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    var cr = ev.target.closest && ev.target.closest(".cromo.virado");
+    if (cr) { VIRADOS.delete(cr.dataset.n); cr.classList.remove("virado"); var bt = cr.querySelector(".virar"); bt.setAttribute("aria-expanded", "false"); bt.focus(); }
+  });
+  if (!reduz && matchMedia("(pointer: fine)").matches) {
+    document.addEventListener("pointermove", function (ev) {
+      var cr = ev.target.closest && ev.target.closest(".brilhante");
+      if (!cr) return;
+      var r = cr.getBoundingClientRect();
+      cr.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      cr.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+  }
+
+  /* separador ativo conforme a dupla visível */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll("#tabs a").forEach(function (a) { a.classList.toggle("ativo", a.getAttribute("data-col") === e.target.id); });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  function observar() { io.disconnect(); document.querySelectorAll(".dupla").forEach(function (d) { io.observe(d); }); }
+
+  /* ---------- downloads e repos ao vivo ---------- */
+  var ghRepos = 0;
+  function mostrarRepos() { document.getElementById("gh-repos").textContent = ghRepos ? t("repos")(ghRepos) : ""; }
+  fetch("https://ribeiro-md.github.io/DMRCFStatus/historico.js")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) {
+      var reg = JSON.parse(txt.slice(txt.indexOf("=") + 1).trim().replace(/;$/, ""));
+      var m = {};
+      reg.forEach(function (r) { Object.keys(r.p).forEach(function (id) { var k = slug(r.p[id].n); m[k] = Math.max(m[k] || 0, r.p[id].d || 0); }); });
+      var mudou = false;
+      TODOS.forEach(function (it) { var k = slug(it.nome); if (m[k] > (it.downloads || 0)) { it.downloads = m[k]; mudou = true; } });
+      if (mudou) { desenhar(); observar(); }
+    })
+    .catch(function () {});
+  fetch("https://api.github.com/users/Ribeiro-MD")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (u) { if (u && u.public_repos) { ghRepos = u.public_repos; mostrarRepos(); } })
+    .catch(function () {});
+
   document.getElementById("lang").addEventListener("click", function () {
     lang = lang === "en" ? "pt" : "en";
     localStorage.setItem("lang", lang);
-    aplicarIdioma();
+    desenhar(); observar();
   });
 
-  // teclado: setas andam pela linha atual
-  document.addEventListener("keydown", function (ev) {
-    if (!atual || !linhaAtual || /input|textarea/i.test(ev.target.tagName)) return;
-    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
-    var i = linhaAtual.est.findIndex(function (e) { return e.nome === atual.nome; });
-    var n = linhaAtual.est[i + (ev.key === "ArrowRight" ? 1 : -1)];
-    if (n) { ev.preventDefault(); selecionar(slug(n.nome), true, linhaAtual); var g = svg.querySelector('.st[data-id="' + slug(n.nome) + '"]'); g && g.focus({ preventScroll: true }); }
-  });
-
-  var m = location.hash.match(/^#e\/(.+)$/);
-  if (m && POR_ID[m[1]]) atual = POR_ID[m[1]];
-  aplicarIdioma();
-  // em ecrãs estreitos o mapa começa centrado na estação central
-  if (innerWidth <= 1080) {
-    var wrap0 = document.querySelector(".mapa-wrap");
-    wrap0.scrollLeft = C[0] / 1700 * document.getElementById("mapa-el").offsetWidth - wrap0.clientWidth / 2;
-  }
+  if (!reduz) document.getElementById("mesa").classList.add("anima");
+  desenhar(); observar();
 })();
 </script>
 </body>
