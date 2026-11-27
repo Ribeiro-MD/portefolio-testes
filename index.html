@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RibeiroMD · Rede de projetos</title>
+<meta name="description" content="Portefólio do RibeiroMD como uma rede de metro: apps Android e de PC, webapps, automações e mods e plugins de Minecraft.">
+<meta property="og:title" content="RibeiroMD · Rede de projetos">
+<meta property="og:description" content="Seis linhas, mais de trinta estações: apps, automações e mods de Minecraft.">
+<meta property="og:image" content="https://ribeiro-md.github.io/img/avatar.png">
+<meta name="theme-color" content="#0f1b33">
+<link rel="icon" type="image/png" href="img/foto.png">
+<link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/overpass-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/overpass-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --paper: #ffffff;
+  --paper-2: #f3f4f6;
+  --ink: #17181b;
+  --ink-2: #4e535b;
+  --rule: #d8dbe0;
+  --board: #0f1b33;
+  --board-2: #1a2a4a;
+  --board-ink: #ffffff;
+  --board-muted: #b9c4d8;
+  --signal: #ffd23f;
+
+  --l1: #12924a; /* Mods */
+  --l2: #7a3b97; /* Plugins */
+  --l3: #d4202a; /* Android */
+  --l4: #0a5cad; /* Desktop */
+  --l5: #e57a00; /* Web */
+  --l6: #f2c200; /* Automações */
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --u: calc(100cqw / 1700); /* uma unidade do mapa */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: "Overpass", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--signal); color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--l4); outline-offset: 3px; border-radius: 4px; }
+html { scrollbar-color: #9aa1ab var(--paper-2); }
+
+/* ---------- barra de sinalética ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 24px;
+  height: 56px; padding: 0 clamp(16px, 3vw, 40px);
+  background: var(--board); color: var(--board-ink);
+}
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+.roundel {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--signal); color: var(--board);
+  font-weight: 900; font-size: 17px; line-height: 1; padding-top: 2px;
+}
+.topo nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.topo nav a {
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 8px 12px; border-radius: 6px; color: var(--board-muted);
+  transition: color .2s, background-color .2s;
+}
+.topo nav a:hover { color: var(--board-ink); background: var(--board-2); }
+.lang {
+  margin-left: 8px; font-weight: 800; font-size: 13px; letter-spacing: .04em;
+  padding: 6px 10px 4px; border-radius: 6px;
+  border: 1.5px solid var(--board-muted); color: var(--board-ink);
+  transition: background-color .2s, color .2s;
+}
+.lang:hover { background: var(--board-ink); color: var(--board); }
+
+/* ---------- mapa ---------- */
+.mapa-wrap { container-type: inline-size; position: relative; }
+.mapa { position: relative; aspect-ratio: 1700 / 980; width: 100%; }
+.mapa > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+.titulo-mapa { font-weight: 900; letter-spacing: -.03em; fill: var(--ink); }
+.sub-mapa { fill: var(--ink-2); font-weight: 500; }
+
+.linha { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; transition: opacity .35s var(--ease-out); }
+.tick { stroke-width: 5; stroke-linecap: butt; }
+.troca { fill: #fff; stroke: var(--ink); stroke-width: 3.5; }
+.st { cursor: pointer; outline: none; }
+.st .alvo { fill: transparent; }
+.st text { font-size: 15.5px; font-weight: 600; fill: var(--ink); transition: fill .2s; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.st .obras { font-weight: 500; fill: var(--ink-2); font-style: italic; }
+.st:hover text, .st:focus-visible text { fill: var(--l4); }
+.st .anel { fill: none; stroke: var(--board); stroke-width: 3; opacity: 0; transition: opacity .2s; }
+.st:focus-visible .anel { opacity: 1; stroke: var(--l4); stroke-dasharray: 4 3; }
+.st.ativa .anel { opacity: 1; }
+.st.ativa text { font-weight: 800; }
+.mapa.foco .linha:not(.on), .mapa.foco .st:not(.on) { opacity: .16; }
+.mapa.foco .st { transition: opacity .35s var(--ease-out); }
+
+.central-nome { font-weight: 900; font-size: 30px; letter-spacing: -.02em; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+.central { cursor: pointer; }
+.central .aro { fill: #fff; stroke: var(--ink); stroke-width: 5; }
+
+.legenda .cab { font-weight: 800; font-size: 17px; fill: var(--ink); }
+.leg { cursor: pointer; }
+.leg text { font-size: 16px; font-weight: 600; fill: var(--ink); }
+.leg .n { fill: var(--ink-2); font-weight: 500; }
+.leg:hover .nome, .leg:focus-visible .nome { text-decoration: underline; }
+.badge-n { font-weight: 900; font-size: 14px; fill: #fff; }
+.pass { font-size: 15px; fill: var(--ink-2); font-weight: 500; }
+.pass-n { font-size: 30px; font-weight: 900; fill: var(--l1); letter-spacing: -.02em; }
+
+.comboio { pointer-events: none; }
+
+/* desenhar as linhas ao carregar */
+.anima .linha { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traca 1.1s var(--ease-out) forwards; }
+.anima .st, .anima .legenda, .anima .central-nome { opacity: 0; animation: aparece .6s var(--ease-out) forwards; }
+@keyframes traca { to { stroke-dashoffset: 0; } }
+@keyframes aparece { to { opacity: 1; } }
+
+/* ---------- painel da estação ---------- */
+.painel {
+  position: absolute; left: calc(var(--u) * 28); bottom: calc(var(--u) * 22);
+  width: calc(var(--u) * 500); max-height: calc(var(--u) * 430);
+  display: flex; flex-direction: column;
+  background: var(--board); color: var(--board-ink);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 18px 40px -12px rgba(15, 27, 51, .45), 0 2px 6px rgba(15, 27, 51, .2);
+  font-size: 15px;
+}
+@media (min-width: 1600px) { .painel { font-size: 16px; } }
+@media (max-width: 1300px) { .painel { font-size: 14px; } }
+.painel-cab { display: flex; align-items: center; gap: 12px; padding: 14px 18px 12px; background: var(--board-2); }
+.painel-cab .badges { display: flex; gap: 5px; flex-shrink: 0; }
+.painel-cab h2 { font-size: 1.55em; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; padding-top: 3px; }
+.painel-cab .tag { margin-left: auto; font-size: .82em; color: var(--board-muted); text-align: right; line-height: 1.25; }
+.painel-corpo { padding: 14px 18px 16px; overflow: auto; scrollbar-color: var(--board-muted) var(--board); }
+.painel-corpo .resumo { font-size: 1.08em; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.painel-corpo .det { color: var(--board-muted); margin-top: 8px; text-wrap: pretty; }
+.painel-corpo .capa { float: right; width: 42%; margin: 4px 0 8px 14px; border-radius: 6px; aspect-ratio: 16/9; object-fit: cover; background: var(--board-2); }
+.painel-corpo ul { list-style: none; margin-top: 10px; clear: both; }
+.painel-corpo li { position: relative; padding-left: 18px; color: var(--board-muted); margin-top: 3px; }
+.painel-corpo li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 3px; border-radius: 2px; background: var(--cor, var(--signal)); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: .88em; color: var(--board-muted); }
+.meta b { color: var(--board-ink); font-weight: 800; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px 8px; border-radius: 8px;
+  background: var(--signal); color: var(--board);
+  font-weight: 800; text-decoration: none; line-height: 1.2;
+  transition: transform .2s var(--ease-out), background-color .2s;
+}
+.btn:hover { transform: translateY(-1px); background: #ffe27a; }
+.btn:active { transform: translateY(0); }
+.lnk { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--board-ink); text-decoration: underline; text-decoration-color: var(--board-muted); }
+.lnk:hover { text-decoration-color: var(--signal); }
+.nota { font-size: .88em; color: var(--board-muted); }
+.nav-est { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--board-2); font-size: .85em; }
+.nav-est button { display: inline-flex; align-items: center; gap: 6px; color: var(--board-muted); font-weight: 700; padding: 4px 2px; }
+.nav-est button:hover { color: var(--board-ink); }
+.nav-est button[disabled] { visibility: hidden; }
+.ico { width: 1em; height: 1em; flex-shrink: 0; }
+
+.bdg {
+  width: 1.6em; height: 1.6em; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  font-weight: 900; font-size: .9em; line-height: 1; padding-top: .12em;
+  color: #fff; background: var(--c);
+}
+.bdg.claro { color: var(--ink); }
+
+/* ---------- linhas (diagramas de linha) ---------- */
+.sec { padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 56px); max-width: 1440px; margin: 0 auto; }
+.sec-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 40px; }
+.sec-cab h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 900; letter-spacing: -.035em; line-height: 1; }
+.sec-cab p { color: var(--ink-2); max-width: 56ch; font-size: 18px; }
+
+.linha-bloco { padding: 28px 0 36px; border-top: 2px solid var(--ink); }
+.linha-bloco + .linha-bloco { border-top-color: var(--rule); border-top-width: 1px; }
+.lb-cab { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lb-cab .bdg { font-size: 20px; }
+.lb-cab h3 { font-size: 28px; font-weight: 900; letter-spacing: -.02em; padding-top: 4px; }
+.lb-cab .desc { color: var(--ink-2); font-size: 16px; padding-top: 3px; }
+.lb-cab .cont { margin-left: auto; font-weight: 700; font-size: 15px; color: var(--ink-2); padding-top: 3px; }
+
+.faixa { list-style: none; display: flex; margin-top: 26px; position: relative; }
+.faixa::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 8px; border-radius: 4px; background: var(--c);
+}
+.faixa li { flex: 1 1 0; min-width: 0; position: relative; }
+.faixa button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  width: 100%; text-align: left; padding: 0 8px 4px 0;
+}
+.faixa .pt { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--c); transition: transform .25s var(--ease-out), background-color .2s; }
+.faixa .pt.troca-pt { border-color: var(--ink); }
+.faixa .tx { display: flex; flex-direction: column; gap: 2px; }
+.faixa .nm { font-weight: 700; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
+.faixa .sb { font-size: 13.5px; color: var(--ink-2); line-height: 1.3; }
+.faixa button:hover .pt, .faixa button:focus-visible .pt { transform: scale(1.25); background: var(--c); }
+.faixa button:hover .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.faixa li.ativa .pt { background: var(--board); border-color: var(--board); transform: scale(1.25); }
+
+/* ---------- contacto (fim da linha) ---------- */
+.fim { background: var(--board); color: var(--board-ink); }
+.fim .sec-cab h2 { color: var(--board-ink); }
+.fim .sec-cab p { color: var(--board-muted); }
+.placa { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--signal); font-weight: 800; font-size: 17px; }
+.partidas { list-style: none; border-top: 1px solid var(--board-2); }
+.partidas li { border-bottom: 1px solid var(--board-2); }
+.partidas a {
+  display: grid; grid-template-columns: minmax(110px, 200px) 1fr auto; align-items: center; gap: 16px;
+  padding: 22px 12px; text-decoration: none;
+  transition: background-color .25s var(--ease-out), color .25s;
+}
+.partidas .k { color: var(--board-muted); font-weight: 700; font-size: 16px; }
+.partidas .v { font-size: clamp(20px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; line-height: 1.15; padding-top: 4px; }
+.partidas .ico { width: 28px; height: 28px; color: var(--board-muted); transition: transform .3s var(--ease-out), color .2s; }
+.partidas a:hover { background: var(--signal); color: var(--board); }
+.partidas a:hover .k, .partidas a:hover .ico { color: var(--board); }
+.partidas a:hover .ico { transform: translateX(4px); }
+
+footer { background: var(--board); color: var(--board-muted); font-size: 14px; padding: 24px clamp(16px, 4vw, 56px) 32px; border-top: 1px solid var(--board-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* ---------- ecrãs estreitos ---------- */
+@media (max-width: 1080px) {
+  .mapa-wrap { overflow-x: auto; overscroll-behavior-x: contain; container-type: normal; }
+  .mapa { width: 1100px; --u: calc(1100px / 1700); }
+  .painel-fora .painel { position: static; width: auto; max-height: none; margin: 0; border-radius: 0; box-shadow: none; font-size: 16px; }
+}
+.dica { display: none; }
+.painel-fora { display: none; }
+@media (max-width: 1080px) {
+  .painel-fora { display: block; }
+  .dica { display: flex; }
+  .mapa .painel { display: none; }
+}
+.dica { align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; color: var(--ink-2); background: var(--paper-2); }
+
+@media (max-width: 720px) {
+  .faixa { flex-direction: column; margin-top: 18px; }
+  .faixa::before { left: 9px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; }
+  .faixa li { flex: none; }
+  .faixa button { flex-direction: row; align-items: center; gap: 14px; padding: 9px 0; }
+  .faixa .tx { display: flex; flex-direction: column; }
+  .lb-cab .cont { margin-left: 0; width: 100%; }
+  .partidas a { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .partidas .k { grid-column: 1 / -1; }
+  .topo nav a.opc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#mapa"><span class="roundel" aria-hidden="true">R</span>RibeiroMD</a>
+  <nav aria-label="Principal">
+    <a href="#mapa" class="opc" data-t="navMapa">Mapa</a>
+    <a href="#linhas" data-t="navLinhas">Linhas</a>
+    <a href="#contacto" data-t="navContacto">Contacto</a>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section id="mapa" aria-labelledby="titulo-mapa">
+    <div class="mapa-wrap">
+      <div class="mapa" id="mapa-el">
+        <svg id="svg" viewBox="0 0 1700 980" role="group" aria-labelledby="titulo-mapa"></svg>
+        <aside class="painel" id="painel" aria-live="polite"></aside>
+      </div>
+    </div>
+    <p class="dica" data-t="dica">Arrasta o mapa para o lado e toca numa estação.</p>
+    <div class="painel-fora"><aside class="painel" id="painel-m" aria-live="polite"></aside></div>
+  </section>
+
+  <section id="linhas" class="sec" aria-labelledby="t-linhas">
+    <div class="sec-cab">
+      <h2 id="t-linhas" data-t="linhasT">Linhas</h2>
+      <p data-t="linhasP">Todas as estações, linha a linha. Toca numa para ver o projeto no mapa.</p>
+    </div>
+    <div id="lista-linhas"></div>
+  </section>
+
+  <section id="contacto" class="fim" aria-labelledby="t-contacto">
+    <div class="sec">
+      <p class="placa"><span class="roundel" aria-hidden="true">R</span><span data-t="fimPlaca">Fim da linha</span></p>
+      <div class="sec-cab">
+        <h2 id="t-contacto" data-t="fimT">Fala comigo</h2>
+        <p data-t="fimP">Tens um projeto em mente ou queres simplesmente trocar ideias? Responde-se rápido.</p>
+      </div>
+      <ul class="partidas">
+        <li><a href="mailto:devribeiromd@gmail.com"><span class="k">Email</span><span class="v">devribeiromd@gmail.com</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Daniel Ribeiro</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">Ribeiro-MD<span id="gh-repos"></span></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 RibeiroMD</span>
+  <span data-t="rodape">Mapa esquemático: distâncias fora de escala.</span>
+</footer>
+
+<script src="projetos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]estatico/.test(location.search);
+  var lang = (localStorage.getItem("lang") || (navigator.language || "pt").slice(0, 2)) === "en" ? "en" : "pt";
+
+  var T = {
+    pt: {
+      navMapa: "Mapa", navLinhas: "Linhas", navContacto: "Contacto",
+      dica: "Arrasta o mapa para o lado e toca numa estação.",
+      linhasT: "Linhas", linhasP: "Todas as estações, linha a linha. Toca numa para ver o projeto no mapa.",
+      fimPlaca: "Fim da linha", fimT: "Fala comigo",
+      fimP: "Tens um projeto em mente ou queres simplesmente trocar ideias? Responde-se rápido.",
+      rodape: "Mapa esquemático: distâncias fora de escala.",
+      titulo: "Rede RibeiroMD", sub: "Mapa de projetos\u00a0·\u00a0novembro 2026",
+      linhasCab: "Linhas", estacoes: function (n) { return n + (n === 1 ? " estação" : " estações"); },
+      passageiros: "downloads no CurseForge",
+      obras: "em obras", privado: "Código privado",
+      ola: "Olá, sou o Ribeiro!",
+      olaP: "Faço apps Android e de PC, automações para Linux e mods e plugins de Minecraft. Cada estação deste mapa é um projeto: escolhe uma.",
+      verMods: "Começar pela linha Mods", falar: "Falar comigo",
+      downloads: "downloads", estado: { publicado: "Publicado", dev: "Em desenvolvimento" },
+      ant: "Anterior", seg: "Seguinte", central: "Estação central",
+      repos: function (n) { return " · " + n + " repositórios"; },
+      linhaDe: "Linha", corresp: "Correspondência com"
+    },
+    en: {
+      navMapa: "Map", navLinhas: "Lines", navContacto: "Contact",
+      dica: "Drag the map sideways and tap a station.",
+      linhasT: "Lines", linhasP: "Every station, line by line. Tap one to see the project on the map.",
+      fimPlaca: "End of the line", fimT: "Talk to me",
+      fimP: "Got a project in mind or just want to bounce some ideas around? I answer fast.",
+      rodape: "Schematic map: distances not to scale.",
+      titulo: "RibeiroMD Network", sub: "Project map\u00a0·\u00a0November 2026",
+      linhasCab: "Lines", estacoes: function (n) { return n + (n === 1 ? " station" : " stations"); },
+      passageiros: "CurseForge downloads",
+      obras: "under works", privado: "Private code",
+      ola: "Hi, I'm Ribeiro!",
+      olaP: "I build Android and desktop apps, Linux automations, and Minecraft mods and plugins. Every station on this map is a project: pick one.",
+      verMods: "Start with the Mods line", falar: "Talk to me",
+      downloads: "downloads", estado: { publicado: "Published", dev: "In development" },
+      ant: "Previous", seg: "Next", central: "Central station",
+      repos: function (n) { return " · " + n + " repositories"; },
+      linhaDe: "Line", corresp: "Interchange with"
+    }
+  };
+  function t(k) { return T[lang][k]; }
+
+  /* ---------- dados ---------- */
+  var ITENS = {}, CAT = {};
+  window.PROJETOS.forEach(function (c) {
+    (c.subs || [{ id: c.id, itens: c.itens }]).forEach(function (s) {
+      s.itens.forEach(function (it) { ITENS[it.nome] = it; });
+      CAT[s.id] = s;
+    });
+  });
+  function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function tr(it, k) { return lang === "en" && it.en && it.en[k] != null ? it.en[k] : it[k]; }
+
+  /* Geometria do mapa, em unidades do viewBox (1700 x 980). A central fica em 760,480.
+     lab: dr/dl = rodado 45° para baixo à direita/esquerda; ur = rodado para cima;
+     l/r = horizontal à esquerda/direita; up = por cima. */
+  var C = [760, 480];
+  var LINHAS = [
+    { id: "mods", n: 1, cor: "var(--l1)", hex: "#12924a", cat: "mods", nome: { pt: "Mods", en: "Mods" },
+      pts: [C, [1560, 480]],
+      est: ["Fish Notifier", "Immersive Ride", "FavServer", "Item Seeker", "Kick Notifier", "DMRecording", "AFK Optimizer", "DMR Chat", "Chat Tracker", "Random Chest", "DMR Valley", "RibeiroBot", "DMR AutoLogin"]
+        .map(function (nm, i) { return { nome: nm, x: 840 + 60 * i, y: 480, lab: "dr" }; }) },
+    { id: "plugins", n: 2, cor: "var(--l2)", hex: "#7a3b97", cat: "plugins", nome: { pt: "Plugins", en: "Plugins" },
+      pts: [C, [1000, 720], [1530, 720]],
+      est: ["DMRpunishTime", "DMRxpBottle", "ZonaAfk", "DMRUtilitys", "PombaRankup", "DMR Enchanted Books"]
+        .map(function (nm, i) { return { nome: nm, x: 1080 + 90 * i, y: 720, lab: "dr" }; }) },
+    { id: "android", n: 3, cor: "var(--l3)", hex: "#d4202a", cat: "android", nome: { pt: "Android", en: "Android" },
+      pts: [C, [220, 480]],
+      est: [{ nome: "DeskStats", x: 640, y: 473, lab: "up" }, { nome: "DMR Remote", x: 500, y: 480, lab: "dl" },
+            { nome: "StreamDeck Mobile", x: 360, y: 480, lab: "dl" }, { nome: "PocketMic", x: 220, y: 480, lab: "dl" }] },
+    { id: "desktop", n: 4, cor: "var(--l4)", hex: "#0a5cad", cat: "desktop", nome: { pt: "Desktop", en: "Desktop" },
+      pts: [[760, 466], [640, 466], [500, 326], [240, 326]],
+      est: [{ nome: "DeskStats", x: 640, y: 473, lab: "up" }, { nome: "MAIA", x: 570, y: 396, lab: "l" },
+            { nome: "Ribeiro Launcher", x: 400, y: 326, lab: "ur" }, { nome: "Dimensionamento Fotovoltaico", x: 240, y: 326, lab: "ur" }] },
+    { id: "web", n: 5, cor: "var(--l5)", hex: "#e57a00", cat: "web", nome: { pt: "Web", en: "Web" },
+      pts: [C, [760, 870]],
+      est: ["ASCII Art by RibeiroMD", "DMRCFStats", "Cidade de Commits", "Anti IA-Slop"]
+        .map(function (nm, i) { return { nome: nm, x: 760, y: 600 + 90 * i, lab: "l" }; }) },
+    { id: "auto", n: 6, cor: "var(--l6)", hex: "#f2c200", claro: true, cat: "automacoes", nome: { pt: "Automações", en: "Automations" },
+      pts: [C, [760, 260], [1040, 260], [1260, 480]],
+      est: [{ nome: "TwitterTweaks", x: 760, y: 390, lab: "l" }, { nome: "WA Scripts", x: 760, y: 310, lab: "l" },
+            { nome: "DMR | KBMacro", x: 900, y: 260, lab: "ur" }, { nome: "DMR Porter", x: 1150, y: 370, lab: "r" },
+            { nome: "DMR Chat", x: 1260, y: 480, lab: "dr" }] }
+  ];
+  CAT.extensoes && (LINHAS[4].extra = "extensoes");
+
+  // estações por nome, com as linhas a que pertencem
+  var EST = {}, ORDEM = [];
+  LINHAS.forEach(function (L) {
+    L.est.forEach(function (e, i) {
+      var it = ITENS[e.nome];
+      if (!it) { console.warn("Sem dados:", e.nome); return; }
+      if (!EST[e.nome]) { EST[e.nome] = { nome: e.nome, it: it, id: slug(e.nome), linhas: [], pos: e }; ORDEM.push(e.nome); }
+      EST[e.nome].linhas.push(L);
+    });
+  });
+  var POR_ID = {};
+  ORDEM.forEach(function (nm) { POR_ID[EST[nm].id] = EST[nm]; });
+
+  /* ---------- desenhar o mapa ---------- */
+  var svg = document.getElementById("svg");
+  function el(tag, at, pai) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (pai) pai.appendChild(e);
+    return e;
+  }
+  function d(pts) { return "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join("L"); }
+
+  function badgeSvg(L, x, y, r, pai) {
+    var g = el("g", {}, pai);
+    el("circle", { cx: x, cy: y, r: r, fill: L.hex }, g);
+    var tx = el("text", { x: x, y: y + r * 0.38, "text-anchor": "middle", class: "badge-n" }, g);
+    tx.style.fontSize = (r * 1.15) + "px";
+    if (L.claro) tx.style.fill = "#17181b";
+    tx.textContent = L.n;
+    return g;
+  }
+
+  var gLinhas, gEst, comboio, legTotal;
+  function desenharMapa() {
+    svg.textContent = "";
+    var tit = el("text", { x: 40, y: 92, class: "titulo-mapa", id: "titulo-mapa", "font-size": 50 }, svg);
+    tit.textContent = t("titulo");
+    el("text", { x: 42, y: 126, class: "sub-mapa", "font-size": 18 }, svg).textContent = t("sub");
+
+    gLinhas = el("g", {}, svg);
+    // linhas desenhadas por baixo; Automações (amarela) leva um filete escuro fino para não desaparecer no branco
+    LINHAS.slice().reverse().forEach(function (L, i) {
+      var p = el("path", { d: d(L.pts), class: "linha", stroke: L.hex, pathLength: 1, "data-l": L.id }, gLinhas);
+      p.style.animationDelay = (120 * (LINHAS.length - 1 - i)) + "ms";
+    });
+
+    // central
+    var cg = el("g", { class: "central", tabindex: 0, role: "button", "aria-label": t("central") + " RibeiroMD" }, svg);
+    el("circle", { cx: C[0], cy: C[1] - 7, r: 34, class: "aro" }, cg);
+    var clip = el("clipPath", { id: "clip-av" }, cg);
+    el("circle", { cx: C[0], cy: C[1] - 7, r: 28 }, clip);
+    el("image", { href: "img/avatar.png", x: C[0] - 28, y: C[1] - 35, width: 56, height: 56, "clip-path": "url(#clip-av)" }, cg);
+    var cn = el("text", { x: 802, y: 432, class: "central-nome" }, svg);
+    cn.textContent = "RibeiroMD";
+    cn.style.animationDelay = "500ms";
+    cg.addEventListener("click", function () { selecionar(null); });
+    cg.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(null); } });
+
+    gEst = el("g", {}, svg);
+    ORDEM.forEach(function (nm, i) {
+      var E = EST[nm], p = E.pos, L = E.linhas[0];
+      var troca = E.linhas.length > 1;
+      var g = el("g", { class: "st", tabindex: 0, role: "button", "data-id": E.id,
+        "aria-label": nm + ", " + E.linhas.map(function (l) { return t("linhaDe") + " " + l.n + " " + l.nome[lang]; }).join(", ") }, gEst);
+      g.style.animationDelay = (700 + i * 18) + "ms";
+      el("circle", { cx: p.x, cy: p.y, r: 22, class: "alvo" }, g);
+      el("circle", { cx: p.x, cy: p.y, r: troca ? 21 : 16, class: "anel" }, g);
+      if (troca) {
+        if (nm === "DeskStats") el("rect", { x: p.x - 11, y: p.y - 19, width: 22, height: 38, rx: 11, class: "troca" }, g);
+        else el("circle", { cx: p.x, cy: p.y, r: 11, class: "troca" }, g);
+      } else {
+        var v = { dr: [0, 1], dl: [0, 1], ur: [0, -1], l: [-1, 0], r: [0.7071, -0.7071], up: [0, -1] }[p.lab];
+        if (nm === "MAIA") v = [-0.7071, 0.7071];
+        el("line", { x1: p.x, y1: p.y, x2: p.x + v[0] * 13, y2: p.y + v[1] * 13, class: "tick", stroke: L.hex }, g);
+      }
+      var o = 4, tx;
+      var pos = {
+        dr: { tr: "translate(" + (p.x + 4) + "," + (p.y + 20) + ") rotate(45)", a: "start" },
+        dl: { tr: "translate(" + (p.x - 4) + "," + (p.y + 20) + ") rotate(-45)", a: "end" },
+        ur: { tr: "translate(" + (p.x + 4) + "," + (p.y - 20) + ") rotate(-45)", a: "start" },
+        l: { tr: "translate(" + (p.x - 20) + "," + (p.y + 5) + ")", a: "end" },
+        r: { tr: "translate(" + (p.x + 18) + "," + (p.y + 5) + ")", a: "start" },
+        up: { tr: "translate(" + (p.x + 14) + "," + (p.y - 26) + ")", a: "start" }
+      }[p.lab];
+      tx = el("text", { transform: pos.tr, "text-anchor": pos.a }, g);
+      tx.textContent = nm;
+      if (E.it.estado === "dev") {
+        var ob = el("tspan", { class: "obras" }, tx);
+        ob.textContent = "\u00a0·\u00a0" + t("obras");
+      }
+      g.addEventListener("click", function () { selecionar(E.id, true); });
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(E.id, true); } });
+      g.addEventListener("mouseenter", function () { focarLinhas(E.linhas); });
+      g.addEventListener("mouseleave", function () { focarLinhas(null); });
+    });
+
+    // legenda
+    var lg = el("g", { class: "legenda" }, svg);
+    lg.style.animationDelay = "600ms";
+    el("text", { x: 1300, y: 70, class: "cab" }, lg).textContent = t("linhasCab");
+    el("line", { x1: 1300, y1: 82, x2: 1660, y2: 82, stroke: "#17181b", "stroke-width": 2 }, lg);
+    LINHAS.forEach(function (L, i) {
+      var y = 116 + i * 36;
+      var r = el("g", { class: "leg", tabindex: 0, role: "button", "aria-label": t("linhaDe") + " " + L.n + " " + L.nome[lang] }, lg);
+      el("rect", { x: 1296, y: y - 18, width: 368, height: 34, fill: "transparent" }, r);
+      badgeSvg(L, 1314, y - 2, 13, r);
+      el("rect", { x: 1336, y: y - 6, width: 36, height: 9, rx: 4.5, fill: L.hex }, r);
+      var nmT = el("text", { x: 1384, y: y + 4, class: "nome" }, r);
+      nmT.textContent = L.nome[lang];
+      var nT = el("text", { x: 1660, y: y + 4, class: "n", "text-anchor": "end" }, r);
+      nT.textContent = t("estacoes")(L.est.length);
+      r.addEventListener("mouseenter", function () { focarLinhas([L]); });
+      r.addEventListener("mouseleave", function () { focarLinhas(null); });
+      r.addEventListener("focus", function () { focarLinhas([L]); });
+      r.addEventListener("blur", function () { focarLinhas(null); });
+      r.addEventListener("click", function () { selecionar(EST[L.est[0].nome].id, true, L); });
+      r.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(EST[L.est[0].nome].id, true, L); } });
+    });
+    el("line", { x1: 1300, y1: 346, x2: 1660, y2: 346, stroke: "#d8dbe0", "stroke-width": 1.5 }, lg);
+    legTotal = el("text", { x: 1300, y: 386, class: "pass-n" }, lg);
+    legTotal.textContent = fmt(totalDownloads());
+    el("text", { x: 1300, y: 410, class: "pass" }, lg).textContent = t("passageiros");
+
+    comboio = el("g", { class: "comboio", opacity: 0 }, svg);
+    el("rect", { x: -17, y: -8, width: 34, height: 16, rx: 8, fill: "#0f1b33", stroke: "#fff", "stroke-width": 3 }, comboio);
+    el("rect", { x: 5, y: -3, width: 7, height: 6, rx: 2, fill: "#ffd23f" }, comboio);
+
+    if (!reduz && !desenhado) document.getElementById("mapa-el").classList.add("anima");
+    desenhado = true;
+  }
+  var desenhado = false;
+
+  function focarLinhas(ls) {
+    var m = document.getElementById("mapa-el");
+    m.classList.toggle("foco", !!ls);
+    var ids = ls ? ls.map(function (l) { return l.id; }) : [];
+    svg.querySelectorAll(".linha").forEach(function (p) { p.classList.toggle("on", ids.indexOf(p.getAttribute("data-l")) >= 0); });
+    svg.querySelectorAll(".st").forEach(function (g) {
+      var E = POR_ID[g.getAttribute("data-id")];
+      g.classList.toggle("on", !!E && E.linhas.some(function (l) { return ids.indexOf(l.id) >= 0; }));
+    });
+  }
+
+  /* ---------- comboio ---------- */
+  function percurso(L, alvo) {
+    // pontos da linha desde a central até à estação (projeção no segmento mais perto)
+    var pts = L.pts, melhor = null;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1];
+      var l2 = dx * dx + dy * dy, u = Math.max(0, Math.min(1, ((alvo.x - a[0]) * dx + (alvo.y - a[1]) * dy) / l2));
+      var px = a[0] + u * dx, py = a[1] + u * dy, dist = Math.hypot(px - alvo.x, py - alvo.y);
+      if (!melhor || dist < melhor.dist) melhor = { i: i, p: [px, py], dist: dist };
+    }
+    return pts.slice(0, melhor.i + 1).concat([melhor.p]);
+  }
+  var animC = 0, ondeComboio = null;
+  function andar(L, E) {
+    var caminho = percurso(L, E.pos);
+    var seg = [], tot = 0;
+    for (var i = 0; i < caminho.length - 1; i++) {
+      var s = Math.hypot(caminho[i + 1][0] - caminho[i][0], caminho[i + 1][1] - caminho[i][1]);
+      seg.push(s); tot += s;
+    }
+    function em(dd) {
+      for (var i = 0; i < seg.length; i++) {
+        if (dd <= seg[i] || i === seg.length - 1) {
+          var a = caminho[i], b = caminho[i + 1], u = seg[i] ? Math.min(1, dd / seg[i]) : 1;
+          return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, ang: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
+        }
+        dd -= seg[i];
+      }
+    }
+    var pos = function (q) { comboio.setAttribute("transform", "translate(" + q.x + "," + q.y + ") rotate(" + q.ang + ")"); };
+    comboio.setAttribute("opacity", 1);
+    cancelAnimationFrame(animC);
+    if (reduz || tot < 1) { pos(em(tot)); return; }
+    var dur = Math.min(1400, 450 + tot * 0.9), t0 = performance.now();
+    (function passo(agora) {
+      var k = Math.min(1, (agora - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 4);
+      pos(em(e * tot));
+      if (k < 1) animC = requestAnimationFrame(passo);
+    })(t0);
+  }
+
+  /* ---------- painel ---------- */
+  var ICO = {
+    seta: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    ext: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    esq: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(n) { return Number(n).toLocaleString(lang === "en" ? "en-GB" : "pt-PT"); }
+  function badge(L) { return '<span class="bdg' + (L.claro ? " claro" : "") + '" style="--c:' + L.hex + '" title="' + t("linhaDe") + " " + L.n + " " + esc(L.nome[lang]) + '">' + L.n + "</span>"; }
+
+  var atual = null, linhaAtual = null;
+  function htmlCentral() {
+    return '<div class="painel-cab"><div class="badges">' + LINHAS.map(badge).join("") + "</div>" +
+      '<span class="tag">' + t("central") + "</span></div>" +
+      '<div class="painel-corpo"><h2 style="font-size:1.7em;font-weight:900;letter-spacing:-.02em;line-height:1.1">' + t("ola") + "</h2>" +
+      '<p class="det" style="font-size:1.05em;color:var(--board-ink)">' + t("olaP") + "</p>" +
+      '<p class="meta"><span><b>' + ORDEM.length + "</b> " + (lang === "en" ? "stations" : "estações") + "</span><span><b>" + LINHAS.length + "</b> " + (lang === "en" ? "lines" : "linhas") +
+      '</span><span><b class="dl-total">' + fmt(totalDownloads()) + "</b> " + t("passageiros") + "</span></p>" +
+      '<div class="acoes"><button class="btn" type="button" data-ir="fish-notifier">' + t("verMods") + " " + ICO.seta + '</button><a class="lnk" href="#contacto">' + t("falar") + "</a></div></div>";
+  }
+  function htmlEstacao(E, L) {
+    var it = E.it, i = L.est.findIndex(function (e) { return e.nome === E.nome; });
+    var ant = L.est[i - 1], seg = L.est[i + 1];
+    var links = it.links || [];
+    var prim = links.filter(function (l) { return /testa|ver site/i.test(l.t); })[0];
+    var outros = links.filter(function (l) { return l !== prim; });
+    var tag = tr(it, "tag") || "";
+    var dl = it.downloads ? '<span><b>' + fmt(it.downloads) + "</b> " + t("downloads") + "</span>" : "";
+    var est = it.estado ? "<span>" + t("estado")[it.estado] + "</span>" : "";
+    var tech = (it.tech || []).length ? "<span>" + it.tech.map(esc).join(" · ") + "</span>" : "";
+    var corr = E.linhas.length > 1 ? "<span>" + t("corresp") + " " + E.linhas.filter(function (l) { return l !== L; }).map(function (l) { return l.nome[lang]; }).join(", ") + "</span>" : "";
+    var fun = (tr(it, "funcionalidades") || []).slice(0, 4);
+    var acoes = "";
+    if (prim) acoes += '<a class="btn" href="' + esc(prim.u) + '" target="_blank" rel="noopener">' + esc(lang === "en" ? (/testa/i.test(prim.t) ? "Try it" : "Visit site") : prim.t) + " " + ICO.ext + "</a>";
+    outros.forEach(function (l) { acoes += '<a class="lnk" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t === "Código" && lang === "en" ? "Code" : l.t) + " " + ICO.ext + "</a>"; });
+    if (!links.length) acoes += '<span class="nota">' + (it.privado ? t("privado") : (lang === "en" ? "No public link yet" : "Ainda sem link público")) + "</span>";
+    return '<div class="painel-cab" style="--cor:' + L.hex + '"><div class="badges">' + E.linhas.map(badge).join("") + "</div>" +
+      "<h2>" + esc(tr(it, "nome") || it.nome) + '</h2><span class="tag">' + esc(tag) + "</span></div>" +
+      '<div class="painel-corpo" style="--cor:' + L.hex + '">' +
+      (it.imagem ? '<img class="capa" src="' + esc(it.imagem) + '" alt="" loading="lazy">' : "") +
+      '<p class="resumo">' + esc(tr(it, "resumo") || "") + "</p>" +
+      (fun.length ? "<ul>" + fun.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
+      '<p class="meta">' + dl + est + tech + corr + "</p>" +
+      '<div class="acoes">' + acoes + "</div>" +
+      '<div class="nav-est"><button type="button" data-ir="' + (ant ? slug(ant.nome) : "") + '" data-l="' + L.id + '"' + (ant ? "" : " disabled") + ">" + ICO.esq + (ant ? esc(ant.nome) : "") + "</button>" +
+      '<button type="button" data-ir="' + (seg ? slug(seg.nome) : "") + '" data-l="' + L.id + '"' + (seg ? "" : " disabled") + ">" + (seg ? esc(seg.nome) : "") + ICO.seta + "</button></div>" +
+      "</div>";
+  }
+
+  function selecionar(id, mover, linhaPedida) {
+    var E = id ? POR_ID[id] : null;
+    atual = E;
+    var L = E ? (linhaPedida && E.linhas.indexOf(linhaPedida) >= 0 ? linhaPedida : (linhaAtual && E.linhas.indexOf(linhaAtual) >= 0 ? linhaAtual : E.linhas[0])) : null;
+    linhaAtual = L;
+    var html = E ? htmlEstacao(E, L) : htmlCentral();
+    ["painel", "painel-m"].forEach(function (pid) { document.getElementById(pid).innerHTML = html; });
+    svg.querySelectorAll(".st").forEach(function (g) { g.classList.toggle("ativa", !!E && g.getAttribute("data-id") === E.id); });
+    document.querySelectorAll(".faixa li").forEach(function (li) { li.classList.toggle("ativa", !!E && li.getAttribute("data-id") === E.id); });
+    if (E) { andar(L, E); history.replaceState(null, "", "#e/" + E.id); }
+    else { comboio && comboio.setAttribute("opacity", 0); if (/^#e\//.test(location.hash)) history.replaceState(null, "", location.pathname); }
+    if (mover && E && innerWidth <= 1080) {
+      var wrap = document.querySelector(".mapa-wrap"), m = document.getElementById("mapa-el");
+      var x = E.pos.x / 1700 * m.offsetWidth - wrap.clientWidth / 2;
+      wrap.scrollTo({ left: x, behavior: reduz ? "auto" : "smooth" });
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ir]");
+    if (!b || !b.getAttribute("data-ir")) return;
+    var L = LINHAS.filter(function (l) { return l.id === b.getAttribute("data-l"); })[0];
+    selecionar(b.getAttribute("data-ir"), true, L);
+  });
+
+  /* ---------- lista de linhas ---------- */
+  function desenharLinhas() {
+    var box = document.getElementById("lista-linhas");
+    box.innerHTML = LINHAS.map(function (L) {
+      var c = CAT[L.cat] || {};
+      var desc = lang === "en" && c.en ? c.en.desc : c.desc;
+      return '<article class="linha-bloco" style="--c:' + L.hex + '"><div class="lb-cab">' + badge(L) + "<h3>" + esc(L.nome[lang]) + "</h3>" +
+        (desc ? '<span class="desc">' + esc(desc) + "</span>" : "") + '<span class="cont">' + t("estacoes")(L.est.length) + "</span></div>" +
+        '<ol class="faixa">' + L.est.map(function (e) {
+          var E = EST[e.nome]; if (!E) return "";
+          var sb = E.it.estado === "dev" ? t("obras") : (E.it.downloads ? fmt(E.it.downloads) + " " + t("downloads") : (tr(E.it, "tag") || ""));
+          return '<li data-id="' + E.id + '"><button type="button" data-ir="' + E.id + '" data-l="' + L.id + '"><span class="pt' + (E.linhas.length > 1 ? " troca-pt" : "") + '"></span><span class="tx"><span class="nm">' + esc(e.nome) + '</span><span class="sb">' + esc(sb) + "</span></span></button></li>";
+        }).join("") + "</ol></article>";
+    }).join("");
+    box.querySelectorAll(".faixa button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.getElementById("mapa").scrollIntoView({ behavior: reduz ? "auto" : "smooth" });
+      });
+    });
+  }
+
+  /* ---------- downloads ---------- */
+  var vivos = {};
+  function totalDownloads() {
+    var s = 0;
+    ORDEM.forEach(function (nm) { s += Math.max(EST[nm].it.downloads || 0, vivos[slug(nm).replace(/-/g, "")] || 0); });
+    return s;
+  }
+  function atualizarTotais() {
+    var v = fmt(totalDownloads());
+    if (legTotal) legTotal.textContent = v;
+    document.querySelectorAll(".dl-total").forEach(function (e) { e.textContent = v; });
+  }
+  fetch("https://ribeiro-md.github.io/DMRCFStatus/historico.js")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) {
+      var reg = JSON.parse(txt.slice(txt.indexOf("=") + 1).trim().replace(/;$/, ""));
+      reg.forEach(function (r) { Object.keys(r.p).forEach(function (id) { var k = slug(r.p[id].n).replace(/-/g, ""); vivos[k] = Math.max(vivos[k] || 0, r.p[id].d || 0); }); });
+      ORDEM.forEach(function (nm) { var k = slug(nm).replace(/-/g, ""); if (vivos[k] > (EST[nm].it.downloads || 0)) EST[nm].it.downloads = vivos[k]; });
+      atualizarTotais();
+    })
+    .catch(function () {});
+  fetch("https://api.github.com/users/Ribeiro-MD")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (u) { if (u && u.public_repos) document.getElementById("gh-repos").textContent = t("repos")(u.public_repos); })
+    .catch(function () {});
+
+  /* ---------- idioma ---------- */
+  function aplicarIdioma() {
+    document.documentElement.lang = lang === "en" ? "en" : "pt-PT";
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
+    var b = document.getElementById("lang");
+    b.textContent = lang === "en" ? "PT" : "EN";
+    b.setAttribute("aria-label", lang === "en" ? "Mudar para português" : "Switch to English");
+    desenharMapa();
+    desenharLinhas();
+    var gh = document.getElementById("gh-repos");
+    gh.textContent = "";
+    selecionar(atual ? atual.id : null, false, linhaAtual);
+  }
+  document.getElementById("lang").addEventListener("click", function () {
+    lang = lang === "en" ? "pt" : "en";
+    localStorage.setItem("lang", lang);
+    aplicarIdioma();
+  });
+
+  // teclado: setas andam pela linha atual
+  document.addEventListener("keydown", function (ev) {
+    if (!atual || !linhaAtual || /input|textarea/i.test(ev.target.tagName)) return;
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    var i = linhaAtual.est.findIndex(function (e) { return e.nome === atual.nome; });
+    var n = linhaAtual.est[i + (ev.key === "ArrowRight" ? 1 : -1)];
+    if (n) { ev.preventDefault(); selecionar(slug(n.nome), true, linhaAtual); var g = svg.querySelector('.st[data-id="' + slug(n.nome) + '"]'); g && g.focus({ preventScroll: true }); }
+  });
+
+  aplicarIdioma();
+  // em ecrãs estreitos o mapa começa centrado na estação central
+  if (innerWidth <= 1080) {
+    var wrap0 = document.querySelector(".mapa-wrap");
+    wrap0.scrollLeft = C[0] / 1700 * document.getElementById("mapa-el").offsetWidth - wrap0.clientWidth / 2;
+  }
+  var m = location.hash.match(/^#e\/(.+)$/);
+  if (m && POR_ID[m[1]]) selecionar(m[1], false);
+})();
+</script>
+</body>
+</html>
