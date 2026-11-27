@@ -253,7 +253,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
 /* ---------- ecrãs estreitos ---------- */
 @media (max-width: 1080px) {
   .mapa-wrap { overflow-x: auto; overscroll-behavior-x: contain; container-type: normal; }
-  .mapa { width: 1100px; --u: calc(1100px / 1700); }
+  .mapa { width: 1000px; --u: calc(1000px / 1700); }
   .painel-fora .painel { position: static; width: auto; max-height: none; margin: 0; border-radius: 0; box-shadow: none; font-size: 16px; }
 }
 .dica { display: none; }
@@ -263,7 +263,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
   .dica { display: flex; }
   .mapa .painel { display: none; }
 }
-.dica { align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; color: var(--ink-2); background: var(--paper-2); }
+.dica { position: relative; margin-top: -40px; height: 40px; z-index: 1; align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; color: var(--ink-2); background: var(--paper-2); }
 
 @media (max-width: 720px) {
   .faixa { flex-direction: column; margin-top: 18px; }
