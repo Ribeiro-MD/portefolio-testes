@@ -100,7 +100,7 @@ html { scrollbar-color: #9aa1ab var(--paper-2); }
 
 /* ---------- mapa ---------- */
 .mapa-wrap { container-type: inline-size; position: relative; }
-.mapa { position: relative; aspect-ratio: 1700 / 980; width: 100%; }
+.mapa { position: relative; aspect-ratio: 1700 / 1000; width: 100%; }
 .mapa > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 
 .titulo-mapa { font-weight: 900; letter-spacing: -.03em; fill: var(--ink); }
@@ -112,7 +112,8 @@ html { scrollbar-color: #9aa1ab var(--paper-2); }
 .st { cursor: pointer; outline: none; }
 .st .alvo { fill: transparent; }
 .st text { font-size: 15.5px; font-weight: 600; fill: var(--ink); transition: fill .2s; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-.st .obras { font-weight: 500; fill: var(--ink-2); font-style: italic; }
+.st .obra { fill: #fff; stroke-width: 3; }
+.st.dev text { font-style: italic; }
 .st:hover text, .st:focus-visible text { fill: var(--l4); }
 .st .anel { fill: none; stroke: var(--board); stroke-width: 3; opacity: 0; transition: opacity .2s; }
 .st:focus-visible .anel { opacity: 1; stroke: var(--l4); stroke-dasharray: 4 3; }
@@ -145,7 +146,7 @@ html { scrollbar-color: #9aa1ab var(--paper-2); }
 /* ---------- painel da estação ---------- */
 .painel {
   position: absolute; left: calc(var(--u) * 28); bottom: calc(var(--u) * 22);
-  width: calc(var(--u) * 500); max-height: calc(var(--u) * 430);
+  width: calc(var(--u) * 500); max-height: calc(var(--u) * 384);
   display: flex; flex-direction: column;
   background: var(--board); color: var(--board-ink);
   border-radius: 14px; overflow: hidden;
@@ -158,15 +159,17 @@ html { scrollbar-color: #9aa1ab var(--paper-2); }
 .painel-cab .badges { display: flex; gap: 5px; flex-shrink: 0; }
 .painel-cab h2 { font-size: 1.55em; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; padding-top: 3px; }
 .painel-cab .tag { margin-left: auto; font-size: .82em; color: var(--board-muted); text-align: right; line-height: 1.25; }
-.painel-corpo { padding: 14px 18px 16px; overflow: auto; scrollbar-color: var(--board-muted) var(--board); }
+.painel-corpo { padding: 14px 18px 12px; overflow: auto; flex: 1 1 auto; min-height: 0; scrollbar-color: var(--board-muted) var(--board); }
 .painel-corpo .resumo { font-size: 1.08em; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .painel-corpo .det { color: var(--board-muted); margin-top: 8px; text-wrap: pretty; }
-.painel-corpo .capa { float: right; width: 42%; margin: 4px 0 8px 14px; border-radius: 6px; aspect-ratio: 16/9; object-fit: cover; background: var(--board-2); }
+.painel-corpo .capa { float: right; width: 36%; margin: 4px 0 8px 14px; border-radius: 6px; aspect-ratio: 16/9; object-fit: cover; background: var(--board-2); }
 .painel-corpo ul { list-style: none; margin-top: 10px; clear: both; }
 .painel-corpo li { position: relative; padding-left: 18px; color: var(--board-muted); margin-top: 3px; }
 .painel-corpo li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 3px; border-radius: 2px; background: var(--cor, var(--signal)); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: .88em; color: var(--board-muted); }
 .meta b { color: var(--board-ink); font-weight: 800; }
+.painel-pe { flex-shrink: 0; padding: 0 18px 12px; }
+.painel-pe .acoes { padding-top: 12px; border-top: 1px solid var(--board-2); margin-top: 0; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -180,7 +183,7 @@ html { scrollbar-color: #9aa1ab var(--paper-2); }
 .lnk { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--board-ink); text-decoration: underline; text-decoration-color: var(--board-muted); }
 .lnk:hover { text-decoration-color: var(--signal); }
 .nota { font-size: .88em; color: var(--board-muted); }
-.nav-est { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--board-2); font-size: .85em; }
+.nav-est { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: .85em; }
 .nav-est button { display: inline-flex; align-items: center; gap: 6px; color: var(--board-muted); font-weight: 700; padding: 4px 2px; }
 .nav-est button:hover { color: var(--board-ink); }
 .nav-est button[disabled] { visibility: hidden; }
@@ -291,7 +294,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
   <section id="mapa" aria-labelledby="titulo-mapa">
     <div class="mapa-wrap">
       <div class="mapa" id="mapa-el">
-        <svg id="svg" viewBox="0 0 1700 980" role="group" aria-labelledby="titulo-mapa"></svg>
+        <svg id="svg" viewBox="0 0 1700 1000" role="group" aria-labelledby="titulo-mapa"></svg>
         <aside class="painel" id="painel" aria-live="polite"></aside>
       </div>
     </div>
@@ -344,7 +347,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
       fimPlaca: "Fim da linha", fimT: "Fala comigo",
       fimP: "Tens um projeto em mente ou queres simplesmente trocar ideias? Responde-se rápido.",
       rodape: "Mapa esquemático: distâncias fora de escala.",
-      titulo: "Rede RibeiroMD", sub: "Mapa de projetos\u00a0·\u00a0novembro 2026",
+      titulo: "Rede RibeiroMD", sub: "Mapa de projetos, novembro de 2026",
       linhasCab: "Linhas", estacoes: function (n) { return n + (n === 1 ? " estação" : " estações"); },
       passageiros: "downloads no CurseForge",
       obras: "em obras", privado: "Código privado",
@@ -363,7 +366,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
       fimPlaca: "End of the line", fimT: "Talk to me",
       fimP: "Got a project in mind or just want to bounce some ideas around? I answer fast.",
       rodape: "Schematic map: distances not to scale.",
-      titulo: "RibeiroMD Network", sub: "Project map\u00a0·\u00a0November 2026",
+      titulo: "RibeiroMD Network", sub: "Project map, November 2026",
       linhasCab: "Lines", estacoes: function (n) { return n + (n === 1 ? " station" : " stations"); },
       passageiros: "CurseForge downloads",
       obras: "under works", privado: "Private code",
@@ -497,6 +500,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
         var v = { dr: [0, 1], dl: [0, 1], ur: [0, -1], l: [-1, 0], r: [0.7071, -0.7071], up: [0, -1] }[p.lab];
         if (nm === "MAIA") v = [-0.7071, 0.7071];
         el("line", { x1: p.x, y1: p.y, x2: p.x + v[0] * 13, y2: p.y + v[1] * 13, class: "tick", stroke: L.hex }, g);
+        if (E.it.estado === "dev") el("circle", { cx: p.x + v[0] * 14, cy: p.y + v[1] * 14, r: 4, class: "obra", stroke: L.hex }, g);
       }
       var o = 4, tx;
       var pos = {
@@ -509,10 +513,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
       }[p.lab];
       tx = el("text", { transform: pos.tr, "text-anchor": pos.a }, g);
       tx.textContent = nm;
-      if (E.it.estado === "dev") {
-        var ob = el("tspan", { class: "obras" }, tx);
-        ob.textContent = "\u00a0·\u00a0" + t("obras");
-      }
+      if (E.it.estado === "dev") g.classList.add("dev");
       g.addEventListener("click", function () { selecionar(E.id, true); });
       g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(E.id, true); } });
       g.addEventListener("mouseenter", function () { focarLinhas(E.linhas); });
@@ -541,10 +542,14 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
       r.addEventListener("click", function () { selecionar(EST[L.est[0].nome].id, true, L); });
       r.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionar(EST[L.est[0].nome].id, true, L); } });
     });
-    el("line", { x1: 1300, y1: 346, x2: 1660, y2: 346, stroke: "#d8dbe0", "stroke-width": 1.5 }, lg);
-    legTotal = el("text", { x: 1300, y: 386, class: "pass-n" }, lg);
+    var ob = el("g", {}, lg);
+    el("line", { x1: 1314, y1: 330, x2: 1314, y2: 343, class: "tick", stroke: "#17181b" }, ob);
+    el("circle", { cx: 1314, cy: 348, r: 5, class: "obra", stroke: "#17181b", fill: "#fff", "stroke-width": 3 }, ob);
+    el("text", { x: 1336, y: 344, class: "n", "font-size": 15, "font-style": "italic" }, ob).textContent = t("obras");
+    el("line", { x1: 1300, y1: 372, x2: 1660, y2: 372, stroke: "#d8dbe0", "stroke-width": 1.5 }, lg);
+    legTotal = el("text", { x: 1300, y: 410, class: "pass-n" }, lg);
     legTotal.textContent = fmt(totalDownloads());
-    el("text", { x: 1300, y: 410, class: "pass" }, lg).textContent = t("passageiros");
+    el("text", { x: 1300, y: 434, class: "pass" }, lg).textContent = t("passageiros");
 
     comboio = el("g", { class: "comboio", opacity: 0 }, svg);
     el("rect", { x: -17, y: -8, width: 34, height: 16, rx: 8, fill: "#0f1b33", stroke: "#fff", "stroke-width": 3 }, comboio);
@@ -639,7 +644,7 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
     var est = it.estado ? "<span>" + t("estado")[it.estado] + "</span>" : "";
     var tech = (it.tech || []).length ? "<span>" + it.tech.map(esc).join(" · ") + "</span>" : "";
     var corr = E.linhas.length > 1 ? "<span>" + t("corresp") + " " + E.linhas.filter(function (l) { return l !== L; }).map(function (l) { return l.nome[lang]; }).join(", ") + "</span>" : "";
-    var fun = (tr(it, "funcionalidades") || []).slice(0, 4);
+    var fun = (tr(it, "funcionalidades") || []).slice(0, 3);
     var acoes = "";
     if (prim) acoes += '<a class="btn" href="' + esc(prim.u) + '" target="_blank" rel="noopener">' + esc(lang === "en" ? (/testa/i.test(prim.t) ? "Try it" : "Visit site") : prim.t) + " " + ICO.ext + "</a>";
     outros.forEach(function (l) { acoes += '<a class="lnk" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t === "Código" && lang === "en" ? "Code" : l.t) + " " + ICO.ext + "</a>"; });
@@ -650,8 +655,8 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
       (it.imagem ? '<img class="capa" src="' + esc(it.imagem) + '" alt="" loading="lazy">' : "") +
       '<p class="resumo">' + esc(tr(it, "resumo") || "") + "</p>" +
       (fun.length ? "<ul>" + fun.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
-      '<p class="meta">' + dl + est + tech + corr + "</p>" +
-      '<div class="acoes">' + acoes + "</div>" +
+      '<p class="meta">' + dl + est + tech + corr + "</p></div>" +
+      '<div class="painel-pe"><div class="acoes">' + acoes + "</div>" +
       '<div class="nav-est"><button type="button" data-ir="' + (ant ? slug(ant.nome) : "") + '" data-l="' + L.id + '"' + (ant ? "" : " disabled") + ">" + ICO.esq + (ant ? esc(ant.nome) : "") + "</button>" +
       '<button type="button" data-ir="' + (seg ? slug(seg.nome) : "") + '" data-l="' + L.id + '"' + (seg ? "" : " disabled") + ">" + (seg ? esc(seg.nome) : "") + ICO.seta + "</button></div>" +
       "</div>";
@@ -757,14 +762,14 @@ footer { background: var(--board); color: var(--board-muted); font-size: 14px; p
     if (n) { ev.preventDefault(); selecionar(slug(n.nome), true, linhaAtual); var g = svg.querySelector('.st[data-id="' + slug(n.nome) + '"]'); g && g.focus({ preventScroll: true }); }
   });
 
+  var m = location.hash.match(/^#e\/(.+)$/);
+  if (m && POR_ID[m[1]]) atual = POR_ID[m[1]];
   aplicarIdioma();
   // em ecrãs estreitos o mapa começa centrado na estação central
   if (innerWidth <= 1080) {
     var wrap0 = document.querySelector(".mapa-wrap");
     wrap0.scrollLeft = C[0] / 1700 * document.getElementById("mapa-el").offsetWidth - wrap0.clientWidth / 2;
   }
-  var m = location.hash.match(/^#e\/(.+)$/);
-  if (m && POR_ID[m[1]]) selecionar(m[1], false);
 })();
 </script>
 </body>
