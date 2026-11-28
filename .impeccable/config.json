@@ -11,6 +11,33 @@
         ],
         "createdAt": "2026-11-27T23:43:59.588Z",
         "reason": "agent: cromo dentro da ranhura impressa da página é o próprio mundo da caderneta escolhido pelo utilizador"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "red hat display",
+        "files": [
+          "linux/index.html"
+        ],
+        "createdAt": "2026-11-28T00:06:25.525Z",
+        "reason": "agent: o DESIGN.md é o da caderneta; linux/ é uma experiência à parte com tipografia própria (Red Hat, família do mundo Linux), escolhida pelo utilizador ao pedir o ambiente Linux"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "red hat text",
+        "files": [
+          "linux/index.html"
+        ],
+        "createdAt": "2026-11-28T00:06:25.530Z",
+        "reason": "agent: o DESIGN.md é o da caderneta; linux/ é uma experiência à parte com tipografia própria (Red Hat, família do mundo Linux), escolhida pelo utilizador ao pedir o ambiente Linux"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "red hat mono",
+        "files": [
+          "linux/index.html"
+        ],
+        "createdAt": "2026-11-28T00:06:25.536Z",
+        "reason": "agent: o DESIGN.md é o da caderneta; linux/ é uma experiência à parte com tipografia própria (Red Hat, família do mundo Linux), escolhida pelo utilizador ao pedir o ambiente Linux"
       }
     ]
   }
