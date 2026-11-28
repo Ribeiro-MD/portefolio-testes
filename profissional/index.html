@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Ribeiro · Programador</title>
+<meta name="description" content="Daniel Ribeiro (RibeiroMD), programador: apps Android e de PC, ferramentas web, automações e mods de Minecraft com utilizadores reais. Disponível para estágio.">
+<meta property="og:title" content="Daniel Ribeiro · Programador">
+<meta property="og:description" content="Apps Android e de PC, ferramentas web, automações e mods de Minecraft com utilizadores reais.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="../img/foto.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --fundo: #ffffff;
+  --fundo-2: #f5f5f4;
+  --tinta: #16181d;
+  --tinta-2: #565c68;
+  --tinta-3: #646a76;
+  --filete: #e4e5e8;
+  --ameixa: #8f2a5b;
+  --ameixa-2: #f6e9ef;
+  --ok: #1e7a45;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --larg: 1160px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.55; font-size: 17px; -webkit-font-smoothing: antialiased; }
+.numeros b, .icone-mod b, .grafico text, .lista .est, .comp small { font-variant-numeric: tabular-nums; }
+::selection { background: var(--ameixa); color: #fff; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--ameixa); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--ameixa); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+.ico { width: 1em; height: 1em; flex-shrink: 0; }
+.envolve { max-width: var(--larg); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+/* ---------- cabeçalho ---------- */
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--filete); }
+.topo .envolve { display: flex; align-items: center; gap: 24px; height: 64px; }
+.nome-t { font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -.01em; }
+.nome-t span { color: var(--tinta-3); font-weight: 500; }
+.topo nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.topo nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--tinta-2); padding: 8px 12px; border-radius: 6px; }
+.topo nav a:hover { color: var(--tinta); background: var(--fundo-2); }
+.lang { margin-left: 6px; font-weight: 700; font-size: 13px; letter-spacing: .04em; padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--filete); color: var(--tinta-2); transition: border-color .2s, color .2s; }
+.lang:hover { border-color: var(--tinta); color: var(--tinta); }
+
+/* ---------- abertura ---------- */
+.abertura { padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 96px); border-bottom: 1px solid var(--filete); }
+.abertura .envolve { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.disp { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--ok); margin-bottom: 18px; }
+.disp i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px #e3f2e9; }
+h1 { font-size: clamp(44px, 6.2vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.frase { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.45; color: var(--tinta-2); margin-top: 20px; max-width: 34ch; text-wrap: pretty; }
+.frase b { color: var(--tinta); font-weight: 600; }
+.numeros { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 14px 32px; margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--filete); }
+.numeros div { display: flex; flex-direction: column; }
+.numeros b { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.numeros span { font-size: 14px; color: var(--tinta-2); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+.bt {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 8px;
+  background: var(--tinta); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.bt:hover { background: var(--ameixa); color: #fff; }
+.bt:active { transform: translateY(1px); }
+.bt.alt { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--filete); }
+.bt.alt:hover { box-shadow: inset 0 0 0 1.5px var(--tinta); color: var(--tinta); }
+.lk { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; color: var(--tinta-2); }
+
+.colagem { position: relative; aspect-ratio: 1 / .86; }
+.colagem figure { position: absolute; margin: 0; border-radius: 10px; overflow: hidden; background: #111; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 22px 44px -18px rgba(22,24,29,.45); }
+.colagem img { width: 100%; height: 100%; object-fit: cover; }
+.colagem .f1 { left: 0; top: 4%; width: 78%; aspect-ratio: 16 / 9; }
+.colagem .f2 { right: 0; top: 38%; width: 66%; aspect-ratio: 16 / 10; }
+.colagem .f3 { left: 8%; bottom: 0; width: 46%; aspect-ratio: 960 / 557; }
+.colagem figcaption { position: absolute; left: 10px; bottom: 10px; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(22,24,29,.78); padding: 3px 8px; border-radius: 5px; }
+
+/* ---------- secções ---------- */
+.sec { padding: clamp(64px, 9vw, 112px) 0; }
+.sec + .sec { border-top: 1px solid var(--filete); }
+.sec-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-bottom: clamp(32px, 5vw, 56px); }
+h2 { font-size: clamp(32px, 4vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.sec-cab p { color: var(--tinta-2); max-width: 52ch; font-size: 17px; }
+
+/* estudos de caso */
+.caso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; padding: clamp(36px, 5vw, 56px) 0; }
+.caso + .caso { border-top: 1px solid var(--filete); }
+.caso:nth-child(even) .media { order: 2; }
+.caso h3 { font-size: clamp(28px, 3vw, 36px); font-weight: 800; letter-spacing: -.025em; line-height: 1.05; }
+.caso .tag { color: var(--tinta-2); font-size: 15.5px; margin-top: 6px; }
+.caso .resumo { font-size: 20px; line-height: 1.4; font-weight: 600; margin-top: 18px; text-wrap: pretty; max-width: 40ch; }
+.caso dl { margin-top: 22px; display: grid; gap: 16px; }
+.caso dt { font-size: 13px; font-weight: 700; color: var(--ameixa); letter-spacing: .03em; }
+.caso dd { margin-top: 4px; color: #2d313a; max-width: 60ch; text-wrap: pretty; }
+.caso ul { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
+.caso li { position: relative; padding-left: 18px; color: #2d313a; }
+.caso li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--ameixa); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--fundo-2); color: var(--tinta); }
+.caso .acoes { margin-top: 26px; }
+.media { position: sticky; top: 96px; }
+.ecra { border-radius: 10px; overflow: hidden; background: #111; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 22px 44px -20px rgba(22,24,29,.45); }
+.ecra img { width: 100%; }
+.legenda { font-size: 14px; color: var(--tinta-3); margin-top: 12px; }
+
+/* diagrama DeskStats */
+.diagrama { margin-top: 18px; border: 1px solid var(--filete); border-radius: 10px; padding: 18px; }
+.diagrama svg { width: 100%; height: auto; display: block; }
+.diagrama text { font-family: "Schibsted Grotesk", sans-serif; }
+
+/* gráfico Immersive Ride */
+.grafico { border: 1px solid var(--filete); border-radius: 10px; padding: 18px 18px 12px; }
+.grafico .gc { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.grafico .gc b { font-size: 15px; }
+.grafico .gc span { font-size: 14px; color: var(--tinta-2); }
+.grafico svg { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+.grafico .eixo { font-size: 12px; fill: var(--tinta-3); }
+.grafico .ponto-g { fill: var(--ameixa); stroke: #fff; stroke-width: 2.5; }
+.grafico .dica-g rect { fill: var(--tinta); }
+.grafico .dica-g text { fill: #fff; font-size: 12.5px; font-weight: 600; }
+.icone-mod { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.icone-mod img { width: 72px; height: 72px; border-radius: 12px; image-rendering: pixelated; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45); }
+.icone-mod b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.icone-mod span { font-size: 14px; color: var(--tinta-2); }
+
+/* lista de projetos */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filtros button { font-size: 14.5px; font-weight: 600; padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--filete); color: var(--tinta-2); transition: box-shadow .2s, color .2s, background-color .2s; }
+.filtros button:hover { color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta-3); }
+.filtros button[aria-pressed="true"] { background: var(--tinta); color: #fff; box-shadow: none; }
+.filtros .n { opacity: .65; margin-left: 4px; font-weight: 500; }
+.lista { list-style: none; border-top: 1px solid var(--tinta); }
+.lista li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 13rem 11rem; gap: 8px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--filete); }
+.lista .nm { font-weight: 700; font-size: 17px; line-height: 1.25; }
+.lista .nm small { display: block; font-weight: 500; font-size: 13.5px; color: var(--tinta-3); margin-top: 2px; }
+.lista .rs { color: #2d313a; font-size: 15.5px; text-wrap: pretty; }
+.lista .tc { font-size: 13.5px; color: var(--tinta-2); }
+.lista .lk-l { display: flex; gap: 14px; justify-content: flex-end; white-space: nowrap; font-size: 14.5px; font-weight: 600; }
+.lista .lk-l a { display: inline-flex; align-items: center; gap: 4px; }
+.lista .est { font-size: 13.5px; color: var(--tinta-3); }
+.lista .est.dev { color: #9a5b00; }
+.lista .est.dl { color: var(--ok); font-weight: 600; }
+
+/* competências */
+.comp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 72px); }
+.comp h3 { font-size: 15px; font-weight: 700; color: var(--ameixa); letter-spacing: .03em; padding-bottom: 12px; border-bottom: 1px solid var(--tinta); }
+.comp ul { list-style: none; }
+.comp li { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--filete); align-items: baseline; }
+.comp li b { font-weight: 700; }
+.comp li b small { display: block; font-weight: 500; font-size: 13px; color: var(--tinta-3); }
+.comp li span { color: var(--tinta-2); font-size: 15px; }
+
+/* contacto */
+.contacto { background: var(--fundo-2); }
+.contacto .envolve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.contacto p { color: var(--tinta-2); margin-top: 14px; max-width: 40ch; font-size: 18px; }
+.canais { list-style: none; border-top: 1px solid var(--tinta); }
+.canais a { display: grid; grid-template-columns: 7rem 1fr auto; gap: 16px; align-items: center; padding: 18px 2px; border-bottom: 1px solid var(--filete); text-decoration: none; transition: color .2s; }
+.canais .k { font-size: 14px; color: var(--tinta-3); font-weight: 600; }
+.canais .v { font-size: clamp(18px, 1.8vw, 22px); font-weight: 700; overflow-wrap: anywhere; }
+.canais .ico { width: 20px; height: 20px; color: var(--tinta-3); transition: transform .25s var(--ease), color .2s; }
+.canais a:hover .ico { transform: translateX(3px); color: var(--ameixa); }
+footer { padding: 28px 0 40px; font-size: 14px; color: var(--tinta-3); background: var(--fundo-2); }
+footer .envolve { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--filete); padding-top: 20px; }
+
+@media (max-width: 960px) {
+  .lista li { grid-template-columns: minmax(0, 1fr) auto; }
+  .lista .rs, .lista .tc, .lista .lk-l { grid-column: 1 / -1; }
+  .lista .lk-l { justify-content: flex-start; }
+  .comp { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 820px) {
+  .abertura .envolve, .caso, .contacto .envolve { grid-template-columns: 1fr; }
+  .caso:nth-child(even) .media { order: 0; }
+  .media { position: static; }
+  .colagem { max-width: 560px; }
+  .topo nav a.opc { display: none; }
+  .nome-t span { display: none; }
+  .numeros { grid-template-columns: repeat(2, auto); }
+  .comp li { grid-template-columns: 7rem 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="envolve">
+    <a class="nome-t" href="#inicio">Daniel Ribeiro <span>· RibeiroMD</span></a>
+    <nav aria-label="Principal">
+      <a href="#casos" class="opc" data-t="navCasos">Estudos de caso</a>
+      <a href="#projetos" data-t="navProj">Projetos</a>
+      <a href="#competencias" class="opc" data-t="navComp">Competências</a>
+      <a href="#contacto" data-t="navCont">Contacto</a>
+      <button class="lang" id="lang" type="button">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="abertura" id="inicio" aria-labelledby="t-nome">
+    <div class="envolve">
+      <div>
+        <p class="disp"><i aria-hidden="true"></i><span data-t="disp">Disponível para estágio</span></p>
+        <h1 id="t-nome">Daniel Ribeiro</h1>
+        <p class="frase" data-th="frase"></p>
+        <div class="numeros" id="numeros"></div>
+        <div class="acoes">
+          <a class="bt" href="#casos"><span data-t="verProj">Ver projetos</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="bt alt" href="mailto:devribeiromd@gmail.com" data-t="email">Enviar email</a>
+          <a class="lk" href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener">GitHub</a>
+          <a class="lk" href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="colagem" aria-hidden="true">
+        <figure class="f1"><img src="../img/capas/cidade-commits.webp" alt=""><figcaption>Cidade de Commits</figcaption></figure>
+        <figure class="f2"><img src="../img/capas/dmrcfstats.webp" alt=""><figcaption>DMRCFStats</figcaption></figure>
+        <figure class="f3"><img src="../img/capas/deskstats.webp" alt=""><figcaption>DeskStats</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="casos" aria-labelledby="t-casos">
+    <div class="envolve">
+      <div class="sec-cab"><h2 id="t-casos" data-t="casosT">Estudos de caso</h2><p data-t="casosP">Três projetos contados a fundo: o que são, como funcionam e o que se pode ver deles hoje.</p></div>
+      <div id="casos-lista"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projetos" aria-labelledby="t-proj">
+    <div class="envolve">
+      <div class="sec-cab"><h2 id="t-proj" data-t="projT">Todos os projetos</h2><p id="proj-p"></p></div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar"></div>
+      <ul class="lista" id="lista"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="competencias" aria-labelledby="t-comp">
+    <div class="envolve">
+      <div class="sec-cab"><h2 id="t-comp" data-t="compT">Competências</h2><p data-t="compP">Contadas a partir dos projetos: cada uma com os projetos onde a usei.</p></div>
+      <div class="comp" id="comp"></div>
+    </div>
+  </section>
+
+  <section class="sec contacto" id="contacto" aria-labelledby="t-cont">
+    <div class="envolve">
+      <div><h2 id="t-cont" data-t="contT">Vamos falar</h2><p data-t="contP">Estou à procura de um estágio em desenvolvimento de software. Respondo rápido por email.</p></div>
+      <ul class="canais">
+        <li><a href="mailto:devribeiromd@gmail.com"><span class="k">Email</span><span class="v">devribeiromd@gmail.com</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Daniel Ribeiro</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">Ribeiro-MD<span id="gh-r"></span></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="envolve"><span>© 2026 Daniel Ribeiro</span><span data-t="rodape">Downloads do CurseForge atualizados todos os dias.</span></div></footer>
+
+<script src="../projetos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var lang = (localStorage.getItem("lang") || (navigator.language || "pt").slice(0, 2)) === "en" ? "en" : "pt";
+  var T = {
+    pt: {
+      navCasos: "Estudos de caso", navProj: "Projetos", navComp: "Competências", navCont: "Contacto",
+      disp: "Disponível para estágio", verProj: "Ver projetos", email: "Enviar email",
+      frase: "Faço <b>apps Android e de PC</b>, <b>ferramentas web</b>, <b>automações</b> e <b>mods de Minecraft</b> que outras pessoas descarregam e usam.",
+      casosT: "Estudos de caso", casosP: "Três projetos contados a fundo: o que são, como funcionam e o que se pode ver deles hoje.",
+      projT: "Todos os projetos", projP: function (n, p) { return n + " projetos, " + p + " publicados ou ao vivo. Filtra por área."; },
+      compT: "Competências", compP: "Contadas a partir dos projetos: cada uma com os projetos onde a usei.",
+      contT: "Vamos falar", contP: "Estou à procura de um estágio em desenvolvimento de software. Respondo rápido por email.",
+      rodape: "Downloads do CurseForge atualizados todos os dias.",
+      nProj: "projetos", nDl: "downloads no CurseForge", nMods: "mods publicados", nRepos: "repositórios no GitHub",
+      oque: "O que é", como: "Como funciona", dest: "Destaques", stack: "Tecnologias",
+      todos: "Todos", dl: "downloads", dev: "Em desenvolvimento", pub: "Publicado", vivo: "Ao vivo", privado: "Código privado",
+      testa: "Testa aqui", site: "Ver site", codigo: "Código",
+      linguagens: "Linguagens", plataformas: "Plataformas e frameworks",
+      emProj: function (n) { return n + (n === 1 ? " projeto" : " projetos"); },
+      grafT: "Downloads acumulados no CurseForge", grafDesde: function (d) { return "desde " + d; },
+      legDesk: "O widget no ecrã inicial do Android, com os valores do PC.",
+      legCid: "Os repositórios como bairros; a altura de cada prédio são os commits.",
+      diag: ["Telemóvel", "widget Android (Kotlin)", "rede local", "a cada 2 s", "PC", "agente C# (Windows) ou Python (Linux)"],
+      cats: { android: "Android", desktop: "Desktop", web: "Web", automacoes: "Automações", mods: "Mods", plugins: "Plugins" }
+    },
+    en: {
+      navCasos: "Case studies", navProj: "Projects", navComp: "Skills", navCont: "Contact",
+      disp: "Available for an internship", verProj: "See projects", email: "Send email",
+      frase: "I build <b>Android and desktop apps</b>, <b>web tools</b>, <b>automations</b> and <b>Minecraft mods</b> that other people download and use.",
+      casosT: "Case studies", casosP: "Three projects in depth: what they are, how they work and what you can see of them today.",
+      projT: "All projects", projP: function (n, p) { return n + " projects, " + p + " published or live. Filter by area."; },
+      compT: "Skills", compP: "Counted from the projects: each one with the projects where I used it.",
+      contT: "Let's talk", contP: "I'm looking for a software development internship. I answer email quickly.",
+      rodape: "CurseForge downloads updated every day.",
+      nProj: "projects", nDl: "CurseForge downloads", nMods: "published mods", nRepos: "GitHub repositories",
+      oque: "What it is", como: "How it works", dest: "Highlights", stack: "Tech",
+      todos: "All", dl: "downloads", dev: "In development", pub: "Published", vivo: "Live", privado: "Private code",
+      testa: "Try it", site: "Visit site", codigo: "Code",
+      linguagens: "Languages", plataformas: "Platforms and frameworks",
+      emProj: function (n) { return n + (n === 1 ? " project" : " projects"); },
+      grafT: "Cumulative CurseForge downloads", grafDesde: function (d) { return "since " + d; },
+      legDesk: "The widget on the Android home screen, showing the PC's values.",
+      legCid: "Repositories as neighbourhoods; each building's height is its commits.",
+      diag: ["Phone", "Android widget (Kotlin)", "local network", "every 2 s", "PC", "C# agent (Windows) or Python (Linux)"],
+      cats: { android: "Android", desktop: "Desktop", web: "Web", automacoes: "Automations", mods: "Mods", plugins: "Plugins" }
+    }
+  };
+  function t(k) { return T[lang][k]; }
+
+  /* ---------- dados ---------- */
+  var TODOS = [];
+  window.PROJETOS.forEach(function (c) {
+    (c.subs || [{ id: c.id, itens: c.itens }]).forEach(function (s) {
+      var cat = s.id === "extensoes" ? "web" : s.id;
+      s.itens.forEach(function (it) { it._cat = cat; TODOS.push(it); });
+    });
+  });
+  var CAT_ORDEM = ["android", "desktop", "web", "automacoes", "mods", "plugins"];
+  function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, ""); }
+  function tr(it, k) { return lang === "en" && it.en && it.en[k] != null ? it.en[k] : it[k]; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(v) { return Number(v).toLocaleString(lang === "en" ? "en-GB" : "pt-PT"); }
+  function porNome(n) { return TODOS.filter(function (x) { return x.nome === n; })[0]; }
+  function linkTxt(l) { return /testa/i.test(l.t) ? t("testa") : /ver site/i.test(l.t) ? t("site") : /c[oó]digo/i.test(l.t) ? t("codigo") : l.t; }
+  function vivo(it) { return (it.links || []).some(function (l) { return /testa|ver site/i.test(l.t); }); }
+  var EXT = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  var ghRepos = null, historico = null;
+
+  /* ---------- abertura ---------- */
+  function numeros() {
+    var dl = TODOS.reduce(function (s, it) { return s + (it.downloads || 0); }, 0);
+    var mods = TODOS.filter(function (it) { return it.downloads; }).length;
+    document.getElementById("numeros").innerHTML =
+      "<div><b>" + TODOS.length + "</b><span>" + t("nProj") + "</span></div>" +
+      "<div><b>" + fmt(dl) + "</b><span>" + t("nDl") + "</span></div>" +
+      "<div><b>" + mods + "</b><span>" + t("nMods") + "</span></div>" +
+      (ghRepos ? "<div><b>" + ghRepos + "</b><span>" + t("nRepos") + "</span></div>" : "");
+  }
+
+  /* ---------- estudos de caso ---------- */
+  function blocoTexto(it, extra) {
+    var links = (it.links || []).map(function (l, i) { return '<a class="bt' + (i ? " alt" : "") + '" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(linkTxt(l)) + " " + EXT + "</a>"; }).join("");
+    return "<div><h3>" + esc(tr(it, "nome") || it.nome) + '</h3><p class="tag">' + esc(tr(it, "tag")) + "</p>" +
+      '<p class="resumo">' + esc(tr(it, "resumo")) + "</p>" +
+      "<dl><div><dt>" + t("como") + "</dt><dd>" + esc(tr(it, "detalhes")) + "</dd></div>" +
+      "<div><dt>" + t("dest") + "</dt><dd><ul>" + (tr(it, "funcionalidades") || []).slice(0, 5).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></dd></div>" +
+      "<div><dt>" + t("stack") + '</dt><dd class="chips">' + (extra || it.tech || []).map(function (x) { return '<span class="chip">' + esc(x) + "</span>"; }).join("") + "</dd></div></dl>" +
+      '<div class="acoes">' + links + "</div></div>";
+  }
+  function diagrama() {
+    var d = t("diag");
+    return '<div class="diagrama" role="img" aria-label="' + esc(d[0] + " — " + d[2] + " — " + d[4]) + '"><svg viewBox="0 0 520 150" aria-hidden="true">' +
+      '<rect x="8" y="22" width="150" height="106" rx="12" fill="#f5f5f4" stroke="#16181d" stroke-width="1.5"/>' +
+      '<text x="83" y="68" text-anchor="middle" font-size="17" font-weight="800" fill="#16181d">' + esc(d[0]) + "</text>" +
+      '<text x="83" y="90" text-anchor="middle" font-size="12" fill="#565c68">' + esc(d[1]) + "</text>" +
+      '<rect x="362" y="22" width="150" height="106" rx="12" fill="#f5f5f4" stroke="#16181d" stroke-width="1.5"/>' +
+      '<text x="437" y="68" text-anchor="middle" font-size="17" font-weight="800" fill="#16181d">' + esc(d[4]) + "</text>" +
+      '<foreignObject x="370" y="78" width="134" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px/1.3 Schibsted Grotesk,sans-serif;color:#565c68;text-align:center">' + esc(d[5]) + "</div></foreignObject>" +
+      '<path d="M352 75H170" stroke="#8f2a5b" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M180 67l-10 8 10 8" fill="none" stroke="#8f2a5b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="261" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8f2a5b">' + esc(d[2]) + "</text>" +
+      '<text x="261" y="98" text-anchor="middle" font-size="12" fill="#565c68">' + esc(d[3]) + "</text></svg></div>";
+  }
+  function casos() {
+    var desk = porNome("DeskStats"), ride = porNome("Immersive Ride"), cid = porNome("Cidade de Commits");
+    var html = "";
+    if (desk) html += '<article class="caso"><div class="media"><div class="ecra"><img src="../' + esc(desk.imagem) + '" alt="' + esc(t("legDesk")) + '" loading="lazy"></div><p class="legenda">' + t("legDesk") + "</p>" + diagrama() + "</div>" + blocoTexto(desk, ["Kotlin", "Android", "C#", "Python"]) + "</article>";
+    if (ride) html += '<article class="caso"><div class="media"><div class="icone-mod"><img src="../img/mods/immersive-ride.png" alt=""><div><b id="ride-dl">' + fmt(ride.downloads || 0) + "</b><span>" + t("dl") + ' · CurseForge</span></div></div><div class="grafico" id="grafico"><div class="gc"><b>' + t("grafT") + '</b><span id="graf-desde"></span></div><svg id="graf-svg" viewBox="0 0 520 220" role="img" aria-label="' + esc(t("grafT")) + '"></svg></div></div>' + blocoTexto(ride) + "</article>";
+    if (cid) html += '<article class="caso"><div class="media"><div class="ecra"><img src="../' + esc(cid.imagem) + '" alt="' + esc(t("legCid")) + '" loading="lazy"></div><p class="legenda">' + t("legCid") + "</p></div>" + blocoTexto(cid) + "</article>";
+    document.getElementById("casos-lista").innerHTML = html;
+    grafico();
+  }
+
+  /* gráfico real: downloads acumulados do Immersive Ride, a partir do histórico diário */
+  function grafico() {
+    var svg = document.getElementById("graf-svg");
+    if (!svg || !historico) return;
+    var pts = [];
+    historico.forEach(function (r) {
+      Object.keys(r.p).forEach(function (id) { if (slug(r.p[id].n) === "immersiveride") pts.push({ t: new Date(r.t), d: r.p[id].d || 0 }); });
+    });
+    if (pts.length < 2) { document.getElementById("grafico").style.display = "none"; return; }
+    var W = 520, H = 220, L = 40, R = 12, Tp = 12, B = 28;
+    var t0 = pts[0].t.getTime(), t1 = pts[pts.length - 1].t.getTime();
+    var max = Math.max.apply(null, pts.map(function (p) { return p.d; }));
+    var passo = max > 400 ? 200 : max > 200 ? 100 : 50, topo = Math.ceil(max / passo) * passo;
+    function X(tm) { return L + (tm - t0) / (t1 - t0 || 1) * (W - L - R); }
+    function Y(v) { return Tp + (1 - v / topo) * (H - Tp - B); }
+    var loc = lang === "en" ? "en-GB" : "pt-PT";
+    var s = "";
+    for (var v = 0; v <= topo; v += passo) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e4e5e8"/><text class="eixo" x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + "</text>";
+    [0, .5, 1].forEach(function (f) {
+      var tm = t0 + (t1 - t0) * f;
+      s += '<text class="eixo" x="' + X(tm) + '" y="' + (H - 6) + '" text-anchor="' + (f === 0 ? "start" : f === 1 ? "end" : "middle") + '">' + new Date(tm).toLocaleDateString(loc, { day: "numeric", month: "short" }) + "</text>";
+    });
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + X(p.t.getTime()).toFixed(1) + " " + Y(p.d).toFixed(1); }).join("");
+    s += '<path d="' + d + "L" + X(t1) + " " + Y(0) + "L" + X(t0) + " " + Y(0) + 'Z" fill="#8f2a5b" opacity=".08"/>';
+    s += '<path d="' + d + '" fill="none" stroke="#8f2a5b" stroke-width="2.5" stroke-linejoin="round"/>';
+    var u = pts[pts.length - 1];
+    s += '<circle class="ponto-g" id="g-pt" cx="' + X(t1) + '" cy="' + Y(u.d) + '" r="5"/>';
+    s += '<g class="dica-g" id="g-dica" style="display:none"><rect rx="5" height="24" width="10"/><text></text></g>';
+    s += '<rect id="g-alvo" x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + (H - B) + '" fill="transparent"/>';
+    svg.innerHTML = s;
+    document.getElementById("graf-desde").textContent = t("grafDesde")(pts[0].t.toLocaleDateString(loc, { day: "numeric", month: "long" }));
+    var alvo = document.getElementById("g-alvo"), pt = document.getElementById("g-pt"), dica = document.getElementById("g-dica");
+    function mostra(p) {
+      var x = X(p.t.getTime()), y = Y(p.d);
+      pt.setAttribute("cx", x); pt.setAttribute("cy", y);
+      var txt = fmt(p.d) + " · " + p.t.toLocaleDateString(loc, { day: "numeric", month: "short" });
+      var tx = dica.querySelector("text"); tx.textContent = txt;
+      var w = txt.length * 7 + 16, dx = Math.min(Math.max(x - w / 2, L), W - R - w), dy = Math.max(y - 34, 0);
+      dica.querySelector("rect").setAttribute("width", w); dica.querySelector("rect").setAttribute("x", dx); dica.querySelector("rect").setAttribute("y", dy);
+      tx.setAttribute("x", dx + 8); tx.setAttribute("y", dy + 16);
+      dica.style.display = "";
+    }
+    alvo.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+      var tm = t0 + (x - L) / (W - L - R) * (t1 - t0), melhor = pts[0];
+      pts.forEach(function (p) { if (Math.abs(p.t - tm) < Math.abs(melhor.t - tm)) melhor = p; });
+      mostra(melhor);
+    });
+    alvo.addEventListener("pointerleave", function () { dica.style.display = "none"; pt.setAttribute("cx", X(t1)); pt.setAttribute("cy", Y(u.d)); });
+  }
+
+  /* ---------- lista ---------- */
+  var filtro = "todos";
+  function lista() {
+    var cont = {}; TODOS.forEach(function (it) { cont[it._cat] = (cont[it._cat] || 0) + 1; });
+    document.getElementById("filtros").innerHTML = ["todos"].concat(CAT_ORDEM).map(function (c) {
+      return '<button type="button" data-f="' + c + '" aria-pressed="' + (c === filtro) + '">' + (c === "todos" ? t("todos") : t("cats")[c]) + '<span class="n">' + (c === "todos" ? TODOS.length : cont[c] || 0) + "</span></button>";
+    }).join("");
+    var publ = TODOS.filter(function (it) { return it.estado === "publicado" || vivo(it) || it.downloads; }).length;
+    document.getElementById("proj-p").textContent = t("projP")(TODOS.length, publ);
+    var itens = CAT_ORDEM.reduce(function (a, c) { return a.concat(TODOS.filter(function (it) { return it._cat === c; })); }, [])
+      .filter(function (it) { return filtro === "todos" || it._cat === filtro; });
+    document.getElementById("lista").innerHTML = itens.map(function (it) {
+      var est = it.estado === "dev" ? '<span class="est dev">' + t("dev") + "</span>" : it.downloads ? '<span class="est dl">' + fmt(it.downloads) + " " + t("dl") + "</span>" : vivo(it) ? '<span class="est">' + t("vivo") + "</span>" : it.estado === "publicado" ? '<span class="est">' + t("pub") + "</span>" : "";
+      var links = (it.links || []).map(function (l) { return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(linkTxt(l)) + EXT + "</a>"; }).join("");
+      if (!links && it.privado) links = '<span class="est">' + t("privado") + "</span>";
+      return '<li><div class="nm">' + esc(tr(it, "nome") || it.nome) + "<small>" + esc(tr(it, "tag")) + "</small></div>" +
+        '<div class="rs">' + esc(tr(it, "resumo")) + "</div>" +
+        '<div class="tc">' + esc((it.tech || []).join(" · ")) + (est ? "<br>" + est : "") + "</div>" +
+        '<div class="lk-l">' + links + "</div></li>";
+    }).join("");
+  }
+  document.getElementById("filtros").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-f]"); if (!b) return;
+    filtro = b.getAttribute("data-f"); lista();
+    document.querySelector('[data-f="' + filtro + '"]').focus();
+  });
+
+  /* ---------- competências, contadas dos projetos ---------- */
+  function competencias() {
+    var LING = ["Kotlin", "Java", "C#", "Python", "JavaScript", "Rust", "HTML", "CSS"];
+    var PLAT = ["Android", "Fabric", "NeoForge", "Paper", "Bukkit", "Quilt", "Forge", "WinForms", "WebExtensions", "Tkinter", "evdev"];
+    var usos = {};
+    TODOS.forEach(function (it) {
+      var tech = (it.tech || []).slice();
+      if (it.nome === "DeskStats" && tech.indexOf("Python") < 0) tech.push("Python");
+      tech.forEach(function (x) { (usos[x] = usos[x] || []).push(tr(it, "nome") || it.nome); });
+    });
+    function bloco(tit, arr) {
+      var sos = arr.filter(function (x) { return usos[x] && usos[x].length === 1; });
+      var extra = sos.length ? '<li><b>' + (lang === "en" ? "Also" : "Também") + "<small>" + t("emProj")(1) + " " + (lang === "en" ? "each" : "cada") + "</small></b><span>" + sos.map(function (x) { return esc(x) + " (" + esc(usos[x][0]) + ")"; }).join(", ") + "</span></li>" : "";
+      return "<div><h3>" + tit + "</h3><ul>" + arr.filter(function (x) { return usos[x] && usos[x].length > 1; })
+        .sort(function (a, b) { return usos[b].length - usos[a].length; })
+        .map(function (x) {
+          var nomes = usos[x], mostra = nomes.slice(0, 4).join(", ") + (nomes.length > 4 ? (lang === "en" ? " and " : " e ") + (nomes.length - 4) + (lang === "en" ? " more" : " mais") : "");
+          return "<li><b>" + esc(x) + "<small>" + t("emProj")(nomes.length) + "</small></b><span>" + esc(mostra) + "</span></li>";
+        }).join("") + extra + "</ul></div>";
+    }
+    document.getElementById("comp").innerHTML = bloco(t("linguagens"), LING) + bloco(t("plataformas"), PLAT);
+  }
+
+  /* ---------- idioma e arranque ---------- */
+  function desenhar() {
+    document.documentElement.lang = lang === "en" ? "en" : "pt-PT";
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
+    document.querySelectorAll("[data-th]").forEach(function (e) { e.innerHTML = t(e.getAttribute("data-th")); });
+    var b = document.getElementById("lang");
+    b.textContent = lang === "en" ? "PT" : "EN";
+    b.setAttribute("aria-label", lang === "en" ? "Mudar para português" : "Switch to English");
+    numeros(); casos(); lista(); competencias();
+    document.getElementById("gh-r").textContent = ghRepos ? " · " + ghRepos + (lang === "en" ? " repositories" : " repositórios") : "";
+  }
+  document.getElementById("lang").addEventListener("click", function () { lang = lang === "en" ? "pt" : "en"; localStorage.setItem("lang", lang); desenhar(); });
+
+  fetch("https://ribeiro-md.github.io/DMRCFStatus/historico.js")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) {
+      historico = JSON.parse(txt.slice(txt.indexOf("=") + 1).trim().replace(/;$/, ""));
+      var m = {};
+      historico.forEach(function (r) { Object.keys(r.p).forEach(function (id) { var k = slug(r.p[id].n); m[k] = Math.max(m[k] || 0, r.p[id].d || 0); }); });
+      if (m.dmrecord && !m.dmrecording) m.dmrecording = m.dmrecord;
+      TODOS.forEach(function (it) { var k = slug(it.nome); if (m[k] > (it.downloads || 0)) it.downloads = m[k]; });
+      desenhar();
+    }).catch(function () {});
+  fetch("https://api.github.com/users/Ribeiro-MD")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (u) { if (u && u.public_repos) { ghRepos = u.public_repos; numeros(); document.getElementById("gh-r").textContent = " · " + ghRepos + (lang === "en" ? " repositories" : " repositórios"); } })
+    .catch(function () {});
+
+  desenhar();
+})();
+</script>
+</body>
+</html>

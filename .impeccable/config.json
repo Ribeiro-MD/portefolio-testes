@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-11-28T00:06:25.536Z",
         "reason": "agent: o DESIGN.md é o da caderneta; linux/ é uma experiência à parte com tipografia própria (Red Hat, família do mundo Linux), escolhida pelo utilizador ao pedir o ambiente Linux"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "schibsted grotesk",
+        "files": [
+          "profissional/index.html"
+        ],
+        "createdAt": "2026-11-28T00:17:30.594Z",
+        "reason": "agent: o DESIGN.md é o da caderneta; profissional/ é uma superfície à parte com tipografia própria"
       }
     ]
   }
