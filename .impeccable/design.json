@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: Caderneta RibeiroMD 2026",
+  "extensions": {
+    "colorMeta": {
+      "mesa": {
+        "role": "neutral",
+        "displayName": "Mesa",
+        "canonical": "oklch(23.6% 0.008 275)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#232428",
+          "#3e3f44",
+          "#5c5d62",
+          "#7c7d82",
+          "#9d9ea3",
+          "#c2c4c9",
+          "#edeef4"
+        ]
+      },
+      "mesa-2": {
+        "role": "neutral",
+        "displayName": "Mesa Funda",
+        "canonical": "#2a2c31",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232427",
+          "#3e4043",
+          "#5c5d61",
+          "#7c7d81",
+          "#9d9ea2",
+          "#c2c4c8",
+          "#edeef3"
+        ]
+      },
+      "capa": {
+        "role": "primary",
+        "displayName": "Vermelho Capa",
+        "canonical": "oklch(52.1% 0.194 26)",
+        "tonalRamp": [
+          "#270000",
+          "#500000",
+          "#7d000b",
+          "#ad161e",
+          "#d14742",
+          "#eb776e",
+          "#ffa79e",
+          "#ffdbd4"
+        ]
+      },
+      "sol": {
+        "role": "primary",
+        "displayName": "Amarelo Sol",
+        "canonical": "oklch(86.6% 0.173 90)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#292415",
+          "#4b3e1d",
+          "#6f5b22",
+          "#967a24",
+          "#bf9a24",
+          "#edbe1f",
+          "#ffe969"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(20.5% 0.006 271)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232427",
+          "#3e4043",
+          "#5c5d61",
+          "#7c7d81",
+          "#9d9ea2",
+          "#c2c4c8",
+          "#edeef3"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Clara",
+        "canonical": "#55585f",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232427",
+          "#3e4043",
+          "#5c5d61",
+          "#7c7d81",
+          "#9d9ea2",
+          "#c2c4c8",
+          "#edeef3"
+        ]
+      },
+      "apps": {
+        "role": "secondary",
+        "displayName": "Azul Apps",
+        "canonical": "oklch(45.6% 0.193 265)",
+        "tonalRamp": [
+          "#010038",
+          "#041566",
+          "#133197",
+          "#2951c5",
+          "#4f77d9",
+          "#789ced",
+          "#a7c3ff",
+          "#dbefff"
+        ]
+      },
+      "web": {
+        "role": "secondary",
+        "displayName": "Verde-Azulado Web",
+        "canonical": "oklch(52.9% 0.090 186)",
+        "tonalRamp": [
+          "#00100e",
+          "#002c28",
+          "#004b45",
+          "#016d64",
+          "#388d84",
+          "#6bada5",
+          "#9dd0c9",
+          "#d4f7f2"
+        ]
+      },
+      "auto": {
+        "role": "secondary",
+        "displayName": "Laranja Automações",
+        "canonical": "oklch(55.7% 0.176 38)",
+        "tonalRamp": [
+          "#220000",
+          "#490500",
+          "#741b00",
+          "#a23102",
+          "#cc5027",
+          "#e77c5b",
+          "#ffab90",
+          "#ffddc9"
+        ]
+      },
+      "mods": {
+        "role": "secondary",
+        "displayName": "Verde Mods",
+        "canonical": "oklch(52.8% 0.135 151)",
+        "tonalRamp": [
+          "#001200",
+          "#002e0b",
+          "#004e1f",
+          "#0d7035",
+          "#3c9155",
+          "#6db17d",
+          "#9fd3aa",
+          "#d5fadc"
+        ]
+      },
+      "plugins": {
+        "role": "secondary",
+        "displayName": "Roxo Plugins",
+        "canonical": "oklch(47.6% 0.213 295)",
+        "tonalRamp": [
+          "#130035",
+          "#2e0062",
+          "#4c1692",
+          "#6c31c5",
+          "#8860da",
+          "#a68aef",
+          "#c9b6ff",
+          "#f2e6ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título da capa e da contracapa, maiúsculas."
+      },
+      "headline": {
+        "displayName": "Nome da coleção",
+        "purpose": "Página da equipa de cada dupla."
+      },
+      "number": {
+        "displayName": "Número",
+        "purpose": "Números reais na capa e nas páginas de equipa."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Cabeçalho do cupão, legenda do cromo especial; nome do cromo em em."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Frases de leitura, 34–38ch, algarismos tabulares."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos do cupão, maiúsculas espaçadas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "album-na-mesa",
+        "value": "0 30px 60px -20px rgba(0,0,0,.6)",
+        "purpose": "Capa, contracapa (e dupla com -24px/.65)."
+      },
+      {
+        "name": "autocolante",
+        "value": "0 1px 1px rgba(0,0,0,.18), 0 8px 18px -6px rgba(0,0,0,.42)",
+        "purpose": "Faces do cromo."
+      },
+      {
+        "name": "cupao",
+        "value": "0 20px 40px -16px rgba(0,0,0,.5)",
+        "purpose": "Cupão de contacto."
+      },
+      {
+        "name": "botao",
+        "value": "0 10px 20px -8px rgba(0,0,0,.45)",
+        "purpose": "Botão primário; hover 0 14px 24px -8px rgba(0,0,0,.5)."
+      },
+      {
+        "name": "imagem-impressa",
+        "value": "0 6px 14px -4px rgba(0,0,0,.45)",
+        "purpose": "Capa ou ícone dentro da arte do cromo."
+      },
+      {
+        "name": "selo",
+        "value": "0 3px 8px -2px rgba(0,0,0,.35)",
+        "purpose": "Selo amarelo da estatística."
+      },
+      {
+        "name": "ranhura",
+        "value": "inset 0 0 0 1.5px rgba(255,255,255,.22)",
+        "purpose": "Rebaixo impresso onde o cromo cola, sobre rgba(0,0,0,.12)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Única curva do sistema: virar, separadores, botão, setas."
+      },
+      {
+        "name": "virar",
+        "value": "transform .7s var(--ease)",
+        "purpose": "Rotação 3D do cromo (rotateY 180deg, perspective 1100px)."
+      },
+      {
+        "name": "sai-da-saqueta",
+        "value": "sai .9s var(--ease) both, atrasos .05–.35s",
+        "purpose": "Leque da capa, uma vez, ao carregar."
+      },
+      {
+        "name": "levantar",
+        "value": "transform .25s var(--ease)",
+        "purpose": "Separador ativo, botão (-2px), cromo em hover (-3px, -0.6deg)."
+      },
+      {
+        "name": "reflexo",
+        "value": "--mx/--my a seguir o ponteiro",
+        "purpose": "Brilhantes, só com pointer: fine e sem movimento reduzido."
+      },
+      {
+        "name": "reduzido",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Desliga leque, reflexo e scroll suave; foco imediato ao virar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "medio",
+        "value": "1100px"
+      },
+      {
+        "name": "estreito",
+        "value": "820px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão Primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal sobre a capa: abrir a caderneta.",
+      "html": "<div class=\"ds-fundo-capa\"><a class=\"ds-btn\" href=\"#\">Abrir a caderneta <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-fundo-capa{background:#c01f25;padding:28px;border-radius:18px;background-image:radial-gradient(rgba(255,255,255,.11) 1.1px,transparent 1.7px);background-size:8px 8px;}.ds-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px 14px;border-radius:10px;background:#ffcc1a;color:#16171a;font-family:\"Big Shoulders Display\",\"Archivo\",sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.03em;line-height:1;text-decoration:none;box-shadow:0 10px 20px -8px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -8px rgba(0,0,0,.5)}.ds-btn:active{transform:translateY(0)}.ds-btn:focus-visible{outline:3px solid #ffcc1a;outline-offset:3px}"
+    },
+    {
+      "name": "Separadores",
+      "kind": "nav",
+      "refersTo": "separador",
+      "description": "Barra fixa com marca e um separador por coleção; o ativo sobe.",
+      "html": "<nav class=\"ds-sep\"><b class=\"ds-marca\">RibeiroMD</b><a style=\"--c:#2148c0\" class=\"ativo\" href=\"#\">Apps<span>9</span></a><a style=\"--c:#0d7c73\" href=\"#\">Web<span>7</span></a><a style=\"--c:#c4410f\" href=\"#\">Automações<span>5</span></a><a style=\"--c:#17803f\" href=\"#\">Mods<span>8</span></a><a style=\"--c:#6b2fc4\" href=\"#\">Plugins<span>5</span></a></nav>",
+      "css": ".ds-sep{display:flex;align-items:flex-end;gap:4px;padding:10px 16px 0;background:#1d1e22;border-bottom:1px solid #2a2c31;overflow-x:auto}.ds-marca{color:#fff;font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1;padding-bottom:10px;margin-right:14px}.ds-sep a{flex-shrink:0;text-decoration:none;font-family:\"Big Shoulders Display\",sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.03em;line-height:1;padding:10px 14px 9px;border-radius:9px 9px 0 0;background:var(--c);color:#fff;transform:translateY(4px);transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-sep a:hover,.ds-sep a.ativo{transform:translateY(0)}.ds-sep a span{opacity:.75;font-weight:600;margin-left:4px}.ds-sep a:focus-visible{outline:3px solid #ffcc1a;outline-offset:3px}"
+    },
+    {
+      "name": "Cromo",
+      "kind": "card",
+      "refersTo": "cromo",
+      "description": "Projeto como cromo 5:7: número, arte na cor da coleção, estatística real, nome e tipo.",
+      "html": "<div class=\"ds-ranhura\"><button class=\"ds-cromo\" style=\"--c:#17803f\"><span class=\"ds-num\">#21</span><span class=\"ds-stat\">412 dl</span><span class=\"ds-arte\"><span class=\"ds-mono\">IR</span></span><span class=\"ds-rod\"><b>Immersive Ride</b><small>Mod Fabric · NeoForge</small></span></button></div>",
+      "css": ".ds-ranhura{background:#17803f;padding:24px;border-radius:16px;background-image:radial-gradient(rgba(255,255,255,.11) 1.1px,transparent 1.7px);background-size:8px 8px;}.ds-cromo{position:relative;display:flex;flex-direction:column;width:200px;aspect-ratio:5/7;padding:7px;border:0;border-radius:12px;background:#fff;color:#16171a;text-align:left;font-size:14px;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.18),0 8px 18px -6px rgba(0,0,0,.42);rotate:-1deg;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-cromo:hover{transform:translateY(-3px) rotate(-.6deg)}.ds-cromo:focus-visible{outline:3px solid #ffcc1a;outline-offset:4px}.ds-arte{flex:1;border-radius:6px;display:grid;place-items:center;background-color:var(--c);background-image:radial-gradient(rgba(255,255,255,.11) 1.1px,transparent 1.7px);background-size:8px 8px;}.ds-mono{font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;color:#fff;font-size:5.2em;line-height:.8;text-transform:uppercase}.ds-num,.ds-stat{position:absolute;top:12px;z-index:2;font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;line-height:1;border-radius:5px}.ds-num{left:12px;font-size:15px;background:#fff;padding:4px 6px 3px}.ds-stat{right:12px;font-size:.95em;background:#ffcc1a;padding:5px 7px 4px;text-transform:uppercase;box-shadow:0 3px 8px -2px rgba(0,0,0,.35)}.ds-rod{display:flex;flex-direction:column;padding:7px 3px 1px}.ds-rod b{font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:1.32em;line-height:1;text-transform:uppercase}.ds-rod small{font-size:.74em;font-weight:600;color:#55585f}"
+    },
+    {
+      "name": "Verso do Cromo",
+      "kind": "custom",
+      "refersTo": "verso-link",
+      "description": "Lado de trás do cromo: cabeçalho da coleção, descrição, ficha e links.",
+      "html": "<div class=\"ds-verso\" style=\"--c:#2148c0\"><div class=\"ds-cab\"><b>#04</b><h3>DMR Remote</h3></div><p>Controla o PC a partir do telemóvel: rato, teclado, consolas e média.</p><dl><dt>Estado</dt><dd>Publicado</dd><dt>Tecnologia</dt><dd>Kotlin · Python</dd></dl><div class=\"ds-links\"><a href=\"#\">Código <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></a></div></div>",
+      "css": ".ds-verso{width:220px;aspect-ratio:5/7;display:flex;flex-direction:column;gap:6px;padding:7px 7px 10px;border-radius:12px;background:#fff;color:#16171a;font-family:Archivo,system-ui,sans-serif;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.18),0 8px 18px -6px rgba(0,0,0,.42)}.ds-cab{background:var(--c);color:#fff;border-radius:6px;padding:9px 10px 8px}.ds-cab b{display:block;font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:1.5em;line-height:.9}.ds-cab h3{margin:0;font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:1.35em;line-height:1;text-transform:uppercase}.ds-verso p{margin:0 5px;font-size:.78em;line-height:1.35}.ds-verso dl{margin:0 5px;display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font-size:.72em;border-top:1px solid #dfe2e7;padding-top:5px}.ds-verso dt{color:#55585f;font-weight:600}.ds-verso dd{margin:0;font-weight:800}.ds-links{margin:auto 5px 0;display:flex;gap:6px}.ds-links a{display:inline-flex;align-items:center;gap:5px;font-size:.8em;font-weight:800;text-decoration:none;padding:6px 8px 5px;border-radius:6px;background:var(--c);color:#fff;transition:background-color .2s,color .2s}.ds-links a:hover{background:#ffcc1a;color:#16171a}.ds-links a:focus-visible{outline:3px solid #ffcc1a;outline-offset:3px}"
+    },
+    {
+      "name": "Brilhante",
+      "kind": "card",
+      "refersTo": "cromo",
+      "description": "Cromo em destaque: moldura holográfica com reflexo que segue o rato.",
+      "html": "<div class=\"ds-brilhante\"><span class=\"ds-arte-b\">DS</span><b>DeskStats</b></div>",
+      "css": ".ds-brilhante{position:relative;width:200px;aspect-ratio:5/7;padding:7px;display:flex;flex-direction:column;border-radius:12px;color:#16171a;background:linear-gradient(125deg,#ffc2d1,#ffe9a3 22%,#b9f3d0 44%,#a9dcff 66%,#d9c2ff 88%,#ffc2d1);background-size:220% 220%;background-position:35% 30%;box-shadow:0 1px 1px rgba(0,0,0,.18),0 8px 18px -6px rgba(0,0,0,.42);transition:background-position .6s cubic-bezier(.16,1,.3,1)}.ds-brilhante:hover{background-position:80% 70%}.ds-brilhante::after{content:\"\";position:absolute;inset:0;border-radius:12px;pointer-events:none;opacity:.35;background:linear-gradient(115deg,transparent 17%,rgba(255,255,255,.9) 35%,transparent 53%)}.ds-arte-b{flex:1;border-radius:6px;background:#2148c0;display:grid;place-items:center;color:#fff;font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:64px}.ds-brilhante b{padding:7px 3px 1px;font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:18px;text-transform:uppercase}"
+    },
+    {
+      "name": "Por Colar",
+      "kind": "card",
+      "refersTo": "cromo",
+      "description": "Projeto em desenvolvimento como ranhura tracejada vazia.",
+      "html": "<div class=\"ds-pagina\"><div class=\"ds-por-colar\"><span>#30</span><b>DMR Plots</b><small>Por colar · em desenvolvimento</small></div></div>",
+      "css": ".ds-pagina{background:#6b2fc4;padding:24px;border-radius:16px;background-image:radial-gradient(rgba(255,255,255,.11) 1.1px,transparent 1.7px);background-size:8px 8px;}.ds-por-colar{width:200px;aspect-ratio:5/7;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;border-radius:12px;border:2.5px dashed rgba(255,255,255,.6);background:rgba(0,0,0,.12);color:#fff}.ds-por-colar span{font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:48px;line-height:.9;opacity:.9}.ds-por-colar b{font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:17px;text-transform:uppercase}.ds-por-colar small{font-family:Archivo,sans-serif;font-size:11px;opacity:.85}"
+    },
+    {
+      "name": "Cupão de Contacto",
+      "kind": "custom",
+      "refersTo": "cupao",
+      "description": "Contacto como cupão de pedido com contorno tracejado.",
+      "html": "<div class=\"ds-cc\"><div class=\"ds-cupao\"><div class=\"ds-cabc\"><b>Cupão de pedido</b><span>faltam 3 cromos</span></div><a href=\"#\"><span class=\"k\">Email</span><span class=\"v\">devribeiromd@gmail.com</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a><a href=\"#\"><span class=\"k\">GitHub</span><span class=\"v\">Ribeiro-MD</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></a></div></div>",
+      "css": ".ds-cc{background:#c01f25;padding:32px;border-radius:18px;background-image:radial-gradient(rgba(255,255,255,.11) 1.1px,transparent 1.7px);background-size:8px 8px;}.ds-cupao{background:#fff;color:#16171a;border-radius:14px;padding:26px 24px 18px;outline:2.5px dashed rgba(255,255,255,.75);outline-offset:10px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);font-family:Archivo,sans-serif}.ds-cabc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #16171a;padding-bottom:10px}.ds-cabc b{font-family:\"Big Shoulders Display\",sans-serif;font-weight:900;font-size:26px;text-transform:uppercase;line-height:1}.ds-cabc span{font-size:13px;color:#55585f;font-weight:600}.ds-cupao a{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:12px;padding:16px 4px;color:inherit;text-decoration:none;border-radius:6px;transition:background-color .2s}.ds-cupao a+a{border-top:1px dashed #c9ccd2}.ds-cupao a:hover{background:#fff3c4}.ds-cupao a:focus-visible{outline:3px solid #ffcc1a;outline-offset:3px}.ds-cupao .k{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#55585f}.ds-cupao .v{font-family:\"Big Shoulders Display\",sans-serif;font-weight:800;font-size:22px;line-height:1.05;overflow-wrap:anywhere}.ds-cupao svg{color:#55585f;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-cupao a:hover svg{transform:translateX(3px);color:#16171a}"
+    },
+    {
+      "name": "Botão de Idioma",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Alternância PT/EN na barra de separadores.",
+      "html": "<div class=\"ds-barra\"><button class=\"ds-lang\">EN</button></div>",
+      "css": ".ds-barra{background:#1d1e22;padding:16px}.ds-lang{font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.05em;padding:6px 10px;border-radius:7px;border:1.5px solid #6b6e76;background:none;color:#fff;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}.ds-lang:hover{background:#fff;color:#16171a;border-color:#fff}.ds-lang:focus-visible{outline:3px solid #ffcc1a;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Caderneta em Cima da Mesa",
+    "overview": "O sistema é um álbum de cromos físico pousado numa mesa escura. Tudo o que aparece no ecrã é uma peça impressa ou colada: a capa e a contracapa vermelhas, as duplas páginas de cada coleção impressas numa cor saturada com trama de meio-tom, as ranhuras onde os cromos colam e os próprios cromos, de moldura branca e cantos arredondados, com a sombra macia de um autocolante que levanta ligeiramente do papel. A mesa (#1d1e22) é o único fundo; nada flutua fora de um objeto do álbum.\n\nA densidade é a de uma caderneta cheia: muitos cromos por página, cada um pequeno mas legível, com número grande, nome em maiúsculas condensadas e uma única estatística real num selo amarelo. A personalidade é de coleção, não de vitrine: a quantidade e a numeração (#01 a #34) são o argumento. O movimento é físico: o cromo vira em 3D para mostrar o verso, os brilhantes refletem a luz conforme o rato, e na capa os cromos saem da saqueta em leque uma única vez.\n\nRejeições confirmadas: o hero com grelha de cartões escuros que o conceito substitui, e o mundo anterior de mapa de metro, que foi construído e recusado pelo utilizador. Nenhum dos dois volta como padrão.",
+    "keyCharacteristics": [
+      "Fundo de mesa escuro e plano; todas as superfícies são objetos do álbum com sombra própria.",
+      "Uma cor saturada por coleção, herdada por tudo o que pertence a essa coleção.",
+      "Vermelho e amarelo reservados à capa, à contracapa e à ação.",
+      "Tipografia condensada e pesada em maiúsculas para nomes e números; Archivo para ler.",
+      "Cromos em proporção 5:7 com moldura branca de 7px e cantos de 12px.",
+      "Interação assinatura: virar o cromo (3D) para ver o verso com ficha e links."
+    ],
+    "rules": [
+      {
+        "name": "The Uma Coleção, Uma Cor Rule",
+        "body": "Tudo o que pertence a uma coleção usa a cor dessa coleção via `--c` e nenhuma outra cor saturada. Uma coleção nova ganha uma sexta cor saturada que suporte texto branco; nunca reutiliza a de outra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sol É Ação Rule",
+        "body": "O amarelo marca o que se pode fazer ou o número que importa. Não serve de fundo de secção nem de decoração.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vermelho Só nas Capas Rule",
+        "body": "O vermelho fecha o álbum (capa e contracapa) e mais nada.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grito Condensado Rule",
+        "body": "Nomes, números, separadores e botões são Big Shoulders 800–900 em maiúsculas com entrelinha 0.86–1. Frases nunca são em Big Shoulders.",
+        "section": "typography"
+      },
+      {
+        "name": "The Números Tabulares Rule",
+        "body": "Todo o corpo usa `font-variant-numeric: tabular-nums`; os números são a prova e alinham-se.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sombra de Autocolante Rule",
+        "body": "Sombras são macias, deslocadas só para baixo e com espalhamento negativo. Nunca sombras duras deslocadas, nunca brilho colorido.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Trama Impressa Rule",
+        "body": "As superfícies coloridas do álbum (capa, contracapa, duplas páginas, arte dos cromos) levam a trama de meio-tom: pontos brancos a 11% numa grelha de 8px. O papel branco nunca leva trama.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** pôr cada projeto num cromo 5:7 com número, arte, nome, tipo e uma única estatística real.",
+      "**Do** passar a cor da coleção como `--c` e deixar o separador, a página, a arte, o verso e os links herdá-la.",
+      "**Do** usar Amarelo Sol só para ação e destaque: botão, selo da estatística, foco, hover de links.",
+      "**Do** usar sombras macias descendentes com espalhamento negativo (ex.: `0 8px 18px -6px rgba(0,0,0,.42)` no cromo).",
+      "**Do** aplicar a trama de meio-tom (pontos a 11% em grelha de 8px) às superfícies coloridas do álbum.",
+      "**Do** mostrar projetos em desenvolvimento como ranhura tracejada \"por colar\".",
+      "**Do** respeitar `prefers-reduced-motion`: sem leque animado, sem reflexo a seguir o rato, foco imediato ao virar."
+    ],
+    "donts": [
+      "**Don't** voltar ao hero com grelha de cartões escuros nem ao mapa de metro; ambos foram recusados.",
+      "**Don't** usar o gradiente holográfico fora dos brilhantes.",
+      "**Don't** usar sombras duras deslocadas ou brilhos coloridos.",
+      "**Don't** pôr números inventados nos selos ou nas páginas de equipa; a estatística é real ou não aparece.",
+      "**Don't** usar o vermelho da capa como cor de coleção ou de interface.",
+      "**Don't** escrever frases em Big Shoulders nem nomes de cromo em Archivo.",
+      "**Don't** usar emojis ou fontes de ícones; os ícones são SVG inline em traço."
+    ]
+  }
+}
