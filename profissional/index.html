@@ -187,7 +187,14 @@ footer .envolve { display: flex; flex-wrap: wrap; justify-content: space-between
   .nome-t span { display: none; }
   .numeros { grid-template-columns: repeat(2, auto); }
   .comp li { grid-template-columns: 7rem 1fr; }
+  .versao { right: 12px; bottom: 12px; }
+  .versao span { display: none; }
 }
+.versao { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--tinta); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
+.versao span { font-size: 12px; color: #9a9ea7; padding: 0 8px 0 10px; letter-spacing: .04em; }
+.versao a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #d8dae0; text-decoration: none; font-weight: 700; font-size: 14px; }
+.versao a:hover { color: #fff; background: #33363d; }
+.versao a[aria-current] { background: #fff; color: var(--tinta); }
 </style>
 </head>
 <body>
@@ -264,6 +271,8 @@ footer .envolve { display: flex; flex-wrap: wrap; justify-content: space-between
 
 <footer><div class="envolve"><span>© 2026 Daniel Ribeiro</span><span data-t="rodape">Downloads do CurseForge atualizados todos os dias.</span></div></footer>
 
+<nav class="versao" aria-label="Versão do portefólio"><span data-t="versao">Versão</span><a href="index.html" aria-current="page">1</a><a href="2.html">2</a></nav>
+
 <script src="../projetos.js"></script>
 <script>
 (function () {
@@ -278,7 +287,7 @@ footer .envolve { display: flex; flex-wrap: wrap; justify-content: space-between
       projT: "Todos os projetos", projP: function (n, p) { return n + " projetos, " + p + " publicados ou ao vivo. Filtra por área."; },
       compT: "Competências", compP: "Contadas a partir dos projetos: cada uma com os projetos onde a usei.",
       contT: "Vamos falar", contP: "Estou à procura de um estágio em desenvolvimento de software. Respondo rápido por email.",
-      rodape: "Downloads do CurseForge atualizados todos os dias.",
+      rodape: "Downloads do CurseForge atualizados todos os dias.", versao: "Versão",
       nProj: "projetos", nDl: "downloads no CurseForge", nMods: "mods publicados", nRepos: "repositórios no GitHub",
       oque: "O que é", como: "Como funciona", dest: "Destaques", stack: "Tecnologias",
       todos: "Todos", dl: "downloads", dev: "Em desenvolvimento", pub: "Publicado", vivo: "Ao vivo", privado: "Código privado",
@@ -299,7 +308,7 @@ footer .envolve { display: flex; flex-wrap: wrap; justify-content: space-between
       projT: "All projects", projP: function (n, p) { return n + " projects, " + p + " published or live. Filter by area."; },
       compT: "Skills", compP: "Counted from the projects: each one with the projects where I used it.",
       contT: "Let's talk", contP: "I'm looking for a software development internship. I answer email quickly.",
-      rodape: "CurseForge downloads updated every day.",
+      rodape: "CurseForge downloads updated every day.", versao: "Version",
       nProj: "projects", nDl: "CurseForge downloads", nMods: "published mods", nRepos: "GitHub repositories",
       oque: "What it is", como: "How it works", dest: "Highlights", stack: "Tech",
       todos: "All", dl: "downloads", dev: "In development", pub: "Published", vivo: "Live", privado: "Private code",

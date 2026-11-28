@@ -47,6 +47,12 @@
         ],
         "createdAt": "2026-11-28T00:17:30.594Z",
         "reason": "agent: o DESIGN.md é o da caderneta; profissional/ é uma superfície à parte com tipografia própria"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "newsreader",
+        "createdAt": "2026-11-28T10:02:39.227Z",
+        "reason": "DESIGN.md descreve a caderneta de cromos; profissional/2.html é variante à parte com paleta papel+azul escolhida pelo utilizador"
       }
     ]
   }
