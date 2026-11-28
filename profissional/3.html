@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Ribeiro · Programador</title>
-<meta name="description" content="Daniel Ribeiro, programador: software que liga o telemóvel, o PC e o Linux, e mods de Minecraft com downloads reais. Disponível para estágio.">
+<meta name="description" content="Daniel Ribeiro, programador: software que liga o telemóvel, o PC e o Linux. Disponível para estágio.">
 <meta property="og:title" content="Daniel Ribeiro · Programador">
-<meta property="og:description" content="Software que liga o telemóvel, o PC e o Linux, e mods de Minecraft com downloads reais.">
+<meta property="og:description" content="Software que liga o telemóvel, o PC e o Linux.">
 <meta name="theme-color" content="#fdfcf8">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -146,22 +146,6 @@ h2 { font-family: var(--mao); font-weight: 700; color: var(--caneta-esc); font-s
 .stack span { font-family: var(--mao); font-size: 22px; font-weight: 700; color: var(--caneta-esc); padding: 0 9px; line-height: 30px; text-transform: uppercase; letter-spacing: .02em; }
 .texto-caso .acoes { margin-top: var(--l); }
 
-.ride { display: grid; gap: var(--l); }
-.ride-topo { display: flex; align-items: center; gap: 28px; }
-.ride-icone { width: 108px; padding: 7px; background: #fff; transform: rotate(-3deg); position: relative; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 12px 20px -12px rgba(0,0,0,.35); }
-.ride-icone img { width: 100%; image-rendering: pixelated; }
-.ride-icone::before { content: ""; position: absolute; left: 50%; top: -12px; width: 64px; height: 22px; transform: translateX(-50%) rotate(4deg); background: rgba(236, 226, 190, .72); clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
-.ride-n { font-family: var(--mao); color: var(--vermelho); font-weight: 700; font-size: 72px; line-height: 1; padding: 6px 18px; }
-.ride-n small { display: block; font-size: 25px; font-weight: 400; color: var(--texto-2); }
-.grafico svg { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
-.grafico text { font-family: var(--mao); font-size: 18px; fill: var(--texto-2); }
-.grafico .gtit { font-size: 24px; fill: var(--caneta-esc); font-weight: 700; }
-.grafico .linha { fill: none; stroke: var(--caneta); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6, .1, .3, 1) .2s; }
-.visto .grafico .linha { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) { .grafico .linha { transition: none; stroke-dashoffset: 0; } }
-.grafico .eixo-l { stroke: var(--texto-2); stroke-width: 1.6; fill: none; stroke-linecap: round; }
-.grafico .ponto-g { fill: var(--vermelho); }
-.grafico .dica-g text { fill: var(--vermelho); font-size: 22px; font-weight: 700; }
 
 /* lista */
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-bottom: var(--l); padding-left: 14px; }
@@ -301,7 +285,6 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
       <ul class="canais">
         <li><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener">GitHub<span id="gh-r"></span></a></li>
-        <li><a href="https://www.curseforge.com/members/ribeiromd/projects" target="_blank" rel="noopener">CurseForge</a></li>
       </ul>
     </div>
   </section>
@@ -320,14 +303,14 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
     pt: {
       navCasos: "casos", navProj: "projetos", navCont: "contacto",
       ola: 'Olá, sou o <span data-pen="sub">Daniel.</span>', disp: "disponível para estágio", verProj: "ver o trabalho", email: "enviar email", eu: "eu, a programar",
-      frase: 'Faço software que <span data-pen="circ">liga</span> o telemóvel, o PC e o Linux. E <span class="marca">mods de Minecraft que outras pessoas descarregam</span>.',
+      frase: 'Faço software que <span data-pen="circ">liga</span> o telemóvel, o PC e o Linux, e que <span class="marca">eu próprio uso todos os dias</span>.',
       esq: ["telemóvel", "PC", "Linux", "rede local"],
       casosT: "Três casos a fundo", casosP: "O que são, como funcionam por dentro e o que se pode ver deles hoje.",
       projT: "Todos os projetos", projP: function (n, p) { return n + " projetos, " + p + " publicados ou ao vivo."; },
       compT: "O que uso", compP: "Cada risco é um projeto onde usei isto.",
       contT: "Fala comigo.", contP: "Estou à procura de um estágio em desenvolvimento de software. Respondo rápido por email.",
-      rodape: "os downloads do CurseForge atualizam todos os dias", versao: "Versão",
-      nProj: "projetos", nDl: "downloads", nMods: "mods publicados", nRepos: "repos no GitHub",
+      rodape: "escrito à mão, mais ou menos", versao: "Versão",
+      nProj: "projetos", nPub: "publicados ou ao vivo", nRepos: "repos no GitHub",
       como: "como funciona", dest: "destaques",
       todos: "todos", dl: "downloads", dev: "em desenvolvimento", pub: "publicado", vivo: "ao vivo", privado: "código privado",
       testa: "testa aqui", site: "ver site", codigo: "código",
@@ -335,7 +318,7 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
       grafT: "downloads acumulados", desde: "desde ",
       notas: {
         desk: ["o widget no ecrã do telemóvel", "valores do PC a cada 2 s, pela rede local", "PC com Windows (C#) ou Linux (Python)"],
-        ride: ["inclina nas curvas e balança no galope", "Fabric e NeoForge"],
+        maia: ["vive numa janela no KDE e na bandeja", "fala e ouve em voz alta", "pede confirmação antes de comandos perigosos"],
         cid: ["cada repositório é um bairro", "os prédios crescem com os commits", "corre no browser"]
       },
       grupos: { tel: "telemóvel", pc: "PC e browser", linux: "Linux", mc: "Minecraft" }
@@ -343,14 +326,14 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
     en: {
       navCasos: "cases", navProj: "projects", navCont: "contact",
       ola: 'Hi, I\'m <span data-pen="sub">Daniel.</span>', disp: "available for an internship", verProj: "see the work", email: "send email", eu: "me, coding",
-      frase: 'I build software that <span data-pen="circ">connects</span> your phone, your PC and Linux. And <span class="marca">Minecraft mods that other people download</span>.',
+      frase: 'I build software that <span data-pen="circ">connects</span> your phone, your PC and Linux, and that <span class="marca">I use myself every day</span>.',
       esq: ["phone", "PC", "Linux", "local network"],
       casosT: "Three cases in depth", casosP: "What they are, how they work inside and what you can see of them today.",
       projT: "All projects", projP: function (n, p) { return n + " projects, " + p + " published or live."; },
       compT: "What I use", compP: "Each tally mark is a project where I used it.",
       contT: "Talk to me.", contP: "I'm looking for a software development internship. I answer email quickly.",
-      rodape: "CurseForge downloads update every day", versao: "Version",
-      nProj: "projects", nDl: "downloads", nMods: "published mods", nRepos: "GitHub repos",
+      rodape: "handwritten, more or less", versao: "Version",
+      nProj: "projects", nPub: "published or live", nRepos: "GitHub repos",
       como: "how it works", dest: "highlights",
       todos: "all", dl: "downloads", dev: "in development", pub: "published", vivo: "live", privado: "private code",
       testa: "try it", site: "visit site", codigo: "code",
@@ -358,7 +341,7 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
       grafT: "cumulative downloads", desde: "since ",
       notas: {
         desk: ["the widget on the phone's home screen", "PC values every 2 s, over the local network", "PC on Windows (C#) or Linux (Python)"],
-        ride: ["leans into turns and sways at a gallop", "Fabric and NeoForge"],
+        maia: ["lives in a KDE window and in the tray", "talks and listens out loud", "asks before running risky commands"],
         cid: ["each repository is a neighbourhood", "buildings grow with the commits", "runs in the browser"]
       },
       grupos: { tel: "phone", pc: "PC and browser", linux: "Linux", mc: "Minecraft" }
@@ -441,12 +424,10 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
 
   /* ---------- abertura ---------- */
   function numeros() {
-    var dl = TODOS.reduce(function (s, it) { return s + (it.downloads || 0); }, 0);
-    var mods = TODOS.filter(function (it) { return it.downloads; }).length;
+    var publ = TODOS.filter(function (it) { return it.estado === "publicado" || vivo(it) || it.downloads; }).length;
     document.getElementById("numeros").innerHTML =
       '<div><b class="num">' + TODOS.length + "</b>" + t("nProj") + "</div>" +
-      '<div class="verm"><b class="num">' + fmt(dl) + "</b>" + t("nDl") + "</div>" +
-      '<div><b class="num">' + mods + "</b>" + t("nMods") + "</div>" +
+      '<div class="verm"><b class="num">' + publ + "</b>" + t("nPub") + "</div>" +
       (ghRepos ? '<div><b class="num">' + ghRepos + "</b>" + t("nRepos") + "</div>" : "");
   }
   function esquema() {
@@ -482,60 +463,13 @@ footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; 
     return '<div class="caso-cab"><span class="idx">' + i + '.</span><h3><span data-pen="sub">' + esc(nome(it)) + '</span></h3><span class="tag">' + esc(tr(it, "tag")) + "</span></div>";
   }
   function casos() {
-    var desk = porNome("DeskStats"), ride = porNome("Immersive Ride"), cid = porNome("Cidade de Commits"), N = t("notas"), html = "", i = 0;
+    var desk = porNome("DeskStats"), maia = porNome("MAIA"), cid = porNome("Cidade de Commits"), N = t("notas"), html = "", i = 0;
     if (desk) html += '<article class="caso">' + cab(++i, desk) + '<div class="quadro"><figure class="colado e"><img src="../' + esc(desk.imagem) + '" alt="' + esc(N.desk[0]) + '" loading="lazy"></figure>' + notas(N.desk) + "</div>" + textoCaso(desk, ["Kotlin", "Android", "C#", "Python"]) + "</article>";
-    if (ride) html += '<article class="caso">' + cab(++i, ride) + '<div class="quadro"><div class="grafico" id="grafico"><svg id="graf-svg" viewBox="0 0 520 260" role="img" aria-label="' + esc(t("grafT")) + '"></svg></div>' +
-      '<div class="ride"><div class="ride-topo"><div class="ride-icone"><img src="../img/mods/immersive-ride.png" alt=""></div><div class="ride-n" data-pen="circ" data-cor="vermelha"><span class="num" id="ride-dl">' + fmt(ride.downloads || 0) + "</span><small>" + t("dl") + "</small></div></div>" + notas(N.ride) + "</div></div>" + textoCaso(ride) + "</article>";
-    if (cid) html += '<article class="caso">' + cab(++i, cid) + '<div class="quadro"><figure class="colado d"><img src="../' + esc(cid.imagem) + '" alt="' + esc(N.cid[0]) + '" loading="lazy"></figure>' + notas(N.cid) + "</div>" + textoCaso(cid) + "</article>";
+    if (maia) html += '<article class="caso">' + cab(++i, maia) + '<div class="quadro"><figure class="colado d"><img src="../' + esc(maia.imagem) + '" alt="' + esc(N.maia[0]) + '" loading="lazy"></figure>' + notas(N.maia) + "</div>" + textoCaso(maia) + "</article>";
+    if (cid) html += '<article class="caso">' + cab(++i, cid) + '<div class="quadro"><figure class="colado e"><img src="../' + esc(cid.imagem) + '" alt="' + esc(N.cid[0]) + '" loading="lazy"></figure>' + notas(N.cid) + "</div>" + textoCaso(cid) + "</article>";
     var el = document.getElementById("casos-lista");
     el.innerHTML = html;
     el.querySelectorAll(".caso").forEach(vigiar);
-    grafico();
-  }
-
-  /* gráfico real, desenhado à caneta: downloads acumulados do Immersive Ride */
-  function grafico() {
-    var svg = document.getElementById("graf-svg");
-    if (!svg) return;
-    var pts = [];
-    (historico || []).forEach(function (r) {
-      Object.keys(r.p).forEach(function (id) { if (slug(r.p[id].n) === "immersiveride") pts.push({ t: new Date(r.t), d: r.p[id].d || 0 }); });
-    });
-    if (pts.length < 2) { svg.innerHTML = ""; return; }
-    var W = 520, H = 260, L = 46, Rm = 16, Tp = 44, B = 34;
-    var t0 = pts[0].t.getTime(), t1 = pts[pts.length - 1].t.getTime();
-    var max = Math.max.apply(null, pts.map(function (p) { return p.d; }));
-    var passo = max > 400 ? 200 : max > 200 ? 100 : 50, topo = Math.ceil(max / passo) * passo;
-    function X(tm) { return L + (tm - t0) / (t1 - t0 || 1) * (W - L - Rm); }
-    function Y(v) { return Tp + (1 - v / topo) * (H - Tp - B); }
-    var loc = lang === "en" ? "en-GB" : "pt-PT";
-    semente = 77;
-    var s = '<text class="gtit" x="' + L + '" y="22">' + t("grafT") + '</text><text x="' + (W - Rm) + '" y="22" text-anchor="end">' + t("desde") + pts[0].t.toLocaleDateString(loc, { day: "numeric", month: "long" }) + "</text>";
-    s += '<path class="eixo-l" d="M' + f(L + j(1)) + " " + f(Tp - 6) + "L" + f(L + j(1.5)) + " " + f(Y(0) + 2) + "L" + f(W - Rm + 4) + " " + f(Y(0) + j(1.5)) + '"/>';
-    for (var v = passo; v <= topo; v += passo) s += '<path class="eixo-l" d="M' + (L - 5) + " " + f(Y(v)) + "h9" + '"/><text x="' + (L - 10) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + v + "</text>";
-    [0, 1].forEach(function (k) {
-      var tm = k ? t1 : t0;
-      s += '<text x="' + X(tm) + '" y="' + (H - 6) + '" text-anchor="' + (k ? "end" : "start") + '">' + new Date(tm).toLocaleDateString(loc, { day: "numeric", month: "short" }) + "</text>";
-    });
-    var d = pts.map(function (p, i) { return (i ? "L" : "M") + f(X(p.t.getTime()) + j(.6)) + " " + f(Y(p.d) + j(.8)); }).join("");
-    s += '<path class="linha" pathLength="1" d="' + d + '"/>';
-    var u = pts[pts.length - 1];
-    s += '<circle class="ponto-g" id="g-pt" cx="' + X(t1) + '" cy="' + Y(u.d) + '" r="5"/>';
-    s += '<g class="dica-g" id="g-dica" style="display:none"><text></text></g>';
-    s += '<rect id="g-alvo" x="' + L + '" y="' + Tp + '" width="' + (W - L - Rm) + '" height="' + (H - Tp - B) + '" fill="transparent"/>';
-    svg.innerHTML = s;
-    var alvo = document.getElementById("g-alvo"), pt = document.getElementById("g-pt"), dica = document.getElementById("g-dica"), tx = dica.querySelector("text");
-    alvo.addEventListener("pointermove", function (e) {
-      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
-      var tm = t0 + (x - L) / (W - L - Rm) * (t1 - t0), m = pts[0];
-      pts.forEach(function (p) { if (Math.abs(p.t - tm) < Math.abs(m.t - tm)) m = p; });
-      var px = X(m.t.getTime()), py = Y(m.d);
-      pt.setAttribute("cx", px); pt.setAttribute("cy", py);
-      tx.textContent = fmt(m.d) + " · " + m.t.toLocaleDateString(loc, { day: "numeric", month: "short" });
-      tx.setAttribute("x", Math.min(Math.max(px, L + 60), W - Rm - 60)); tx.setAttribute("y", Math.max(py - 14, Tp)); tx.setAttribute("text-anchor", "middle");
-      dica.style.display = "";
-    });
-    alvo.addEventListener("pointerleave", function () { dica.style.display = "none"; pt.setAttribute("cx", X(t1)); pt.setAttribute("cy", Y(u.d)); });
   }
 
   /* ---------- lista ---------- */
