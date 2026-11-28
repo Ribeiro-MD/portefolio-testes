@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Ribeiro · Programador</title>
+<meta name="description" content="Daniel Ribeiro, programador: software que liga o telemóvel, o PC e o Linux, e mods de Minecraft com downloads reais. Disponível para estágio.">
+<meta property="og:title" content="Daniel Ribeiro · Programador">
+<meta property="og:description" content="Software que liga o telemóvel, o PC e o Linux, e mods de Minecraft com downloads reais.">
+<meta name="theme-color" content="#fdfcf8">
+<link rel="icon" type="image/png" href="../img/avatar.png">
+<link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Caveat"; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/caveat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Caveat"; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/caveat-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --papel: #fdfcf8;
+  --pauta: #d3def0;
+  --margem-cor: #eaa9a6;
+  --texto: #24262c;
+  --texto-2: #50545d;
+  --caneta: #2343b0;
+  --caneta-esc: #1b2c6b;
+  --vermelho: #c7372c;
+  --marcador: rgba(255, 224, 80, .55);
+  --mao: "Caveat", "Segoe Print", cursive;
+  --sans: "Archivo", system-ui, sans-serif;
+  --l: 32px;
+  --margem: 72px;
+  --larg: 1120px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: var(--sans); color: var(--texto); font-size: 17.5px; line-height: var(--l);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(to right, transparent calc(var(--margem) - 1px), var(--margem-cor) calc(var(--margem) - 1px), var(--margem-cor) calc(var(--margem) + 1px), transparent calc(var(--margem) + 1px)),
+    linear-gradient(to bottom, transparent calc(var(--l) - 1px), var(--pauta) calc(var(--l) - 1px));
+  background-size: 100% 100%, 100% var(--l);
+}
+.num { font-variant-numeric: tabular-nums; }
+::selection { background: var(--marcador); }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px dashed var(--caneta); outline-offset: 4px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+.ico { width: 1em; height: 1em; flex-shrink: 0; }
+.folha { max-width: var(--larg); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) 0 calc(var(--margem) + clamp(24px, 4vw, 48px)); }
+.mao { font-family: var(--mao); color: var(--caneta); }
+
+/* ---------- traço de caneta (svg gerado em JS) ---------- */
+[data-pen] { position: relative; }
+[data-pen="circ"], [data-pen="sub"], [data-pen="caixa"] { display: inline-block; }
+.tinta { position: absolute; pointer-events: none; overflow: visible; }
+.tinta path { fill: none; stroke: var(--caneta); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.6, .1, .3, 1); }
+.tinta.vermelha path { stroke: var(--vermelho); }
+.visto .tinta path { stroke-dashoffset: 0; }
+[data-pen="circ"] > .tinta { left: -16px; top: -6px; width: calc(100% + 32px); height: calc(100% + 12px); }
+[data-pen="sub"] > .tinta { left: -4px; right: -4px; bottom: -6px; width: calc(100% + 8px); height: 12px; }
+[data-pen="caixa"] > .tinta { inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); }
+.marca { background: linear-gradient(100deg, transparent 2%, var(--marcador) 4%, var(--marcador) 96%, transparent 98%) no-repeat 0 60% / 0% 72%; transition: background-size 1.1s cubic-bezier(.6, .1, .3, 1) .3s; padding: 0 2px; }
+.visto .marca { background-size: 100% 72%; }
+@media (prefers-reduced-motion: reduce) {
+  .tinta path { transition: none; stroke-dashoffset: 0; }
+  .marca { transition: none; background-size: 100% 72%; }
+}
+
+/* ---------- cabeçalho ---------- */
+.topo { padding-top: var(--l); height: calc(var(--l) * 3); }
+.topo .folha { display: flex; align-items: center; gap: 20px; height: calc(var(--l) * 2); }
+.assina { font-family: var(--mao); font-size: 34px; font-weight: 700; color: var(--caneta-esc); text-decoration: none; line-height: 1; }
+.topo nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.topo nav a { font-family: var(--mao); font-size: 25px; color: var(--texto-2); text-decoration: none; line-height: 1; }
+.topo nav a:hover { color: var(--caneta); }
+.lang { font-family: var(--mao); font-size: 23px; font-weight: 700; color: var(--caneta); padding: 2px 10px; line-height: 1.1; }
+
+/* ---------- abertura ---------- */
+.abertura { padding: var(--l) 0 calc(var(--l) * 3); }
+.abertura .folha { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--l) 56px; align-items: start; }
+.ola { font-family: var(--mao); font-weight: 700; color: var(--caneta-esc); font-size: clamp(60px, 8vw, 104px); line-height: calc(var(--l) * 3); letter-spacing: -.01em; }
+.frase { font-size: clamp(22px, 2.2vw, 27px); line-height: calc(var(--l) * 1.5); margin-top: var(--l); max-width: 30ch; text-wrap: pretty; }
+.frase [data-pen="circ"] { font-weight: 600; }
+.disp { display: flex; align-items: center; gap: 12px; margin-top: var(--l); font-family: var(--mao); font-size: 28px; color: var(--texto); line-height: var(--l); }
+.visto-chk { width: 26px; height: 26px; flex-shrink: 0; position: relative; }
+.visto-chk .tinta { inset: 0; width: 100%; height: 100%; }
+.contas { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: calc(var(--l) * 1.5); }
+.contas div { font-family: var(--mao); color: var(--texto-2); font-size: 23px; line-height: var(--l); }
+.contas b { display: block; font-size: 48px; line-height: calc(var(--l) * 1.75); color: var(--caneta-esc); font-weight: 700; }
+.contas .verm b { color: var(--vermelho); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: calc(var(--l) * 1.5); }
+.bt { font-family: var(--mao); font-size: 27px; font-weight: 700; color: var(--caneta-esc); text-decoration: none; padding: 6px 18px 4px; line-height: 1.15; display: inline-flex; align-items: center; gap: 8px; transition: transform .2s; }
+.bt:hover { transform: rotate(-1.5deg) translateY(-1px); color: var(--caneta); }
+.bt .ico { width: .8em; height: .8em; }
+.lk { font-family: var(--mao); font-size: 25px; color: var(--texto-2); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.lk:hover { color: var(--caneta); }
+
+.mesa { display: grid; gap: 8px; justify-items: end; }
+.autocolante { position: relative; margin-right: 10%; width: 168px; background: #fff; padding: 9px 9px 30px; transform: rotate(4deg); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 12px 24px -12px rgba(0,0,0,.35); }
+.autocolante img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.autocolante span { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-family: var(--mao); font-size: 21px; color: var(--texto-2); line-height: 1.2; }
+.fita::before { content: ""; position: absolute; left: 50%; top: -14px; width: 92px; height: 28px; transform: translateX(-50%) rotate(-3deg); background: rgba(236, 226, 190, .72); box-shadow: 0 1px 1px rgba(0,0,0,.06); clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
+.esquema { width: 100%; max-width: 420px; justify-self: start; }
+.esquema svg { width: 100%; height: auto; display: block; overflow: visible; }
+.esquema text { font-family: var(--mao); fill: var(--caneta-esc); }
+
+/* ---------- secções ---------- */
+.sec { padding: calc(var(--l) * 2) 0 calc(var(--l) * 3); }
+.sec-cab { margin-bottom: calc(var(--l) * 2); }
+h2 { font-family: var(--mao); font-weight: 700; color: var(--caneta-esc); font-size: clamp(48px, 5.4vw, 68px); line-height: calc(var(--l) * 2); }
+.sec-cab p { color: var(--texto-2); max-width: 52ch; margin-top: calc(var(--l) * .5); }
+
+/* casos */
+.caso { padding-bottom: calc(var(--l) * 3); }
+.caso + .caso { padding-top: var(--l); }
+.caso-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin-bottom: var(--l); }
+.caso-cab .idx { font-family: var(--mao); font-size: 34px; color: var(--vermelho); line-height: calc(var(--l) * 2); }
+.caso h3 { font-family: var(--mao); font-weight: 700; color: var(--caneta-esc); font-size: clamp(42px, 4.4vw, 56px); line-height: calc(var(--l) * 2); }
+.caso-cab .tag { font-family: var(--mao); font-size: 24px; color: var(--texto-2); }
+.quadro { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--l) 40px; align-items: center; }
+.colado { position: relative; background: #fff; padding: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 18px 30px -18px rgba(0,0,0,.4); }
+.colado.e { transform: rotate(-1.2deg); }
+.colado.d { transform: rotate(.9deg); }
+.colado img { width: 100%; }
+.colado::after { content: ""; position: absolute; right: -18px; bottom: 14px; width: 80px; height: 26px; transform: rotate(-38deg); background: rgba(236, 226, 190, .72); clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
+.notas { list-style: none; display: grid; gap: calc(var(--l) * .5); }
+.notas li { display: flex; align-items: flex-start; gap: 10px; font-family: var(--mao); font-size: 27px; line-height: 1.15; color: var(--caneta); }
+.notas li.verm { color: var(--vermelho); font-weight: 700; }
+.seta { width: 54px; height: 24px; flex-shrink: 0; position: relative; margin-top: 2px; }
+.seta .tinta { inset: 0; width: 100%; height: 100%; }
+.notas li.verm .tinta path { stroke: var(--vermelho); }
+.texto-caso { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--l) 48px; margin-top: calc(var(--l) * 2); }
+.resumo { font-size: 23px; line-height: calc(var(--l) * 1.25); font-weight: 500; text-wrap: pretty; }
+.rot { font-family: var(--mao); font-size: 27px; color: var(--vermelho); line-height: var(--l); margin-top: var(--l); }
+.texto-caso p { color: var(--texto-2); text-wrap: pretty; }
+.texto-caso ul { list-style: none; }
+.texto-caso li { padding-left: 26px; position: relative; color: var(--texto-2); }
+.texto-caso li::before { content: "–"; position: absolute; left: 4px; font-family: var(--mao); font-size: 26px; color: var(--caneta); }
+.stack { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: calc(var(--l) * .75); }
+.stack span { font-family: var(--mao); font-size: 22px; font-weight: 700; color: var(--caneta-esc); padding: 0 9px; line-height: 30px; text-transform: uppercase; letter-spacing: .02em; }
+.texto-caso .acoes { margin-top: var(--l); }
+
+.ride { display: grid; gap: var(--l); }
+.ride-topo { display: flex; align-items: center; gap: 28px; }
+.ride-icone { width: 108px; padding: 7px; background: #fff; transform: rotate(-3deg); position: relative; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 12px 20px -12px rgba(0,0,0,.35); }
+.ride-icone img { width: 100%; image-rendering: pixelated; }
+.ride-icone::before { content: ""; position: absolute; left: 50%; top: -12px; width: 64px; height: 22px; transform: translateX(-50%) rotate(4deg); background: rgba(236, 226, 190, .72); clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%); }
+.ride-n { font-family: var(--mao); color: var(--vermelho); font-weight: 700; font-size: 72px; line-height: 1; padding: 6px 18px; }
+.ride-n small { display: block; font-size: 25px; font-weight: 400; color: var(--texto-2); }
+.grafico svg { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+.grafico text { font-family: var(--mao); font-size: 18px; fill: var(--texto-2); }
+.grafico .gtit { font-size: 24px; fill: var(--caneta-esc); font-weight: 700; }
+.grafico .linha { fill: none; stroke: var(--caneta); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6, .1, .3, 1) .2s; }
+.visto .grafico .linha { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .grafico .linha { transition: none; stroke-dashoffset: 0; } }
+.grafico .eixo-l { stroke: var(--texto-2); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.grafico .ponto-g { fill: var(--vermelho); }
+.grafico .dica-g text { fill: var(--vermelho); font-size: 22px; font-weight: 700; }
+
+/* lista */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-bottom: var(--l); padding-left: 14px; }
+.filtros button { font-family: var(--mao); font-size: 27px; color: var(--texto-2); line-height: var(--l); padding: 4px 2px; }
+.filtros button:hover { color: var(--caneta); }
+.filtros button[aria-pressed="true"] { color: var(--caneta-esc); font-weight: 700; }
+.filtros .n { font-size: 20px; margin-left: 4px; color: var(--texto-2); font-weight: 400; }
+.lista { list-style: none; }
+.lista li { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr) 12rem 8.5rem; gap: 0 26px; padding: 0 0 var(--l); align-items: start; }
+.lista .nm { font-weight: 700; font-size: 18px; }
+.lista .nm small { display: block; font-family: var(--mao); font-weight: 400; font-size: 22px; color: var(--texto-2); line-height: var(--l); }
+.lista .rs { color: var(--texto-2); font-size: 16.5px; text-wrap: pretty; }
+.lista .tc { font-size: 14.5px; color: var(--texto-2); }
+.lista .est { font-family: var(--mao); font-size: 23px; color: var(--texto-2); }
+.lista .est.dev { color: var(--vermelho); }
+.lista .est.dl { color: var(--caneta); font-weight: 700; }
+.lista .lk-l { display: flex; flex-direction: column; align-items: flex-end; }
+.lista .lk-l a { font-family: var(--mao); font-size: 24px; color: var(--caneta); text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
+
+/* competências com riscos de contagem */
+.comp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--l) 64px; }
+.comp h3 { font-family: var(--mao); font-size: 34px; color: var(--vermelho); line-height: calc(var(--l) * 1.5); }
+.comp ul { list-style: none; }
+.comp li { display: grid; grid-template-columns: 8rem auto 1fr; gap: 14px; align-items: center; min-height: var(--l); }
+.comp li b { font-weight: 700; font-size: 16.5px; }
+.comp li .riscos { height: 24px; position: relative; }
+.comp li .riscos .tinta { inset: 0; height: 100%; }
+.comp li span { font-family: var(--mao); font-size: 22px; color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.comp .tb { grid-column: 1 / -1; color: var(--texto-2); font-size: 15.5px; margin-top: calc(var(--l) * .5); }
+
+/* contacto */
+.contacto { padding-bottom: calc(var(--l) * 4); }
+.contacto h2 { font-size: clamp(64px, 9vw, 120px); line-height: calc(var(--l) * 4); }
+.contacto p { color: var(--texto-2); max-width: 44ch; }
+.mail { display: inline-block; margin-top: calc(var(--l) * 1.5); font-family: var(--mao); font-size: clamp(34px, 5vw, 58px); font-weight: 700; color: var(--caneta-esc); text-decoration: none; line-height: calc(var(--l) * 2); overflow-wrap: anywhere; }
+.mail:hover { color: var(--caneta); }
+.canais { display: flex; flex-wrap: wrap; gap: 8px 36px; margin-top: calc(var(--l) * 1.5); list-style: none; }
+.canais a { font-family: var(--mao); font-size: 27px; color: var(--caneta); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+footer { padding-bottom: calc(var(--l) * 2); }
+footer .folha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--mao); font-size: 22px; color: var(--texto-2); }
+
+/* troca de versão */
+.versao { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #1b1d22; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); font-family: var(--sans); line-height: 1; }
+.versao span { font-size: 12px; color: #9a9ea7; padding: 0 8px 0 10px; letter-spacing: .04em; }
+.versao a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #d8dae0; text-decoration: none; font-weight: 600; font-size: 14px; }
+.versao a:hover { color: #fff; background: #33363d; }
+.versao a[aria-current] { background: #fff; color: #1b1d22; }
+
+@media (max-width: 960px) {
+  .abertura .folha, .quadro, .texto-caso { grid-template-columns: 1fr; }
+  .mesa { max-width: 520px; grid-template-columns: auto 1fr; align-items: center; }
+  .lista li { grid-template-columns: minmax(0, 1fr) auto; }
+  .lista .rs, .lista .tc { grid-column: 1 / -1; }
+  .lista .lk-l { grid-row: 1; grid-column: 2; }
+  .comp { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  :root { --margem: 22px; }
+  body { font-size: 16.5px; }
+  .folha { padding-left: calc(var(--margem) + 18px); padding-right: 18px; }
+  .topo nav a.opc { display: none; }
+  .assina { font-size: 30px; }
+  .mesa { grid-template-columns: 1fr; }
+  .autocolante { width: 128px; right: 0; }
+  .esquema { max-width: 100%; }
+  .notas li { font-size: 24px; }
+  .comp li { grid-template-columns: 6.5rem auto; }
+  .comp li span { display: none; }
+  .versao { right: 12px; bottom: 12px; }
+  .versao span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="folha">
+    <a class="assina" href="#inicio">Daniel Ribeiro</a>
+    <nav aria-label="Principal">
+      <a href="#casos" class="opc" data-t="navCasos">casos</a>
+      <a href="#projetos" class="opc" data-t="navProj">projetos</a>
+      <a href="#contacto" data-t="navCont">contacto</a>
+      <button class="lang" id="lang" type="button" data-pen="caixa">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="abertura" id="inicio" aria-labelledby="t-ola" data-sec>
+    <div class="folha">
+      <div>
+        <h1 class="ola" id="t-ola" data-th="ola"></h1>
+        <p class="frase" data-th="frase"></p>
+        <p class="disp"><span class="visto-chk" data-pen="chk"></span><span data-t="disp">disponível para estágio</span></p>
+        <div class="contas" id="numeros"></div>
+        <div class="acoes">
+          <a class="bt" href="#casos" data-pen="caixa"><span data-t="verProj">ver o trabalho</span> <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c.4 5 .1 10-.3 15M6 13.5c2 2 4 4 5.7 5.7 2-2.2 4-4.3 6.3-6"/></svg></a>
+          <a class="bt" href="mailto:devribeiromd@gmail.com" data-pen="caixa" data-t="email">enviar email</a>
+          <a class="lk" href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener">GitHub</a>
+          <a class="lk" href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mesa" aria-hidden="true">
+        <div class="autocolante fita"><img src="../img/avatar.png" alt="" width="150" height="150"><span data-t="eu">eu, a programar</span></div>
+        <div class="esquema" id="esquema"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="casos" aria-labelledby="t-casos" data-sec>
+    <div class="folha">
+      <div class="sec-cab"><h2 id="t-casos"><span data-pen="sub" data-t="casosT">Três casos a fundo</span></h2><p data-t="casosP"></p></div>
+      <div id="casos-lista"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projetos" aria-labelledby="t-proj" data-sec>
+    <div class="folha">
+      <div class="sec-cab"><h2 id="t-proj"><span data-pen="sub" data-t="projT">Todos os projetos</span></h2><p id="proj-p"></p></div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar"></div>
+      <ul class="lista" id="lista"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="competencias" aria-labelledby="t-comp" data-sec>
+    <div class="folha">
+      <div class="sec-cab"><h2 id="t-comp"><span data-pen="sub" data-t="compT">O que uso</span></h2><p data-t="compP"></p></div>
+      <div class="comp" id="comp"></div>
+    </div>
+  </section>
+
+  <section class="sec contacto" id="contacto" aria-labelledby="t-cont" data-sec>
+    <div class="folha">
+      <h2 id="t-cont" data-t="contT">Fala comigo.</h2>
+      <p data-t="contP"></p>
+      <a class="mail" href="mailto:devribeiromd@gmail.com"><span data-pen="sub">devribeiromd@gmail.com</span></a>
+      <ul class="canais">
+        <li><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Ribeiro-MD" target="_blank" rel="noopener">GitHub<span id="gh-r"></span></a></li>
+        <li><a href="https://www.curseforge.com/members/ribeiromd/projects" target="_blank" rel="noopener">CurseForge</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="folha"><span>© 2026 Daniel Ribeiro</span><span data-t="rodape"></span></div></footer>
+
+<nav class="versao" aria-label="Versão do portefólio"><span data-t="versao">Versão</span><a href="index.html">1</a><a href="2.html">2</a><a href="3.html" aria-current="page">3</a></nav>
+
+<script src="../projetos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var lang = (localStorage.getItem("lang") || (navigator.language || "pt").slice(0, 2)) === "en" ? "en" : "pt";
+  var T = {
+    pt: {
+      navCasos: "casos", navProj: "projetos", navCont: "contacto",
+      ola: 'Olá, sou o <span data-pen="sub">Daniel.</span>', disp: "disponível para estágio", verProj: "ver o trabalho", email: "enviar email", eu: "eu, a programar",
+      frase: 'Faço software que <span data-pen="circ">liga</span> o telemóvel, o PC e o Linux. E <span class="marca">mods de Minecraft que outras pessoas descarregam</span>.',
+      esq: ["telemóvel", "PC", "Linux", "rede local"],
+      casosT: "Três casos a fundo", casosP: "O que são, como funcionam por dentro e o que se pode ver deles hoje.",
+      projT: "Todos os projetos", projP: function (n, p) { return n + " projetos, " + p + " publicados ou ao vivo."; },
+      compT: "O que uso", compP: "Cada risco é um projeto onde usei isto.",
+      contT: "Fala comigo.", contP: "Estou à procura de um estágio em desenvolvimento de software. Respondo rápido por email.",
+      rodape: "os downloads do CurseForge atualizam todos os dias", versao: "Versão",
+      nProj: "projetos", nDl: "downloads", nMods: "mods publicados", nRepos: "repos no GitHub",
+      como: "como funciona", dest: "destaques",
+      todos: "todos", dl: "downloads", dev: "em desenvolvimento", pub: "publicado", vivo: "ao vivo", privado: "código privado",
+      testa: "testa aqui", site: "ver site", codigo: "código",
+      linguagens: "Linguagens", plataformas: "Plataformas", tambem: "Também (1 projeto cada): ",
+      grafT: "downloads acumulados", desde: "desde ",
+      notas: {
+        desk: ["o widget no ecrã do telemóvel", "valores do PC a cada 2 s, pela rede local", "PC com Windows (C#) ou Linux (Python)"],
+        ride: ["inclina nas curvas e balança no galope", "Fabric e NeoForge"],
+        cid: ["cada repositório é um bairro", "os prédios crescem com os commits", "corre no browser"]
+      },
+      grupos: { tel: "telemóvel", pc: "PC e browser", linux: "Linux", mc: "Minecraft" }
+    },
+    en: {
+      navCasos: "cases", navProj: "projects", navCont: "contact",
+      ola: 'Hi, I\'m <span data-pen="sub">Daniel.</span>', disp: "available for an internship", verProj: "see the work", email: "send email", eu: "me, coding",
+      frase: 'I build software that <span data-pen="circ">connects</span> your phone, your PC and Linux. And <span class="marca">Minecraft mods that other people download</span>.',
+      esq: ["phone", "PC", "Linux", "local network"],
+      casosT: "Three cases in depth", casosP: "What they are, how they work inside and what you can see of them today.",
+      projT: "All projects", projP: function (n, p) { return n + " projects, " + p + " published or live."; },
+      compT: "What I use", compP: "Each tally mark is a project where I used it.",
+      contT: "Talk to me.", contP: "I'm looking for a software development internship. I answer email quickly.",
+      rodape: "CurseForge downloads update every day", versao: "Version",
+      nProj: "projects", nDl: "downloads", nMods: "published mods", nRepos: "GitHub repos",
+      como: "how it works", dest: "highlights",
+      todos: "all", dl: "downloads", dev: "in development", pub: "published", vivo: "live", privado: "private code",
+      testa: "try it", site: "visit site", codigo: "code",
+      linguagens: "Languages", plataformas: "Platforms", tambem: "Also (1 project each): ",
+      grafT: "cumulative downloads", desde: "since ",
+      notas: {
+        desk: ["the widget on the phone's home screen", "PC values every 2 s, over the local network", "PC on Windows (C#) or Linux (Python)"],
+        ride: ["leans into turns and sways at a gallop", "Fabric and NeoForge"],
+        cid: ["each repository is a neighbourhood", "buildings grow with the commits", "runs in the browser"]
+      },
+      grupos: { tel: "phone", pc: "PC and browser", linux: "Linux", mc: "Minecraft" }
+    }
+  };
+  function t(k) { return T[lang][k]; }
+
+  /* ---------- traço de caneta: caminhos tremidos, sempre iguais (semente fixa) ---------- */
+  var semente = 11;
+  function R() { semente = (semente * 16807) % 2147483647; return (semente - 1) / 2147483646; }
+  function j(a) { return (R() - .5) * 2 * a; }
+  function f(n) { return n.toFixed(1); }
+  var CAMINHOS = {
+    sub: function () {
+      return { vb: "0 0 100 12", d: "M" + f(j(1)) + " " + f(7 + j(2)) + " C" + f(30) + " " + f(3 + j(2)) + " " + f(65) + " " + f(10 + j(2)) + " " + f(100 + j(1)) + " " + f(5 + j(2)) +
+        " M" + f(8) + " " + f(10 + j(1)) + " C" + f(40) + " " + f(6 + j(1)) + " " + f(70) + " " + f(11 + j(1)) + " " + f(94) + " " + f(8 + j(1)) };
+    },
+    circ: function () {
+      var d = "", a0 = -Math.PI * .62, n = 34;
+      for (var i = 0; i <= n; i++) {
+        var a = a0 + i / n * Math.PI * 2.18, r = 1 + j(.05) + i / n * .06;
+        d += (i ? "L" : "M") + f(50 + Math.cos(a) * 49 * r) + " " + f(50 + Math.sin(a) * 47 * r);
+      }
+      return { vb: "0 0 100 100", d: d };
+    },
+    caixa: function () {
+      return { vb: "0 0 100 100", d: "M" + f(-2 + j(1)) + " " + f(2 + j(2)) + "L" + f(102 + j(1)) + " " + f(j(3)) +
+        "M" + f(100 + j(1)) + " " + f(-3) + "L" + f(99 + j(1)) + " " + f(103) +
+        "M" + f(102) + " " + f(100 + j(2)) + "L" + f(-1 + j(1)) + " " + f(98 + j(3)) +
+        "M" + f(j(1)) + " " + f(102) + "L" + f(1 + j(1)) + " " + f(-2) };
+    },
+    chk: function () { return { vb: "0 0 26 26", d: "M3 4L23 3.5L22.5 23L3.5 22.5Z M7 13.5L11.5 19L24 1" }; },
+    seta: function () { return { vb: "0 0 54 24", d: "M52 " + f(14 + j(2)) + "Q30 " + f(2 + j(3)) + " 4 " + f(12 + j(1)) + "M12 " + f(5 + j(1)) + "L3.5 12L12.5 18" }; }
+  };
+  function tinta(tipo, cls) {
+    var c = CAMINHOS[tipo]();
+    return '<svg class="tinta' + (cls ? " " + cls : "") + '" viewBox="' + c.vb + '" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="' + c.d + '"/></svg>';
+  }
+  function riscos(n) {
+    var d = "", x = 2, w = 0;
+    for (var i = 0; i < n; i++) {
+      if (i % 5 === 4) { var x0 = x - 26; d += "M" + f(x0 - 2) + " " + f(18 + j(1)) + "L" + f(x0 + 23) + " " + f(5 + j(1)); x += 10; }
+      else { d += "M" + f(x + j(.6)) + " " + f(2 + j(1)) + "L" + f(x + j(.8)) + " " + f(22 + j(1)); x += 6.5; }
+    }
+    w = Math.max(x, 8);
+    return '<span class="riscos" style="width:' + w.toFixed(0) + 'px"><svg class="tinta" viewBox="0 0 ' + f(w) + ' 24" style="width:' + w.toFixed(0) + 'px" aria-hidden="true"><path pathLength="1" d="' + d + '"/></svg></span>';
+  }
+  function decorar(raiz) {
+    (raiz || document).querySelectorAll("[data-pen]").forEach(function (el) {
+      var velho = el.querySelector(":scope > .tinta"); if (velho) velho.remove();
+      el.insertAdjacentHTML("beforeend", tinta(el.getAttribute("data-pen"), el.getAttribute("data-cor")));
+    });
+  }
+  var obs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
+  }, { threshold: .12 }) : null;
+  function vigiar(el) { if (obs) obs.observe(el); else el.classList.add("visto"); }
+
+  /* ---------- dados ---------- */
+  var TODOS = [];
+  window.PROJETOS.forEach(function (c) {
+    (c.subs || [{ id: c.id, itens: c.itens }]).forEach(function (s) {
+      var cat = s.id === "extensoes" ? "web" : s.id;
+      s.itens.forEach(function (it) { it._cat = cat; TODOS.push(it); });
+    });
+  });
+  var GRUPOS = { tel: ["android"], pc: ["desktop", "web"], linux: ["automacoes"], mc: ["mods", "plugins"] };
+  var GRUPO_ORDEM = ["tel", "pc", "linux", "mc"];
+  TODOS.forEach(function (it) { it._g = "pc"; for (var g in GRUPOS) if (GRUPOS[g].indexOf(it._cat) >= 0) it._g = g; });
+
+  function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, ""); }
+  function tr(it, k) { return lang === "en" && it.en && it.en[k] != null ? it.en[k] : it[k]; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(v) { return Number(v).toLocaleString(lang === "en" ? "en-GB" : "pt-PT"); }
+  function nome(it) { return tr(it, "nome") || it.nome; }
+  function porNome(n) { return TODOS.filter(function (x) { return x.nome === n; })[0]; }
+  function linkTxt(l) { return /testa/i.test(l.t) ? t("testa") : /ver site/i.test(l.t) ? t("site") : /c[oó]digo/i.test(l.t) ? t("codigo") : l.t; }
+  function vivo(it) { return (it.links || []).some(function (l) { return /testa|ver site/i.test(l.t); }); }
+  var ghRepos = null, historico = null;
+
+  /* ---------- abertura ---------- */
+  function numeros() {
+    var dl = TODOS.reduce(function (s, it) { return s + (it.downloads || 0); }, 0);
+    var mods = TODOS.filter(function (it) { return it.downloads; }).length;
+    document.getElementById("numeros").innerHTML =
+      '<div><b class="num">' + TODOS.length + "</b>" + t("nProj") + "</div>" +
+      '<div class="verm"><b class="num">' + fmt(dl) + "</b>" + t("nDl") + "</div>" +
+      '<div><b class="num">' + mods + "</b>" + t("nMods") + "</div>" +
+      (ghRepos ? '<div><b class="num">' + ghRepos + "</b>" + t("nRepos") + "</div>" : "");
+  }
+  function esquema() {
+    var e = t("esq");
+    semente = 41;
+    function caixa(x, y, w, h) { return "M" + f(x + j(1)) + " " + f(y + j(1.5)) + "L" + f(x + w + j(2)) + " " + f(y + j(2)) + "L" + f(x + w + j(1.5)) + " " + f(y + h + j(2)) + "L" + f(x + j(2)) + " " + f(y + h + j(1.5)) + "Z"; }
+    var d = caixa(20, 70, 52, 92) + "M40 150h12" +                          /* telemóvel */
+      caixa(170, 40, 120, 80) + "M220 120l-4 22M240 120l3 22M200 144h62" +  /* PC */
+      caixa(178, 196, 110, 66) + "M192 216l10 8-10 8M210 236h18";           /* terminal Linux */
+    var fios = "M76 112C110 " + f(90 + j(6)) + " 130 " + f(84 + j(6)) + " 164 82" +
+      "M156 74l9 8-11 5" +
+      "M76 128C110 " + f(170 + j(6)) + " 140 " + f(226 + j(6)) + " 172 226" +
+      "M163 220l10 6-10 7";
+    document.getElementById("esquema").innerHTML = '<svg viewBox="0 0 330 300" aria-hidden="true"><g class="tinta" style="position:static"><path pathLength="1" d="' + d + '" style="fill:none;stroke:var(--caneta-esc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>' +
+      '<path pathLength="1" d="' + fios + '" style="fill:none;stroke:var(--caneta);stroke-width:2;stroke-dasharray:1;stroke-linecap:round"/></g>' +
+      '<text x="12" y="190" font-size="24">' + esc(e[0]) + '</text><text x="300" y="86" font-size="26">' + esc(e[1]) + '</text><text x="296" y="236" font-size="26">' + esc(e[2]) + '</text>' +
+      '<text x="98" y="70" font-size="20" transform="rotate(-8 98 70)">' + esc(e[3]) + "</text></svg>";
+  }
+
+  /* ---------- estudos de caso ---------- */
+  function notas(arr, verm) {
+    return '<ul class="notas">' + (verm ? '<li class="verm"><span class="seta" data-pen="seta"></span><span>' + verm + "</span></li>" : "") +
+      arr.map(function (n) { return '<li><span class="seta" data-pen="seta"></span><span>' + esc(n) + "</span></li>"; }).join("") + "</ul>";
+  }
+  function textoCaso(it, tech) {
+    var links = (it.links || []).map(function (l) { return '<a class="bt" data-pen="caixa" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(linkTxt(l)) + "</a>"; }).join("");
+    return '<div class="texto-caso"><div><p class="resumo">' + esc(tr(it, "resumo")) + '</p><p class="rot">' + t("como") + "</p><p>" + esc(tr(it, "detalhes")) + "</p>" +
+      '<div class="stack">' + (tech || it.tech || []).map(function (x) { return '<span data-pen="caixa">' + esc(x) + "</span>"; }).join("") + "</div></div>" +
+      '<div><p class="rot" style="margin-top:0">' + t("dest") + "</p><ul>" + (tr(it, "funcionalidades") || []).slice(0, 5).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<div class="acoes">' + links + "</div></div></div>";
+  }
+  function cab(i, it) {
+    return '<div class="caso-cab"><span class="idx">' + i + '.</span><h3><span data-pen="sub">' + esc(nome(it)) + '</span></h3><span class="tag">' + esc(tr(it, "tag")) + "</span></div>";
+  }
+  function casos() {
+    var desk = porNome("DeskStats"), ride = porNome("Immersive Ride"), cid = porNome("Cidade de Commits"), N = t("notas"), html = "", i = 0;
+    if (desk) html += '<article class="caso">' + cab(++i, desk) + '<div class="quadro"><figure class="colado e"><img src="../' + esc(desk.imagem) + '" alt="' + esc(N.desk[0]) + '" loading="lazy"></figure>' + notas(N.desk) + "</div>" + textoCaso(desk, ["Kotlin", "Android", "C#", "Python"]) + "</article>";
+    if (ride) html += '<article class="caso">' + cab(++i, ride) + '<div class="quadro"><div class="grafico" id="grafico"><svg id="graf-svg" viewBox="0 0 520 260" role="img" aria-label="' + esc(t("grafT")) + '"></svg></div>' +
+      '<div class="ride"><div class="ride-topo"><div class="ride-icone"><img src="../img/mods/immersive-ride.png" alt=""></div><div class="ride-n" data-pen="circ" data-cor="vermelha"><span class="num" id="ride-dl">' + fmt(ride.downloads || 0) + "</span><small>" + t("dl") + "</small></div></div>" + notas(N.ride) + "</div></div>" + textoCaso(ride) + "</article>";
+    if (cid) html += '<article class="caso">' + cab(++i, cid) + '<div class="quadro"><figure class="colado d"><img src="../' + esc(cid.imagem) + '" alt="' + esc(N.cid[0]) + '" loading="lazy"></figure>' + notas(N.cid) + "</div>" + textoCaso(cid) + "</article>";
+    var el = document.getElementById("casos-lista");
+    el.innerHTML = html;
+    el.querySelectorAll(".caso").forEach(vigiar);
+    grafico();
+  }
+
+  /* gráfico real, desenhado à caneta: downloads acumulados do Immersive Ride */
+  function grafico() {
+    var svg = document.getElementById("graf-svg");
+    if (!svg) return;
+    var pts = [];
+    (historico || []).forEach(function (r) {
+      Object.keys(r.p).forEach(function (id) { if (slug(r.p[id].n) === "immersiveride") pts.push({ t: new Date(r.t), d: r.p[id].d || 0 }); });
+    });
+    if (pts.length < 2) { svg.innerHTML = ""; return; }
+    var W = 520, H = 260, L = 46, Rm = 16, Tp = 44, B = 34;
+    var t0 = pts[0].t.getTime(), t1 = pts[pts.length - 1].t.getTime();
+    var max = Math.max.apply(null, pts.map(function (p) { return p.d; }));
+    var passo = max > 400 ? 200 : max > 200 ? 100 : 50, topo = Math.ceil(max / passo) * passo;
+    function X(tm) { return L + (tm - t0) / (t1 - t0 || 1) * (W - L - Rm); }
+    function Y(v) { return Tp + (1 - v / topo) * (H - Tp - B); }
+    var loc = lang === "en" ? "en-GB" : "pt-PT";
+    semente = 77;
+    var s = '<text class="gtit" x="' + L + '" y="22">' + t("grafT") + '</text><text x="' + (W - Rm) + '" y="22" text-anchor="end">' + t("desde") + pts[0].t.toLocaleDateString(loc, { day: "numeric", month: "long" }) + "</text>";
+    s += '<path class="eixo-l" d="M' + f(L + j(1)) + " " + f(Tp - 6) + "L" + f(L + j(1.5)) + " " + f(Y(0) + 2) + "L" + f(W - Rm + 4) + " " + f(Y(0) + j(1.5)) + '"/>';
+    for (var v = passo; v <= topo; v += passo) s += '<path class="eixo-l" d="M' + (L - 5) + " " + f(Y(v)) + "h9" + '"/><text x="' + (L - 10) + '" y="' + (Y(v) + 6) + '" text-anchor="end">' + v + "</text>";
+    [0, 1].forEach(function (k) {
+      var tm = k ? t1 : t0;
+      s += '<text x="' + X(tm) + '" y="' + (H - 6) + '" text-anchor="' + (k ? "end" : "start") + '">' + new Date(tm).toLocaleDateString(loc, { day: "numeric", month: "short" }) + "</text>";
+    });
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + f(X(p.t.getTime()) + j(.6)) + " " + f(Y(p.d) + j(.8)); }).join("");
+    s += '<path class="linha" pathLength="1" d="' + d + '"/>';
+    var u = pts[pts.length - 1];
+    s += '<circle class="ponto-g" id="g-pt" cx="' + X(t1) + '" cy="' + Y(u.d) + '" r="5"/>';
+    s += '<g class="dica-g" id="g-dica" style="display:none"><text></text></g>';
+    s += '<rect id="g-alvo" x="' + L + '" y="' + Tp + '" width="' + (W - L - Rm) + '" height="' + (H - Tp - B) + '" fill="transparent"/>';
+    svg.innerHTML = s;
+    var alvo = document.getElementById("g-alvo"), pt = document.getElementById("g-pt"), dica = document.getElementById("g-dica"), tx = dica.querySelector("text");
+    alvo.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+      var tm = t0 + (x - L) / (W - L - Rm) * (t1 - t0), m = pts[0];
+      pts.forEach(function (p) { if (Math.abs(p.t - tm) < Math.abs(m.t - tm)) m = p; });
+      var px = X(m.t.getTime()), py = Y(m.d);
+      pt.setAttribute("cx", px); pt.setAttribute("cy", py);
+      tx.textContent = fmt(m.d) + " · " + m.t.toLocaleDateString(loc, { day: "numeric", month: "short" });
+      tx.setAttribute("x", Math.min(Math.max(px, L + 60), W - Rm - 60)); tx.setAttribute("y", Math.max(py - 14, Tp)); tx.setAttribute("text-anchor", "middle");
+      dica.style.display = "";
+    });
+    alvo.addEventListener("pointerleave", function () { dica.style.display = "none"; pt.setAttribute("cx", X(t1)); pt.setAttribute("cy", Y(u.d)); });
+  }
+
+  /* ---------- lista ---------- */
+  var filtro = "todos";
+  function lista() {
+    var cont = {}; TODOS.forEach(function (it) { cont[it._g] = (cont[it._g] || 0) + 1; });
+    var g = t("grupos");
+    document.getElementById("filtros").innerHTML = ["todos"].concat(GRUPO_ORDEM).map(function (c) {
+      return '<button type="button" data-f="' + c + '" aria-pressed="' + (c === filtro) + '"' + (c === filtro ? ' data-pen="circ"' : "") + ">" + (c === "todos" ? t("todos") : g[c]) + '<span class="n">' + (c === "todos" ? TODOS.length : cont[c] || 0) + "</span></button>";
+    }).join("");
+    var publ = TODOS.filter(function (it) { return it.estado === "publicado" || vivo(it) || it.downloads; }).length;
+    document.getElementById("proj-p").textContent = t("projP")(TODOS.length, publ);
+    var itens = GRUPO_ORDEM.reduce(function (a, c) { return a.concat(TODOS.filter(function (it) { return it._g === c; })); }, [])
+      .filter(function (it) { return filtro === "todos" || it._g === filtro; });
+    document.getElementById("lista").innerHTML = itens.map(function (it) {
+      var est = it.estado === "dev" ? '<span class="est dev">' + t("dev") + "</span>" : it.downloads ? '<span class="est dl">' + fmt(it.downloads) + " " + t("dl") + "</span>" : vivo(it) ? '<span class="est">' + t("vivo") + "</span>" : it.estado === "publicado" ? '<span class="est">' + t("pub") + "</span>" : "";
+      var links = (it.links || []).map(function (l) { return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(linkTxt(l)) + " →</a>"; }).join("");
+      if (!links && it.privado) links = '<span class="est">' + t("privado") + "</span>";
+      return '<li><div class="nm">' + esc(nome(it)) + "<small>" + esc(tr(it, "tag")) + "</small></div>" +
+        '<div class="rs">' + esc(tr(it, "resumo")) + "</div>" +
+        '<div class="tc">' + esc((it.tech || []).join(" · ")) + (est ? "<br>" + est : "") + "</div>" +
+        '<div class="lk-l">' + links + "</div></li>";
+    }).join("");
+    decorar(document.getElementById("filtros"));
+  }
+  document.getElementById("filtros").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-f]"); if (!b) return;
+    filtro = b.getAttribute("data-f"); lista();
+    document.querySelector('[data-f="' + filtro + '"]').focus();
+  });
+
+  /* ---------- competências: um risco por projeto ---------- */
+  function competencias() {
+    var LING = ["Kotlin", "Java", "C#", "Python", "JavaScript", "Rust", "HTML", "CSS"];
+    var PLAT = ["Android", "Fabric", "NeoForge", "Paper", "Bukkit", "Quilt", "Forge", "WinForms", "WebExtensions", "Tkinter", "evdev"];
+    var usos = {};
+    TODOS.forEach(function (it) {
+      var tech = (it.tech || []).slice();
+      if (it.nome === "DeskStats" && tech.indexOf("Python") < 0) tech.push("Python");
+      tech.forEach(function (x) { (usos[x] = usos[x] || []).push(nome(it)); });
+    });
+    semente = 5;
+    function bloco(tit, arr) {
+      var sos = arr.filter(function (x) { return usos[x] && usos[x].length === 1; });
+      return "<div><h3>" + tit + "</h3><ul>" + arr.filter(function (x) { return usos[x] && usos[x].length > 1; })
+        .sort(function (a, b) { return usos[b].length - usos[a].length; })
+        .map(function (x) {
+          var n = usos[x];
+          return '<li><b>' + esc(x) + "</b>" + riscos(n.length) + "<span>" + esc(n.slice(0, 3).join(", ")) + (n.length > 3 ? "…" : "") + "</span></li>";
+        }).join("") + "</ul>" + (sos.length ? '<p class="tb">' + t("tambem") + sos.map(function (x) { return esc(x) + " (" + esc(usos[x][0]) + ")"; }).join(", ") + "</p>" : "") + "</div>";
+    }
+    document.getElementById("comp").innerHTML = bloco(t("linguagens"), LING) + bloco(t("plataformas"), PLAT);
+  }
+
+  /* ---------- idioma e arranque ---------- */
+  function desenhar() {
+    document.documentElement.lang = lang === "en" ? "en" : "pt-PT";
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
+    document.querySelectorAll("[data-th]").forEach(function (e) { e.innerHTML = t(e.getAttribute("data-th")); });
+    var b = document.getElementById("lang");
+    b.textContent = lang === "en" ? "PT" : "EN";
+    b.setAttribute("aria-label", lang === "en" ? "Mudar para português" : "Switch to English");
+    numeros(); esquema(); casos(); lista(); competencias();
+    semente = 11;
+    decorar();
+    document.getElementById("gh-r").textContent = ghRepos ? " · " + ghRepos + " repos" : "";
+  }
+  document.getElementById("lang").addEventListener("click", function () { lang = lang === "en" ? "pt" : "en"; localStorage.setItem("lang", lang); desenhar(); });
+
+  fetch("https://ribeiro-md.github.io/DMRCFStatus/historico.js")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (txt) {
+      historico = JSON.parse(txt.slice(txt.indexOf("=") + 1).trim().replace(/;$/, ""));
+      var m = {};
+      historico.forEach(function (r) { Object.keys(r.p).forEach(function (id) { var k = slug(r.p[id].n); m[k] = Math.max(m[k] || 0, r.p[id].d || 0); }); });
+      if (m.dmrecord && !m.dmrecording) m.dmrecording = m.dmrecord;
+      TODOS.forEach(function (it) { var k = slug(it.nome); if (m[k] > (it.downloads || 0)) it.downloads = m[k]; });
+      desenhar();
+    }).catch(function () {});
+  fetch("https://api.github.com/users/Ribeiro-MD")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (u) { if (u && u.public_repos) { ghRepos = u.public_repos; numeros(); document.getElementById("gh-r").textContent = " · " + ghRepos + " repos"; } })
+    .catch(function () {});
+
+  desenhar();
+  document.querySelectorAll("[data-sec]").forEach(vigiar);
+})();
+</script>
+</body>
+</html>
