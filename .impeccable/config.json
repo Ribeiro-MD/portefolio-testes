@@ -53,6 +53,15 @@
         "value": "newsreader",
         "createdAt": "2026-11-28T10:02:39.227Z",
         "reason": "DESIGN.md descreve a caderneta de cromos; profissional/2.html é variante à parte com paleta papel+azul escolhida pelo utilizador"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "profissional/2.html"
+        ],
+        "createdAt": "2026-11-28T10:03:40.022Z",
+        "reason": "user confirmed: escolheu a paleta 'Papel + azul-tinta' (#f6f4ef) numa pergunta explícita"
       }
     ]
   }
