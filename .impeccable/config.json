@@ -74,6 +74,15 @@
         "value": "courier prime",
         "createdAt": "2026-12-06T19:08:08.293Z",
         "reason": "Claude: caixas/ é um teste de identidade à parte, com tipografia própria; DESIGN.md descreve outra versão"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "caixas/index.html"
+        ],
+        "createdAt": "2026-12-06T19:09:33.124Z",
+        "reason": "user confirmed: escolheu a ideia 2, descrita como manual impresso em papel creme a duas tintas"
       }
     ]
   }
