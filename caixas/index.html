@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RibeiroMD · Catálogo de software</title>
+<meta name="description" content="Portefólio do RibeiroMD como um catálogo de software dos anos 90: cada projeto é uma caixa na estante.">
+<link rel="icon" type="image/png" href="../img/foto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Duas tintas sobre papel, como os impressos baratos dos anos 90 */
+  :root {
+    --papel: #efe6d2;
+    --papel-escuro: #e3d7bd;
+    --tinta: #1f2a55;      /* azul-marinho */
+    --spot: #b03a14;       /* laranja-ferrugem: 4.9:1 com o papel */
+    --tinta-suave: #4a5480;
+    --display: "Archivo", "Arial Narrow", sans-serif;
+    --texto: "Archivo", system-ui, sans-serif;
+    --mono: "Courier Prime", "Courier New", monospace;
+    --sombra: 6px 6px 0 var(--tinta);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font: 400 17px/1.55 var(--texto);
+    font-stretch: 100%;
+  }
+  /* grão do papel */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
+    background-image: radial-gradient(rgba(31, 42, 85, .09) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+  main, header, footer { position: relative; z-index: 1; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--spot); outline-offset: 3px; }
+  .mono { font-family: var(--mono); }
+  .embrulho { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------------- capa do manual ---------------- */
+  .topo {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 18px 0; border-bottom: 2px solid var(--tinta);
+    font: 700 13px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  }
+  .topo nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .topo nav a { text-decoration: none; }
+  .topo nav a:hover { color: var(--spot); }
+  .idioma {
+    font: inherit; color: var(--papel); background: var(--tinta); border: 0;
+    padding: 7px 10px; cursor: pointer;
+  }
+  .idioma:hover { background: var(--spot); }
+
+  .capa {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end;
+    padding: 64px 0 56px; border-bottom: 2px solid var(--tinta);
+  }
+  .edicao { font: 700 14px/1.3 var(--mono); color: var(--spot); text-transform: uppercase; margin: 0 0 18px; }
+  .capa h1 {
+    margin: 0; font-family: var(--display); font-weight: 900; font-stretch: 62%;
+    font-size: clamp(4.2rem, 13vw, 10.5rem); line-height: .82; letter-spacing: -.01em; text-transform: uppercase;
+  }
+  .capa h1 span { color: var(--spot); }
+  .capa .lema {
+    margin: 26px 0 0; max-width: 34ch; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.4;
+  }
+  .capa .lema b { font-weight: 800; }
+  .foto {
+    position: relative; justify-self: end; width: min(320px, 100%); aspect-ratio: 1;
+    background: var(--spot); border: 3px solid var(--tinta); box-shadow: var(--sombra);
+  }
+  .foto img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; image-rendering: pixelated;
+  }
+  .foto figcaption {
+    position: absolute; left: -14px; bottom: 18px; background: var(--tinta); color: var(--papel);
+    font: 700 13px/1 var(--mono); padding: 8px 10px; text-transform: uppercase;
+  }
+  .numeros {
+    display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--tinta);
+  }
+  .numeros div { padding: 22px 0; }
+  .numeros div + div { border-left: 2px solid var(--tinta); padding-left: 24px; }
+  .numeros strong {
+    display: block; font-family: var(--display); font-weight: 900; font-stretch: 75%;
+    font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1;
+  }
+  .numeros span { font: 400 14px/1.3 var(--mono); }
+
+  /* ---------------- secções numeradas ---------------- */
+  .seccao { padding: 64px 0 24px; }
+  .seccao > header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 8px; }
+  .seccao h2 {
+    margin: 0; font-family: var(--display); font-weight: 900; font-stretch: 70%;
+    font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; text-transform: uppercase;
+  }
+  .seccao .num {
+    font: 700 clamp(2.2rem, 5vw, 3.6rem)/1 var(--display); font-stretch: 70%; color: var(--spot);
+  }
+  .seccao .intro { margin: 0 0 32px; max-width: 60ch; color: var(--tinta-suave); }
+
+  /* ---------------- estante ---------------- */
+  .prateleira { margin-bottom: 46px; }
+  .prateleira h3 {
+    display: inline-block; margin: 0 0 6px; padding: 5px 10px;
+    font: 700 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em;
+    background: var(--tinta); color: var(--papel);
+  }
+  .prateleira h3 small { color: var(--spot); font: inherit; margin-left: 8px; }
+  .fila {
+    display: flex; gap: 26px; align-items: flex-end;
+    padding: 28px 18px 0; overflow-x: auto; scroll-snap-type: x proximity;
+    perspective: 1100px; scrollbar-width: thin; scrollbar-color: var(--tinta) transparent;
+  }
+  /* a tábua da estante */
+  .tabua {
+    height: 16px; margin: 0 0 0; background: var(--tinta);
+    box-shadow: 0 6px 0 var(--papel-escuro);
+    background-image: repeating-linear-gradient(90deg, transparent 0 46px, rgba(239, 230, 210, .12) 46px 48px);
+  }
+
+  .caixa {
+    --l: 150px; --a: 212px; --p: 30px; /* largura, altura, profundidade (lombada) */
+    position: relative; flex: 0 0 auto; width: var(--l); height: var(--a);
+    margin-left: var(--p); padding: 0; border: 0; background: none; cursor: pointer;
+    transform-style: preserve-3d; transform: rotateY(24deg);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+    scroll-snap-align: start; color: inherit; font: inherit; text-align: left;
+  }
+  .caixa:hover, .caixa:focus-visible { transform: rotateY(8deg) translateY(-12px); }
+  .caixa:focus-visible { outline: none; }
+  .caixa:focus-visible .frente { outline: 3px solid var(--spot); outline-offset: 4px; }
+  .frente, .lombada { position: absolute; top: 0; height: 100%; border: 2px solid var(--tinta); }
+  .frente { inset: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--fundo); color: var(--letra); }
+  .lombada {
+    /* a lombada fica dobrada para trás da frente, no lado esquerdo */
+    left: calc(var(--p) * -1); width: var(--p); transform-origin: right center; transform: rotateY(-90deg);
+    background: var(--lomb); color: var(--lomb-letra);
+    display: flex; align-items: center; justify-content: space-between; flex-direction: column; padding: 8px 0;
+  }
+  .lombada b {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font: 800 13px/1 var(--display); font-stretch: 70%; text-transform: uppercase; letter-spacing: .03em;
+    white-space: nowrap; overflow: hidden; max-height: 150px;
+  }
+  .lombada i { font: 700 9px/1 var(--mono); font-style: normal; }
+
+  .faixa {
+    display: flex; justify-content: space-between; gap: 6px; padding: 5px 7px;
+    font: 700 9.5px/1.1 var(--mono); text-transform: uppercase; letter-spacing: .03em;
+    background: var(--faixa); color: var(--faixa-letra); border-bottom: 2px solid var(--tinta);
+  }
+  .arte { position: relative; flex: 1; display: grid; place-items: center; overflow: hidden; background: var(--arte); }
+  .arte img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .arte img.icone { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 var(--tinta)); }
+  .arte .monograma {
+    font: 900 64px/.8 var(--display); font-stretch: 62%; text-transform: uppercase; color: var(--mono-cor);
+    letter-spacing: -.02em;
+  }
+  .nome {
+    padding: 7px 8px 9px; border-top: 2px solid var(--tinta);
+    font: 900 19px/.95 var(--display); font-stretch: 65%; text-transform: uppercase;
+    min-height: 50px; display: flex; align-items: flex-end; overflow-wrap: anywhere;
+  }
+  .nome.longo { font-size: 15px; }
+  .autocolante {
+    position: absolute; z-index: 2; right: -8px; top: 34px; transform: rotate(8deg);
+    background: var(--spot); color: var(--papel); border: 2px solid var(--tinta);
+    font: 700 10px/1.05 var(--mono); text-transform: uppercase; padding: 5px 7px; text-align: center;
+  }
+  .autocolante.redondo { border-radius: 50%; width: 58px; height: 58px; display: grid; place-content: center; padding: 0; right: -12px; top: 26px; }
+  .autocolante.redondo b { font: 900 17px/1 var(--display); font-stretch: 70%; display: block; }
+
+  /* As quatro "linhas de produto": só duas tintas, padrões diferentes */
+  .linha-apps { --fundo: var(--tinta); --letra: var(--papel); --arte: var(--spot); --faixa: var(--papel); --faixa-letra: var(--tinta); --lomb: var(--spot); --lomb-letra: var(--tinta); --mono-cor: var(--tinta); }
+  .linha-apps .arte { background-image: radial-gradient(rgba(31, 42, 85, .35) 1.4px, transparent 1.6px); background-size: 7px 7px; }
+  .linha-auto { --fundo: var(--spot); --letra: var(--tinta); --arte: var(--papel); --faixa: var(--tinta); --faixa-letra: var(--papel); --lomb: var(--tinta); --lomb-letra: var(--papel); --mono-cor: var(--spot); }
+  .linha-auto .arte { background-image: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(228, 87, 46, .22) 9px 13px); }
+  .linha-mods { --fundo: var(--papel); --letra: var(--tinta); --arte: var(--tinta); --faixa: var(--spot); --faixa-letra: var(--papel); --lomb: var(--papel); --lomb-letra: var(--tinta); --mono-cor: var(--spot); }
+  .linha-mods .arte { background-image: linear-gradient(rgba(239, 230, 210, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(239, 230, 210, .12) 1px, transparent 1px); background-size: 12px 12px; }
+  .linha-plug { --fundo: var(--papel); --letra: var(--tinta); --arte: var(--papel-escuro); --faixa: var(--tinta); --faixa-letra: var(--papel); --lomb: var(--spot); --lomb-letra: var(--papel); --mono-cor: var(--tinta); }
+  .linha-plug .arte { background-image: repeating-linear-gradient(0deg, transparent 0 10px, rgba(31, 42, 85, .14) 10px 12px); }
+
+  /* ---------------- índice (tabela de especificações) ---------------- */
+  .tabela-embrulho { overflow-x: auto; border: 2px solid var(--tinta); box-shadow: var(--sombra); background: var(--papel); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(31, 42, 85, .3); white-space: nowrap; }
+  th { font: 700 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--tinta); color: var(--papel); position: sticky; top: 0; }
+  td:first-child { font-family: var(--mono); color: var(--spot); font-weight: 700; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr:focus-visible { background: var(--papel-escuro); outline: none; }
+  td.prod { font-weight: 800; }
+  .etq { font: 700 11px/1 var(--mono); text-transform: uppercase; padding: 3px 6px; border: 1.5px solid currentColor; }
+  .etq.dev { color: var(--spot); }
+
+  /* ---------------- apoio ao cliente ---------------- */
+  .apoio {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; border: 3px solid var(--tinta); box-shadow: var(--sombra);
+    background: var(--papel);
+  }
+  .apoio > div { padding: 32px; }
+  .apoio > div + div { border-left: 3px solid var(--tinta); background: var(--tinta); color: var(--papel); }
+  .apoio h3 { margin: 0 0 10px; font: 900 2rem/1 var(--display); font-stretch: 70%; text-transform: uppercase; }
+  .apoio p { margin: 0 0 18px; }
+  .apoio ul { list-style: none; margin: 0; padding: 0; font-family: var(--mono); }
+  .apoio li { padding: 10px 0; border-bottom: 1px dashed rgba(239, 230, 210, .4); display: flex; justify-content: space-between; gap: 12px; }
+  .apoio li a { text-decoration: none; font-weight: 700; }
+  .apoio li a:hover { color: var(--spot); }
+  .botao {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+    font: 800 15px/1 var(--display); font-stretch: 85%; text-transform: uppercase; text-decoration: none;
+    background: var(--spot); color: var(--papel); border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .botao:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tinta); }
+  .botao:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--tinta); }
+  .botao.sec { background: var(--papel); color: var(--tinta); }
+
+  footer.rodape {
+    margin-top: 72px; padding: 26px 0 40px; border-top: 2px solid var(--tinta);
+    display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    font: 400 13px/1.4 var(--mono);
+  }
+  .codigo-barras { display: flex; align-items: flex-end; gap: 0; height: 38px; }
+  .codigo-barras i { display: block; height: 100%; background: var(--tinta); }
+
+  /* ---------------- costas da caixa (janela) ---------------- */
+  dialog.costas {
+    width: min(860px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 0; background: none;
+    color: var(--tinta); overflow: visible;
+  }
+  dialog.costas::backdrop { background: rgba(31, 42, 85, .55); }
+  .virar { perspective: 1600px; }
+  .verso {
+    position: relative; background: var(--papel); border: 3px solid var(--tinta); box-shadow: 10px 10px 0 var(--tinta);
+    max-height: calc(100vh - 40px); overflow: auto;
+    transform-origin: center; animation: rodar .55s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes rodar {
+    from { transform: rotateY(-100deg) scale(.85); opacity: 0; }
+    60% { opacity: 1; }
+    to { transform: rotateY(0) scale(1); }
+  }
+  .verso-topo {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px;
+    background: var(--tinta); color: var(--papel); font: 700 12px/1 var(--mono); text-transform: uppercase;
+  }
+  .fechar { background: var(--spot); color: var(--papel); border: 2px solid var(--papel); font: 700 14px/1 var(--mono); padding: 6px 10px; cursor: pointer; }
+  .verso-corpo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
+  .verso-corpo > div { padding: 26px; }
+  .verso-corpo > div + div { border-left: 2px solid var(--tinta); }
+  .verso h2 { margin: 0 0 6px; font: 900 clamp(2.2rem, 5vw, 3.2rem)/.9 var(--display); font-stretch: 62%; text-transform: uppercase; }
+  .verso .chamada { margin: 0 0 18px; font-size: 1.12rem; font-weight: 700; color: var(--spot); }
+  .verso .det { margin: 0 0 18px; }
+  .verso .captura { border: 2px solid var(--tinta); margin: 0 0 18px; background: var(--tinta); }
+  .verso .captura img { display: block; width: 100%; height: auto; }
+  .verso h4 { margin: 0 0 10px; font: 700 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .verso ul.faz { list-style: none; padding: 0; margin: 0 0 22px; }
+  .verso ul.faz li { padding: 6px 0 6px 28px; position: relative; border-bottom: 1px dashed rgba(31, 42, 85, .3); }
+  .verso ul.faz li::before {
+    content: "✓"; position: absolute; left: 0; top: 7px; width: 18px; height: 18px; display: grid; place-items: center;
+    background: var(--tinta); color: var(--papel); font: 700 12px/1 var(--mono);
+  }
+  .requisitos { border: 2px solid var(--tinta); padding: 14px; margin: 0 0 22px; font-family: var(--mono); font-size: 14px; }
+  .requisitos dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+  .requisitos dt { font-weight: 700; text-transform: uppercase; font-size: 12px; padding-top: 2px; }
+  .requisitos dd { margin: 0; }
+  .selo {
+    display: inline-grid; place-content: center; text-align: center; width: 112px; height: 112px; border-radius: 50%;
+    background: var(--spot); color: var(--papel); border: 3px solid var(--tinta); transform: rotate(-8deg);
+    font: 700 11px/1.15 var(--mono); text-transform: uppercase; margin: 0 0 22px;
+  }
+  .selo b { font: 900 30px/1 var(--display); font-stretch: 70%; display: block; }
+  .acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ---------------- telemóvel ---------------- */
+  @media (max-width: 860px) {
+    .capa { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+    .foto { justify-self: start; width: 200px; }
+    .verso-corpo { grid-template-columns: 1fr; }
+    .verso-corpo > div + div { border-left: 0; border-top: 2px solid var(--tinta); }
+    .apoio { grid-template-columns: 1fr; }
+    .apoio > div + div { border-left: 0; border-top: 3px solid var(--tinta); }
+  }
+  @media (max-width: 560px) {
+    .topo nav { display: none; }
+    .numeros { grid-template-columns: 1fr; }
+    .numeros div + div { border-left: 0; border-top: 2px solid var(--tinta); padding-left: 0; }
+    .caixa { --l: 128px; --a: 182px; --p: 24px; }
+    .nome { font-size: 16px; min-height: 44px; }
+    .arte .monograma { font-size: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .caixa, .botao { transition: none; }
+    .verso { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="embrulho">
+  <div class="topo">
+    <span>RibeiroMD Software</span>
+    <nav aria-label="Secções">
+      <a href="#estante" data-t="nav1">1. Estante</a>
+      <a href="#indice" data-t="nav2">2. Índice</a>
+      <a href="#apoio" data-t="nav3">3. Apoio</a>
+    </nav>
+    <button class="idioma" id="idioma" type="button" aria-label="Mudar para inglês">EN</button>
+  </div>
+
+  <section class="capa">
+    <div>
+      <p class="edicao" data-t="edicao">Catálogo · Edição 2026.12</p>
+      <h1>Ribeiro<span>MD</span></h1>
+      <p class="lema" data-t="lema" data-html>Software para <b>Android, Windows, Linux</b> e mods de <b>Minecraft</b>. Tira uma caixa da estante e vira-a para ver o que faz.</p>
+    </div>
+    <figure class="foto">
+      <img src="../img/avatar.png" alt="Avatar do RibeiroMD: uma personagem de cabelo castanho a beber café" data-t-alt="avatar">
+      <figcaption data-t="autor">Daniel Ribeiro · Lisboa</figcaption>
+    </figure>
+  </section>
+
+  <div class="numeros" id="numeros"></div>
+</header>
+
+<main class="embrulho">
+  <section class="seccao" id="estante" aria-labelledby="t-estante">
+    <header><span class="num">1</span><h2 id="t-estante" data-t="estante">A estante</h2></header>
+    <p class="intro" data-t="estanteIntro">Cada projeto é uma caixa. Clica numa para a virar e ler as costas: o que faz, os requisitos e onde o experimentar.</p>
+    <div id="prateleiras"></div>
+  </section>
+
+  <section class="seccao" id="indice" aria-labelledby="t-indice">
+    <header><span class="num">2</span><h2 id="t-indice" data-t="indice">Índice de produtos</h2></header>
+    <p class="intro" data-t="indiceIntro">A lista completa, como no fim de um manual. Clica numa linha para abrir a caixa.</p>
+    <div class="tabela-embrulho">
+      <table>
+        <thead><tr><th>Nº</th><th data-t="thProd">Produto</th><th data-t="thTipo">Tipo</th><th data-t="thEstado">Estado</th><th data-t="thTech">Tecnologia</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccao" id="apoio" aria-labelledby="t-apoio">
+    <header><span class="num">3</span><h2 id="t-apoio" data-t="apoio">Apoio ao cliente</h2></header>
+    <div class="apoio">
+      <div>
+        <h3 data-t="apoioT">Tens um projeto em mente?</h3>
+        <p data-t="apoioP">Ou encontraste um bug num dos meus mods? Escreve-me. Respondo em português ou em inglês.</p>
+        <a class="botao" href="mailto:devribeiromd@gmail.com" data-t="apoioB">Fala comigo →</a>
+      </div>
+      <div>
+        <ul>
+          <li><span>Email</span><a href="mailto:devribeiromd@gmail.com">devribeiromd@gmail.com</a></li>
+          <li><span>GitHub</span><a href="https://github.com/Ribeiro-MD">Ribeiro-MD</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/daniel-ribeiro-5b532934a/">Daniel Ribeiro</a></li>
+          <li><span>CurseForge</span><a href="https://www.curseforge.com/members/ribeiromd/projects">ribeiromd</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="embrulho rodape">
+  <span>© RibeiroMD · <span data-t="rodape">Feito à mão, sem caixas de cartão reais.</span></span>
+  <div class="codigo-barras" id="barras" aria-hidden="true"></div>
+</footer>
+
+<dialog class="costas" id="costas" aria-labelledby="costas-nome">
+  <div class="virar"><article class="verso" id="verso"></article></div>
+</dialog>
+
+<script src="../projetos.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var TEXTOS = {
+    pt: {
+      nav1: "1. Estante", nav2: "2. Índice", nav3: "3. Apoio", edicao: "Catálogo · Edição 2026.12",
+      lema: "Software para <b>Android, Windows, Linux</b> e mods de <b>Minecraft</b>. Tira uma caixa da estante e vira-a para ver o que faz.",
+      autor: "Daniel Ribeiro · Lisboa", avatar: "Avatar do RibeiroMD: uma personagem de cabelo castanho a beber café",
+      estante: "A estante", estanteIntro: "Cada projeto é uma caixa. Clica numa para a virar e ler as costas: o que faz, os requisitos e onde o experimentar.",
+      indice: "Índice de produtos", indiceIntro: "A lista completa, como no fim de um manual. Clica numa linha para abrir a caixa.",
+      thProd: "Produto", thTipo: "Tipo", thEstado: "Estado", thTech: "Tecnologia",
+      apoio: "Apoio ao cliente", apoioT: "Tens um projeto em mente?", apoioP: "Ou encontraste um bug num dos meus mods? Escreve-me. Respondo em português ou em inglês.",
+      apoioB: "Fala comigo →", rodape: "Feito à mão, sem caixas de cartão reais.",
+      nProj: "produtos na estante", nDl: "downloads no CurseForge (27/11/2026)", nCat: "linhas de produto",
+      publicado: "Publicado", dev: "Em desenvolvimento", privado: "Privado", semEstado: "—",
+      breve: "Em breve", downloads: "downloads", faz: "O que faz", req: "Requisitos do sistema",
+      plataforma: "Plataforma", tecnologia: "Tecnologia", estado: "Estado", fechar: "Fechar ✕", costas: "Costas da caixa",
+      pedir: "Pedir código", caixaDe: "Caixa", trocar: "Mudar para inglês"
+    },
+    en: {
+      nav1: "1. Shelf", nav2: "2. Index", nav3: "3. Support", edicao: "Catalogue · 2026.12 edition",
+      lema: "Software for <b>Android, Windows, Linux</b> and <b>Minecraft</b> mods. Take a box off the shelf and turn it over to see what it does.",
+      autor: "Daniel Ribeiro · Lisbon", avatar: "RibeiroMD's avatar: a brown-haired character drinking coffee",
+      estante: "The shelf", estanteIntro: "Every project is a box. Click one to turn it over and read the back: what it does, the requirements and where to try it.",
+      indice: "Product index", indiceIntro: "The full list, like the back of a manual. Click a row to open the box.",
+      thProd: "Product", thTipo: "Type", thEstado: "Status", thTech: "Technology",
+      apoio: "Customer support", apoioT: "Got a project in mind?", apoioP: "Or found a bug in one of my mods? Write to me. I answer in Portuguese or English.",
+      apoioB: "Talk to me →", rodape: "Handmade, no real cardboard boxes.",
+      nProj: "products on the shelf", nDl: "CurseForge downloads (27/11/2026)", nCat: "product lines",
+      publicado: "Released", dev: "In development", privado: "Private", semEstado: "—",
+      breve: "Coming soon", downloads: "downloads", faz: "What it does", req: "System requirements",
+      plataforma: "Platform", tecnologia: "Technology", estado: "Status", fechar: "Close ✕", costas: "Back of the box",
+      pedir: "Ask for the code", caixaDe: "Box", trocar: "Switch to Portuguese"
+    }
+  };
+  var lang = "pt";
+  try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch (e) {}
+  function T(k) { return TEXTOS[lang][k]; }
+
+  // Que "linha de produto" (padrão de cor) leva cada prateleira
+  var LINHA = { android: "apps", desktop: "apps", web: "apps", extensoes: "apps", automacoes: "auto", mods: "mods", plugins: "plug" };
+  var ICONES_MODS = { "fish-notifier": 1, "immersive-ride": 1, "item-seeker": 1, "favserver": 1, "kick-notifier": 1 };
+
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function txt(o, k) { return (lang === "en" && o.en && o.en[k]) || o[k] || ""; }
+  function el(tag, cls, texto) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+  function iniciais(nome) {
+    var limpo = nome.replace(/^DMR\s*\|?\s*/i, "").replace(/[^A-Za-zÀ-ú0-9 ]/g, " ").trim();
+    var p = limpo.split(/\s+/);
+    return (p.length > 1 ? p[0][0] + p[1][0] : limpo.slice(0, 2)).toUpperCase();
+  }
+
+  // Junta tudo numa lista de prateleiras: [{ id, nome, linha, itens }]
+  var prateleiras = [];
+  window.PROJETOS.forEach(function (c) {
+    var grupos = c.subs ? c.subs : [c];
+    grupos.forEach(function (g) {
+      if (!g.itens || !g.itens.length) return;
+      prateleiras.push({ id: g.id, cat: c, grupo: g, linha: LINHA[g.id] || "apps", itens: g.itens });
+    });
+  });
+  var todos = [];
+  prateleiras.forEach(function (pr) { pr.itens.forEach(function (p) { todos.push({ p: p, pr: pr }); }); });
+
+  function estadoDe(p) { return p.privado ? "privado" : p.estado === "dev" ? "dev" : p.estado === "publicado" || p.downloads ? "publicado" : ""; }
+
+  /* ---------- números da capa ---------- */
+  function numeros() {
+    var dl = 0;
+    todos.forEach(function (x) { dl += x.p.downloads || 0; });
+    var linhas = {};
+    prateleiras.forEach(function (pr) { linhas[pr.linha] = 1; });
+    var n = document.getElementById("numeros");
+    n.textContent = "";
+    [[todos.length, T("nProj")], [dl.toLocaleString(lang === "en" ? "en" : "pt-PT"), T("nDl")], [Object.keys(linhas).length, T("nCat")]].forEach(function (par) {
+      var d = el("div");
+      d.appendChild(el("strong", null, String(par[0])));
+      d.appendChild(el("span", null, par[1]));
+      n.appendChild(d);
+    });
+  }
+
+  /* ---------- caixas ---------- */
+  function caixa(x, numero) {
+    var p = x.p, pr = x.pr;
+    var b = el("button", "caixa linha-" + pr.linha);
+    b.type = "button";
+    b.setAttribute("aria-label", T("caixaDe") + ": " + txt(p, "nome") + ". " + txt(p, "resumo"));
+
+    var lomb = el("span", "lombada");
+    lomb.appendChild(el("i", null, "RMD"));
+    lomb.appendChild(el("b", null, txt(p, "nome")));
+    lomb.appendChild(el("i", null, String(numero).padStart(2, "0")));
+
+    var frente = el("span", "frente");
+    var faixa = el("span", "faixa");
+    faixa.appendChild(el("span", null, txt(pr.grupo, "nome")));
+    faixa.appendChild(el("span", null, "Nº " + String(numero).padStart(2, "0")));
+    var arte = el("span", "arte");
+    if (p.imagem) {
+      var im = el("img"); im.src = "../" + p.imagem; im.alt = ""; im.loading = "lazy"; arte.appendChild(im);
+    } else if (ICONES_MODS[slug(p.nome)]) {
+      var ic = el("img", "icone"); ic.src = "../img/mods/" + slug(p.nome) + ".png"; ic.alt = ""; ic.loading = "lazy"; arte.appendChild(ic);
+    } else {
+      arte.appendChild(el("span", "monograma", iniciais(p.nome)));
+    }
+    frente.appendChild(faixa);
+    frente.appendChild(arte);
+    frente.appendChild(el("span", "nome" + (txt(p, "nome").length > 15 ? " longo" : ""), txt(p, "nome")));
+
+    b.appendChild(lomb);
+    b.appendChild(frente);
+    if (p.downloads) {
+      var s = el("span", "autocolante redondo");
+      s.appendChild(el("b", null, String(p.downloads)));
+      s.appendChild(document.createTextNode(T("downloads")));
+      b.appendChild(s);
+    } else if (p.estado === "dev") {
+      b.appendChild(el("span", "autocolante", T("breve")));
+    }
+    b.addEventListener("click", function () { abrir(x, numero); });
+    return b;
+  }
+
+  function desenharEstante() {
+    var raiz = document.getElementById("prateleiras");
+    raiz.textContent = "";
+    var n = 0;
+    prateleiras.forEach(function (pr) {
+      var bloco = el("div", "prateleira");
+      var h = el("h3", null, txt(pr.cat, "nome") + (pr.cat.subs ? " · " + txt(pr.grupo, "nome") : ""));
+      h.appendChild(el("small", null, pr.itens.length + ""));
+      bloco.appendChild(h);
+      var fila = el("div", "fila");
+      pr.itens.forEach(function (p) { n++; fila.appendChild(caixa({ p: p, pr: pr }, n)); });
+      bloco.appendChild(fila);
+      bloco.appendChild(el("div", "tabua"));
+      raiz.appendChild(bloco);
+    });
+  }
+
+  /* ---------- índice ---------- */
+  function desenharIndice() {
+    var tb = document.getElementById("linhas");
+    tb.textContent = "";
+    todos.forEach(function (x, i) {
+      var p = x.p, tr = el("tr");
+      tr.tabIndex = 0;
+      tr.appendChild(el("td", null, String(i + 1).padStart(2, "0")));
+      tr.appendChild(el("td", "prod", txt(p, "nome")));
+      tr.appendChild(el("td", null, txt(p, "tag")));
+      var td = el("td"), est = estadoDe(p);
+      if (est) td.appendChild(el("span", "etq" + (est === "dev" ? " dev" : ""), T(est)));
+      else td.textContent = T("semEstado");
+      tr.appendChild(td);
+      tr.appendChild(el("td", "mono", (p.tech || []).join(" · ")));
+      tr.addEventListener("click", function () { abrir(x, i + 1); });
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(x, i + 1); } });
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ---------- costas da caixa ---------- */
+  var dlg = document.getElementById("costas"), verso = document.getElementById("verso");
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  function abrir(x, numero) {
+    var p = x.p;
+    verso.textContent = "";
+    // reinicia a animação de virar
+    verso.style.animation = "none"; void verso.offsetWidth; verso.style.animation = "";
+
+    var topo = el("div", "verso-topo");
+    topo.appendChild(el("span", null, T("costas") + " · Nº " + String(numero).padStart(2, "0") + " · " + txt(x.pr.grupo, "nome")));
+    var f = el("button", "fechar", T("fechar")); f.type = "button";
+    f.addEventListener("click", function () { dlg.close(); });
+    topo.appendChild(f);
+    verso.appendChild(topo);
+
+    var corpo = el("div", "verso-corpo");
+    var esq = el("div"), dir = el("div");
+
+    var h = el("h2", null, txt(p, "nome")); h.id = "costas-nome";
+    esq.appendChild(h);
+    esq.appendChild(el("p", "chamada", txt(p, "resumo")));
+    if (p.imagem) {
+      var fig = el("figure", "captura"); fig.style.margin = "0 0 18px";
+      var im = el("img"); im.src = "../" + p.imagem; im.alt = txt(p, "nome");
+      fig.appendChild(im); esq.appendChild(fig);
+    }
+    if (txt(p, "detalhes")) esq.appendChild(el("p", "det", txt(p, "detalhes")));
+    var funcs = (lang === "en" && p.en && p.en.funcionalidades) || p.funcionalidades || [];
+    if (funcs.length) {
+      esq.appendChild(el("h4", null, T("faz")));
+      var ul = el("ul", "faz");
+      funcs.forEach(function (fz) { ul.appendChild(el("li", null, fz)); });
+      esq.appendChild(ul);
+    }
+
+    if (p.downloads) {
+      var selo = el("div", "selo");
+      selo.appendChild(el("b", null, String(p.downloads)));
+      selo.appendChild(document.createTextNode(T("downloads") + " · CurseForge"));
+      dir.appendChild(selo);
+    }
+    var req = el("div", "requisitos");
+    req.appendChild(el("h4", null, T("req")));
+    var dl = el("dl");
+    [[T("plataforma"), txt(p, "tag")], [T("tecnologia"), (p.tech || []).join(", ")], [T("estado"), T(estadoDe(p) || "semEstado")]].forEach(function (par) {
+      if (!par[1]) return;
+      dl.appendChild(el("dt", null, par[0]));
+      dl.appendChild(el("dd", null, par[1]));
+    });
+    req.appendChild(dl);
+    dir.appendChild(req);
+
+    var acoes = el("div", "acoes");
+    (p.links || []).forEach(function (l) {
+      var principal = /Testa aqui|Ver site/.test(l.t);
+      var a = el("a", "botao" + (principal ? "" : " sec"), traduzLink(l.t));
+      a.href = l.u; a.target = "_blank"; a.rel = "noopener";
+      acoes.appendChild(a);
+    });
+    if (!(p.links || []).some(function (l) { return /Código|GitHub/.test(l.t); }) && !p.privado) {
+      var pedir = el("a", "botao sec", T("pedir"));
+      pedir.href = "mailto:devribeiromd@gmail.com?subject=" + encodeURIComponent("Código: " + p.nome);
+      acoes.appendChild(pedir);
+    }
+    dir.appendChild(acoes);
+    dir.appendChild(codigoBarras(p.nome));
+
+    corpo.appendChild(esq); corpo.appendChild(dir);
+    verso.appendChild(corpo);
+    if (!dlg.open) dlg.showModal();
+    f.focus();
+  }
+
+  function traduzLink(t) {
+    if (lang !== "en") return t;
+    return { "Testa aqui": "Try it here", "Ver site": "Visit site", "Código": "Code" }[t] || t;
+  }
+
+  // código de barras decorativo, sempre igual para o mesmo nome
+  function codigoBarras(semente) {
+    var c = el("div", "codigo-barras");
+    c.setAttribute("aria-hidden", "true");
+    c.style.marginTop = "26px";
+    var h = 0;
+    for (var i = 0; i < 46; i++) {
+      h = (h * 31 + semente.charCodeAt(i % semente.length) + i) % 997;
+      var b = el("i"); b.style.width = (1 + h % 3) + "px"; b.style.marginRight = (1 + (h >> 2) % 3) + "px";
+      c.appendChild(b);
+    }
+    return c;
+  }
+
+  /* ---------- idioma ---------- */
+  function aplicarIdioma() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(function (e) {
+      var v = T(e.dataset.t);
+      if (e.hasAttribute("data-html")) e.innerHTML = v; else e.textContent = v;
+    });
+    document.querySelectorAll("[data-t-alt]").forEach(function (e) { e.alt = T(e.dataset.tAlt); });
+    var bt = document.getElementById("idioma");
+    bt.textContent = lang === "en" ? "PT" : "EN";
+    bt.setAttribute("aria-label", T("trocar"));
+    numeros(); desenharEstante(); desenharIndice();
+  }
+  document.getElementById("idioma").addEventListener("click", function () {
+    lang = lang === "en" ? "pt" : "en";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    aplicarIdioma();
+  });
+
+  var rodape = document.getElementById("barras");
+  rodape.replaceWith(codigoBarras("RibeiroMD"));
+  aplicarIdioma();
+})();
+</script>
+</body>
+</html>

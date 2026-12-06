@@ -68,6 +68,12 @@
         "value": "caveat",
         "createdAt": "2026-11-28T10:13:37.733Z",
         "reason": "letra à mão da versão 3 'caneta no papel', pedida pelo utilizador; DESIGN.md é o da caderneta"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "courier prime",
+        "createdAt": "2026-12-06T19:08:08.293Z",
+        "reason": "Claude: caixas/ é um teste de identidade à parte, com tipografia própria; DESIGN.md descreve outra versão"
       }
     ]
   }
